@@ -9,7 +9,6 @@ import shutil
 import re
 import math
 import struct
-import json
 import calendar
 import unicodedata
 from datetime import datetime
@@ -46,32 +45,6 @@ APP_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__
 ))
 DEFAULT_FONT_NAME = "凤凰点阵体VonwaonBitmap16px.ttf"
-CONFIG_FILE_NAME = "video_batch_tool_config.json"
-
-
-def get_config_path():
-    """获取配置文件路径: 优先存放在 exe 同目录下(绿色便携模式), 若无写权限则存到 APPDATA。"""
-    portable_path = os.path.join(APP_DIR, CONFIG_FILE_NAME)
-    try:
-        if os.path.exists(portable_path):
-            with open(portable_path, "a", encoding="utf-8") as f:
-                pass
-            return portable_path
-        else:
-            with open(portable_path, "w", encoding="utf-8") as f:
-                pass
-            os.remove(portable_path)
-            return portable_path
-    except Exception:
-        pass
-
-    appdata = os.environ.get("APPDATA") or tempfile.gettempdir()
-    cfg_dir = os.path.join(appdata, "video_batch_tool")
-    try:
-        os.makedirs(cfg_dir, exist_ok=True)
-    except Exception:
-        pass
-    return os.path.join(cfg_dir, "config.json")
 
 
 def _safe_copy_font(src, dst):
@@ -559,10 +532,8 @@ class VideoBatchToolApp:
         # State Variables - Timestamp & Controls
         self.enable_timestamp_var = tk.BooleanVar(value=True)
         self.enable_outline_var = tk.BooleanVar(value=True)
-        self.recursive_scan_var = tk.BooleanVar(value=True)
         self.enable_compress_var = tk.BooleanVar(value=True)
         self.target_mb_var = tk.StringVar(value="15")
-        self.preview_sec_var = tk.StringVar(value="0")
         self.time_format_var = tk.StringVar(value=TIMESTAMP_FORMATS[0][0])
         self.position_var = tk.StringVar(value="左上")
         self.font_color_var = tk.StringVar(value="#ffffff")
@@ -647,13 +618,14 @@ class VideoBatchToolApp:
         # 到底在用内置资源还是本机已安装的环境。队列随后由日志线程消费输出。
         self._log_environment_sources()
 
-        # 加载上次记忆的用户配置, 并按配置同步控件状态
-        self.load_config()
+        # 同步开关控件状态
         self._sync_crop_widgets()
         self._sync_outline_widgets()
         self._sync_compress_widgets()
         self._refresh_color_swatches()
-        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
+
+        # 安装 Windows 原生文件/目录拖拽支持
+        self._setup_drag_and_drop()
 
         # Start periodic log & preview consumers
         self.root.after(100, self.process_log_queue)
@@ -977,20 +949,22 @@ class VideoBatchToolApp:
         )
         preset_combobox.grid(row=2, column=1, columnspan=2, sticky=tk.EW, pady=3)
 
-        # Row 3: Scan & Target Size Settings
-        ttk.Label(grid_frame, text="处理选项:", style="SubHeader.TLabel").grid(row=3, column=0, sticky=tk.W, pady=3, padx=(0, 6))
-        scan_compress_frame = ttk.Frame(grid_frame, style="InnerCard.TFrame")
-        scan_compress_frame.grid(row=3, column=1, columnspan=2, sticky=tk.EW, pady=3)
+        # Row 3: 二次压缩设置 (Toggle 开关 + 目标体积 Spinbox)
+        ttk.Label(grid_frame, text="二次压缩:", style="SubHeader.TLabel").grid(row=3, column=0, sticky=tk.W, pady=3, padx=(0, 6))
+        compress_box = ttk.Frame(grid_frame, style="InnerCard.TFrame")
+        compress_box.grid(row=3, column=1, columnspan=2, sticky=tk.EW, pady=3)
 
-        subfolder_check = ttk.Checkbutton(scan_compress_frame, text="包含子目录", variable=self.recursive_scan_var)
-        subfolder_check.pack(side=tk.LEFT, padx=(0, 16))
-        ButtonTooltip(subfolder_check, "选择文件夹时，是否递归查找并批量处理所有子目录下的视频。")
+        self.compress_toggle_btn = ToggleSwitch(
+            compress_box,
+            text="启用目标体积二次压缩 (≤MB):",
+            variable=self.enable_compress_var,
+            command=self._sync_compress_widgets,
+            bg="#ffffff"
+        )
+        self.compress_toggle_btn.pack(side=tk.LEFT, padx=(0, 6))
+        ButtonTooltip(self.compress_toggle_btn, "开启后，若处理后的视频体积大于目标大小，将自动进行二次两趟编码压缩至目标大小以内。关闭则保留原始处理画质。")
 
-        compress_check = ttk.Checkbutton(scan_compress_frame, text="启用目标体积二次压缩(≤MB):", variable=self.enable_compress_var, command=self._sync_compress_widgets)
-        compress_check.pack(side=tk.LEFT, padx=(0, 6))
-        ButtonTooltip(compress_check, "开启后，若处理后的视频体积大于目标大小，将自动进行二次两趟编码压缩至目标大小以内。关闭则保留原始处理画质。")
-
-        self.target_mb_spin = ttk.Spinbox(scan_compress_frame, from_=1, to=2000, width=5, textvariable=self.target_mb_var)
+        self.target_mb_spin = ttk.Spinbox(compress_box, from_=1, to=2000, width=5, textvariable=self.target_mb_var)
         self.target_mb_spin.pack(side=tk.LEFT)
         ButtonTooltip(self.target_mb_spin, "二次压缩的目标文件大小 (单位: MB)。默认 15MB。")
 
@@ -1295,19 +1269,6 @@ class VideoBatchToolApp:
             relief="flat", bd=0
         )
         self.preview_label.pack(fill=tk.BOTH, expand=True)
-
-        # 预览区底部控制条: 截帧时间点设置
-        preview_ctrl_bar = ttk.Frame(self.preview_card, style="InnerCard.TFrame")
-        preview_ctrl_bar.pack(fill=tk.X, pady=(2, 0))
-        ttk.Label(preview_ctrl_bar, text="预览截帧时间:", style="SubHeader.TLabel").pack(side=tk.LEFT, padx=(0, 4))
-        preview_sec_spin = ttk.Spinbox(preview_ctrl_bar, from_=0, to=7200, width=5, textvariable=self.preview_sec_var, command=self.schedule_preview_refresh)
-        preview_sec_spin.pack(side=tk.LEFT, padx=(0, 6))
-        preview_sec_spin.bind("<KeyRelease>", lambda e: self.schedule_preview_refresh())
-        ButtonTooltip(preview_sec_spin, "指定用于预览的视频时间戳（秒）。\n若片头有纯黑场或片头动画，可调整为 1s 或 5s 查看实际画面效果。")
-        for s in (0, 1, 3, 5):
-            btn = ttk.Button(preview_ctrl_bar, text=f"{s}s", width=3, style="Primary.TButton",
-                             command=lambda val=s: self._set_preview_sec(val))
-            btn.pack(side=tk.LEFT, padx=2)
 
     def _on_toggle_row_configure(self, event):
         """开关行宽度变化时按可用宽度重新排布(单行/双行切换)。"""
@@ -1820,7 +1781,6 @@ class VideoBatchToolApp:
             "outline": self._outline_spec(self.font_color_var.get().strip() or "#ffffff"),
             "outline_w": self._outline_width(),
             "preview_w": self._preview_width(),
-            "preview_sec": self.preview_sec_var.get().strip(),
         }
 
         self._preview_running = True
@@ -1861,15 +1821,6 @@ class VideoBatchToolApp:
             # 这里把 pts 归零后,无论后续 -ss 调到哪个时间点,都稳定显示起始时间。
             prefix_parts.append("setpts=PTS-STARTPTS")
 
-            preview_sec = "0"
-            try:
-                sec_val = float(snap.get("preview_sec", "0") or "0")
-                if sec_val < 0:
-                    sec_val = 0.0
-                preview_sec = f"{sec_val:.2f}"
-            except Exception:
-                preview_sec = "0"
-
             out_png = os.path.join(tempfile.gettempdir(), "video_batch_tool_preview.png")
 
             use_invert = snap["timestamp"] and snap.get("auto_invert") and snap.get("slots")
@@ -1899,8 +1850,8 @@ class VideoBatchToolApp:
                     "outline_w": snap.get("outline_w", 0),
                 }, preview_w=snap["preview_w"])
                 cmd = [
-                    ffmpeg_exe, "-y", "-ss", preview_sec, "-i", src_file,
-                    # 只取指定帧视频: 明确关掉音频/字幕/数据流, 省掉打开与
+                    ffmpeg_exe, "-y", "-ss", "0", "-i", src_file,
+                    # 只取第一帧视频: 明确关掉音频/字幕/数据流, 省掉打开与
                     # 初始化这些解码器的时间(预览每次改动都要跑一遍 ffmpeg)
                     "-an", "-sn", "-dn",
                     "-frames:v", "1",
@@ -1935,11 +1886,11 @@ class VideoBatchToolApp:
 
                 filter_parts.append(f"scale={snap['preview_w']}:-2")
                 filter_str = ",".join(filter_parts)
-                # -ss preview_sec: 从指定时间点读取; 配合 setpts=PTS-STARTPTS 让 pts 从 0 起算,
+                # -ss 0: 从视频开头读取; 配合 setpts=PTS-STARTPTS 让 pts 从 0 起算,
                 # drawtext 渲染的时间精确等于"起始时间",与面板输入完全一致。
                 cmd = [
-                    ffmpeg_exe, "-y", "-ss", preview_sec, "-i", src_file,
-                    # 同上: 预览只要单帧视频, 不必打开音频/字幕/数据流
+                    ffmpeg_exe, "-y", "-ss", "0", "-i", src_file,
+                    # 同上: 预览只要第一帧视频, 不必打开音频/字幕/数据流
                     "-an", "-sn", "-dn",
                     "-frames:v", "1", "-vf", filter_str,
                     # 预览专用: PNG 用最快压缩等级, 少花几十毫秒换回一帧
@@ -2017,9 +1968,6 @@ class VideoBatchToolApp:
         if self.enable_timestamp_var.get():
             if not self._prepare_font_file():
                 return
-
-        # 开始处理前保存当前有效配置
-        self.save_config()
 
         self.is_processing = True
         self.stop_requested = False
@@ -2549,28 +2497,18 @@ class VideoBatchToolApp:
         return None
 
     def get_file_list(self, input_path):
+        """获取待处理的视频文件列表。输入为文件时直接返回；输入为目录时默认强制递归遍历所有子目录。"""
         files_to_process = []
-        recursive = getattr(self, "recursive_scan_var", None)
-        is_recursive = recursive.get() if recursive else True
-
         if os.path.isfile(input_path):
             ext = os.path.splitext(input_path)[1].lower()
             if ext in VIDEO_EXTENSIONS:
                 files_to_process.append(input_path)
         elif os.path.isdir(input_path):
-            if is_recursive:
-                for root, dirs, files in os.walk(input_path):
-                    for file in files:
-                        ext = os.path.splitext(file)[1].lower()
-                        if ext in VIDEO_EXTENSIONS:
-                            files_to_process.append(os.path.join(root, file))
-            else:
-                for file in os.listdir(input_path):
-                    full_p = os.path.join(input_path, file)
-                    if os.path.isfile(full_p):
-                        ext = os.path.splitext(file)[1].lower()
-                        if ext in VIDEO_EXTENSIONS:
-                            files_to_process.append(full_p)
+            for root, dirs, files in os.walk(input_path):
+                for file in files:
+                    ext = os.path.splitext(file)[1].lower()
+                    if ext in VIDEO_EXTENSIONS:
+                        files_to_process.append(os.path.join(root, file))
 
         return files_to_process
 
@@ -2858,11 +2796,6 @@ class VideoBatchToolApp:
                 self.target_mb_spin.configure(state=state)
             except Exception:
                 pass
-
-    def _set_preview_sec(self, sec):
-        """快捷切换预览截帧时间点。"""
-        self.preview_sec_var.set(str(sec))
-        self.schedule_preview_refresh()
 
     def _on_toggle_click(self):
         """4 个总开关 (启用裁剪拉伸 / 启用动态时间戳 / 启用字体自动反色 / 启用字体描边)
@@ -3962,117 +3895,96 @@ class VideoBatchToolApp:
         self.stop_btn.config(text="⏸  暂停", style="Stop.TButton", command=self.stop_processing)
         self.stop_btn._button_tooltip.text = "暂停当前任务，当前文件停止后可点击继续。"
 
-    def load_config(self):
-        """加载已保存的用户偏好设置。"""
-        cfg_path = get_config_path()
-        if not os.path.exists(cfg_path):
+    def _setup_drag_and_drop(self):
+        """设置 Windows 原生文件与文件夹拖拽支持 (Drag & Drop, 纯标准库 ctypes 无外部依赖)。"""
+        if not sys.platform.startswith("win"):
             return
         try:
-            with open(cfg_path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            if not isinstance(data, dict):
-                return
+            import ctypes
+            from ctypes import wintypes
 
-            if "save_dir" in data and os.path.isdir(data["save_dir"]):
-                self.save_dir_var.set(data["save_dir"])
-            if "preset" in data:
-                self.preset_var.set(data["preset"])
-            if "time_format" in data:
-                self.time_format_var.set(data["time_format"])
-            if "position" in data:
-                self.position_var.set(data["position"])
-            if "font_size" in data:
-                self.font_size_var.set(str(data["font_size"]))
-            if "font_color" in data:
-                self.font_color_var.set(data["font_color"])
-            if "font_file" in data and os.path.exists(data["font_file"]):
-                self.font_file_var.set(data["font_file"])
-            if "outline_w" in data:
-                self.outline_w_var.set(str(data["outline_w"]))
-            if "outline_color" in data:
-                self.outline_color_var.set(data["outline_color"])
-            if "x_offset" in data:
-                self.x_offset_var.set(str(data["x_offset"]))
-            if "y_offset" in data:
-                self.y_offset_var.set(str(data["y_offset"]))
-            if "add_text" in data:
-                self.add_text_var.set(data["add_text"])
-            if "add_text_pos" in data:
-                self.add_text_pos_var.set(data["add_text_pos"])
-            if "char_rule" in data:
-                self.char_rule_var.set(data["char_rule"])
-            if "crop_top" in data:
-                self.crop_top_var.set(str(data["crop_top"]))
-            if "crop_bottom" in data:
-                self.crop_bottom_var.set(str(data["crop_bottom"]))
-            if "crop_left" in data:
-                self.crop_left_var.set(str(data["crop_left"]))
-            if "crop_right" in data:
-                self.crop_right_var.set(str(data["crop_right"]))
-            if "enable_crop_scale" in data:
-                self.enable_crop_scale_var.set(bool(data["enable_crop_scale"]))
-            if "enable_timestamp" in data:
-                self.enable_timestamp_var.set(bool(data["enable_timestamp"]))
-            if "auto_invert" in data:
-                self.auto_invert_var.set(bool(data["auto_invert"]))
-            if "enable_outline" in data:
-                self.enable_outline_var.set(bool(data["enable_outline"]))
-            if "recursive_scan" in data:
-                self.recursive_scan_var.set(bool(data["recursive_scan"]))
-            if "enable_compress" in data:
-                self.enable_compress_var.set(bool(data["enable_compress"]))
-            if "target_mb" in data:
-                self.target_mb_var.set(str(data["target_mb"]))
-            if "preview_sec" in data:
-                self.preview_sec_var.set(str(data["preview_sec"]))
+            user32 = ctypes.windll.user32
+            shell32 = ctypes.windll.shell32
+
+            WM_DROPFILES = 0x0233
+            GWLP_WNDPROC = -4
+            LRESULT = ctypes.c_int64 if ctypes.sizeof(ctypes.c_void_p) == 8 else ctypes.c_long
+            WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
+
+            SetWindowLongPtr = user32.SetWindowLongPtrW if hasattr(user32, "SetWindowLongPtrW") else user32.SetWindowLongW
+            SetWindowLongPtr.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_void_p]
+            SetWindowLongPtr.restype = ctypes.c_void_p
+
+            CallWindowProc = user32.CallWindowProcW
+            CallWindowProc.argtypes = [ctypes.c_void_p, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+            CallWindowProc.restype = LRESULT
+
+            shell32.DragAcceptFiles.argtypes = [wintypes.HWND, wintypes.BOOL]
+            shell32.DragAcceptFiles.restype = None
+
+            shell32.DragQueryFileW.argtypes = [wintypes.HANDLE, wintypes.UINT, wintypes.LPWSTR, wintypes.UINT]
+            shell32.DragQueryFileW.restype = wintypes.UINT
+
+            shell32.DragFinish.argtypes = [wintypes.HANDLE]
+            shell32.DragFinish.restype = None
+
+            self.root.update_idletasks()
+            client_hwnd = self.root.winfo_id()
+            toplevel_hwnd = user32.GetParent(client_hwnd)
+
+            def handle_drop(hDrop):
+                try:
+                    count = shell32.DragQueryFileW(hDrop, 0xFFFFFFFF, None, 0)
+                    paths = []
+                    for i in range(count):
+                        buf = ctypes.create_unicode_buffer(1024)
+                        shell32.DragQueryFileW(hDrop, i, buf, 1024)
+                        paths.append(buf.value)
+                    shell32.DragFinish(hDrop)
+                    if paths:
+                        self.root.after_idle(self._on_files_dropped, paths)
+                except Exception:
+                    pass
+
+            self._dnd_handlers = {}
+            for hwnd in filter(None, (client_hwnd, toplevel_hwnd)):
+                shell32.DragAcceptFiles(hwnd, True)
+                old_p_holder = [None]
+                def make_proc(holder):
+                    def wnd_proc(hWnd, msg, wParam, lParam):
+                        if msg == WM_DROPFILES:
+                            handle_drop(wParam)
+                            return 0
+                        return CallWindowProc(holder[0], hWnd, msg, wParam, lParam)
+                    return WNDPROC(wnd_proc)
+
+                c_proc = make_proc(old_p_holder)
+                old_p_holder[0] = SetWindowLongPtr(hwnd, GWLP_WNDPROC, ctypes.cast(c_proc, ctypes.c_void_p))
+                self._dnd_handlers[hwnd] = (c_proc, old_p_holder[0])
         except Exception:
             pass
 
-    def save_config(self):
-        """保存当前用户偏好设置到配置文件。"""
-        cfg_path = get_config_path()
-        try:
-            data = {
-                "save_dir": self.save_dir_var.get(),
-                "preset": self.preset_var.get(),
-                "time_format": self.time_format_var.get(),
-                "position": self.position_var.get(),
-                "font_size": self.font_size_var.get(),
-                "font_color": self.font_color_var.get(),
-                "font_file": self.font_file_var.get(),
-                "outline_w": self.outline_w_var.get(),
-                "outline_color": self.outline_color_var.get(),
-                "x_offset": self.x_offset_var.get(),
-                "y_offset": self.y_offset_var.get(),
-                "add_text": self.add_text_var.get(),
-                "add_text_pos": self.add_text_pos_var.get(),
-                "char_rule": self.char_rule_var.get(),
-                "crop_top": self.crop_top_var.get(),
-                "crop_bottom": self.crop_bottom_var.get(),
-                "crop_left": self.crop_left_var.get(),
-                "crop_right": self.crop_right_var.get(),
-                "enable_crop_scale": self.enable_crop_scale_var.get(),
-                "enable_timestamp": self.enable_timestamp_var.get(),
-                "auto_invert": self.auto_invert_var.get(),
-                "enable_outline": self.enable_outline_var.get(),
-                "recursive_scan": self.recursive_scan_var.get(),
-                "enable_compress": self.enable_compress_var.get(),
-                "target_mb": self.target_mb_var.get(),
-                "preview_sec": self.preview_sec_var.get(),
-            }
-            os.makedirs(os.path.dirname(os.path.abspath(cfg_path)), exist_ok=True)
-            with open(cfg_path, "w", encoding="utf-8") as f:
-                json.dump(data, f, ensure_ascii=False, indent=2)
-        except Exception:
-            pass
+    def _on_files_dropped(self, paths):
+        """处理通过 Windows 拖拽释放到窗口中的文件或目录。"""
+        if not paths:
+            return
+        first_path = os.path.normpath(paths[0])
+        ext = os.path.splitext(first_path)[1].lower()
 
-    def on_close(self):
-        """窗口关闭前自动保存用户配置。"""
-        try:
-            self.save_config()
-        except Exception:
-            pass
-        self.root.destroy()
+        # 拖入字体文件
+        if ext in ('.ttf', '.otf', '.ttc'):
+            self.font_file_var.set(first_path)
+            self.log(f"拖拽载入字体文件: {first_path}", "INFO")
+            self.schedule_preview_refresh()
+            return
+
+        # 拖入目录或视频文件
+        if os.path.isdir(first_path) or ext in VIDEO_EXTENSIONS:
+            self.input_path_var.set(first_path)
+            self._on_input_path_edited()
+            self.log(f"拖拽载入输入路径: {first_path}", "INFO")
+        else:
+            self.log(f"不支持拖入该文件格式: {first_path}", "WARNING")
 
 def run_selftest():
     """打包自检(--selftest): 确认单文件 exe 自带 ffmpeg/ffprobe/字体, 无需外部依赖。

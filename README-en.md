@@ -45,13 +45,13 @@ English | [简体中文](README.md)
 | Feature | Description |
 | --- | --- |
 | **Dynamic timestamp** | The clock ticks with the video instead of staying static. The date part is a literal string; the six `HH:MM:SS` digits are evaluated per frame by FFmpeg's `drawtext` `eif` expression. |
-| **Live preview** | Every parameter change refreshes the preview automatically. Uses *throttling*, not debouncing, so the image keeps following you even while dragging spinners; supports previewing at custom time offsets (0s/1s/3s/5s) to avoid black intro frames. |
+| **Live preview** | Every parameter change refreshes the preview automatically. Uses *throttling*, not debouncing, so the image keeps following you even while dragging spinners. |
 | **Per-character styling** | Colour and font size per character via `index=colour[@size]`, with range support such as `1,7,9-11`. |
 | **Automatic contrast colours** | Samples the brightness behind the text, flipping the whole glyph between white and black automatically with edge boundary protection — what you see in preview is what you get. |
 | **Crop & scale** | Crop by any margin then stretch to 1920×1080. Font size, offsets and outline width are all specified in **source-video pixels**, so toggling the feature never shifts the layout. |
-| **Batch processing** | One file or a whole folder (with recursive subfolder scanning and folder structure preservation). Optional two-pass target size compression (default ≤ 15 MB or custom/disabled) and exported matching `.jpg` cover. |
+| **Batch processing** | One file or a whole folder (forced recursive subfolder traversal and folder structure preservation). Toggle switch for optional two-pass target size compression (default ≤ 15 MB or custom/disabled) and exported matching `.jpg` cover. |
 | **Encoder speed presets** | `ultrafast` / `fast` / `medium` / GPU hardware acceleration (auto-detects NVIDIA NVENC, Intel QSV, AMD AMF). GPU failures automatically fall back to CPU. |
-| **Settings persistence** | Saves preferences to `config.json` on exit and restores them automatically on next launch. |
+| **Native Drag & Drop** | Drag and drop video files or folders directly into the window to load paths, or drop font files to switch fonts. Pure standard library implementation. |
 | **JK16 / JK5 rules** | Files whose names contain `JK16` or `JK5` automatically get a preset rendering profile. |
 | **Native dialogs** | All prompts use `tkinter.messagebox`, inheriting your Windows theme, DPI scaling, system fonts and colours. No custom-drawn popups. |
 | **Pause / resume / cancel** | Interrupt a batch run at any time; cancelling removes the incomplete output directory for you. |
