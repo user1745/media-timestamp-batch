@@ -484,11 +484,6 @@ class ButtonTooltip:
             self._hide_id = None
         if self.window:
             return
-        try:
-            if hasattr(self.widget, "keys") and "state" in self.widget.keys() and str(self.widget["state"]) == "disabled":
-                return
-        except Exception:
-            pass
 
         try:
             self.window = tk.Toplevel(self.widget)
@@ -670,9 +665,6 @@ class VideoBatchToolApp:
         self._sync_outline_widgets()
         self._sync_compress_widgets()
         self._refresh_color_swatches()
-
-        # 安装 Windows 原生文件/目录拖拽支持
-        self._setup_drag_and_drop()
 
         # Start periodic log & preview consumers
         self.root.after(100, self.process_log_queue)
@@ -1364,9 +1356,20 @@ class VideoBatchToolApp:
             "选择文件夹": "选择包含视频的文件夹作为输入。",
             "浏览": "选择对应的保存目录或字体文件。",
             "清空": "清空路径、日志和预览显示。处理期间不可清空。",
-            "取消": "取消当前任务并删除当前未完成的视频。",
-            "暂停": "暂停当前任务，当前文件停止后可点击继续。",
-            "继续": "继续处理当前未完成的视频。",
+            "取消": (
+                "【取消批处理】\n"
+                "点击将立即中止并取消当前的批处理任务，\n"
+                "并自动安全清理删除当前未完成的输出视频及临时目录。"
+            ),
+            "暂停": (
+                "【暂停批处理】\n"
+                "点击将暂停当前任务，待当前正在处理的文件完成后挂起；\n"
+                "暂停后按钮将切换为“继续”，可随时点击恢复批处理。"
+            ),
+            "继续": (
+                "【继续批处理】\n"
+                "点击将从当前暂停的位置继续向下批量处理剩余的视频文件。"
+            ),
             "开始": "开始批量处理视频。",
             # 5 个 Toggle 开关的使用说明提示
             "启用裁剪拉伸": (
@@ -1411,6 +1414,12 @@ class VideoBatchToolApp:
                 visit(child)
 
         visit(self.root)
+
+        # 确保取消与暂停按钮具备完整气泡说明（即便初始处于 DISABLED 状态）
+        if hasattr(self, "cancel_btn"):
+            self.cancel_btn._button_tooltip = ButtonTooltip(self.cancel_btn, descriptions["取消"])
+        if hasattr(self, "stop_btn"):
+            self.stop_btn._button_tooltip = ButtonTooltip(self.stop_btn, descriptions["暂停"])
 
     # File browsing callbacks
     def _apply_jk_to_ui(self, filename):
@@ -2056,7 +2065,8 @@ class VideoBatchToolApp:
             self.stop_requested = True
             self.resume_event.clear()
             self.stop_btn.config(text="▶  继续", style="Primary.TButton", command=self.resume_processing)
-            self.stop_btn._button_tooltip.text = "继续处理当前未完成的视频。"
+            if hasattr(self.stop_btn, "_button_tooltip") and self.stop_btn._button_tooltip:
+                self.stop_btn._button_tooltip.text = "【继续批处理】\n点击将从当前暂停的位置继续向下批量处理剩余的视频文件。"
             self.log("收到暂停指令，当前文件停止后可继续处理...", "WARNING")
             self.status_var.set("已暂停，等待继续...")
 
@@ -2066,7 +2076,12 @@ class VideoBatchToolApp:
             self.stop_requested = False
             self.resume_event.set()
             self.stop_btn.config(text="⏸  暂停", style="Stop.TButton", command=self.stop_processing)
-            self.stop_btn._button_tooltip.text = "暂停当前任务，当前文件停止后可点击继续。"
+            if hasattr(self.stop_btn, "_button_tooltip") and self.stop_btn._button_tooltip:
+                self.stop_btn._button_tooltip.text = (
+                    "【暂停批处理】\n"
+                    "点击将暂停当前任务，待当前正在处理的文件完成后挂起；\n"
+                    "暂停后按钮将切换为“继续”，可随时点击恢复批处理。"
+                )
             self.log("继续处理视频...", "INFO")
 
     def cancel_processing(self):
@@ -3960,167 +3975,12 @@ class VideoBatchToolApp:
         self.cancel_btn.config(state=tk.DISABLED)
         self.stop_btn.config(state=tk.DISABLED)
         self.stop_btn.config(text="⏸  暂停", style="Stop.TButton", command=self.stop_processing)
-        self.stop_btn._button_tooltip.text = "暂停当前任务，当前文件停止后可点击继续。"
-
-    def _setup_drag_and_drop(self):
-        """设置 Windows 原生文件与文件夹拖拽支持 (Drag & Drop, 纯标准库 ctypes 无外部依赖)。"""
-        if not sys.platform.startswith("win"):
-            return
-        try:
-            import ctypes
-            from ctypes import wintypes
-
-            # 兜底 sys.stdout / sys.stderr，防止 PyInstaller windowed 模式下
-            # ctypes 回调内部触发未捕获异常时调用 Py_FatalError 导致应用闪退
-            class _SafeNullWriter:
-                def write(self, _s): pass
-                def flush(self): pass
-            if sys.stdout is None:
-                sys.stdout = _SafeNullWriter()
-            if sys.stderr is None:
-                sys.stderr = _SafeNullWriter()
-
-            WM_DROPFILES = 0x0233
-            GWLP_WNDPROC = -4
-            GA_ROOT = 2
-
-            is_64bit = ctypes.sizeof(ctypes.c_void_p) == 8
-            LRESULT = ctypes.c_int64 if is_64bit else ctypes.c_long
-            WPARAM = ctypes.c_uint64 if is_64bit else ctypes.c_uint
-            LPARAM = ctypes.c_int64 if is_64bit else ctypes.c_long
-
-            WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, WPARAM, LPARAM)
-
-            user32 = ctypes.windll.user32
-            shell32 = ctypes.windll.shell32
-
-            GetWindowLongPtrW = user32.GetWindowLongPtrW if hasattr(user32, "GetWindowLongPtrW") else user32.GetWindowLongW
-            GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
-            GetWindowLongPtrW.restype = ctypes.c_void_p
-
-            SetWindowLongPtrW = user32.SetWindowLongPtrW if hasattr(user32, "SetWindowLongPtrW") else user32.SetWindowLongW
-            SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_void_p]
-            SetWindowLongPtrW.restype = ctypes.c_void_p
-
-            CallWindowProcW = user32.CallWindowProcW
-            CallWindowProcW.argtypes = [ctypes.c_void_p, wintypes.HWND, wintypes.UINT, WPARAM, LPARAM]
-            CallWindowProcW.restype = LRESULT
-
-            shell32.DragAcceptFiles.argtypes = [wintypes.HWND, wintypes.BOOL]
-            shell32.DragAcceptFiles.restype = None
-
-            shell32.DragQueryFileW.argtypes = [ctypes.c_void_p, wintypes.UINT, wintypes.LPWSTR, wintypes.UINT]
-            shell32.DragQueryFileW.restype = wintypes.UINT
-
-            shell32.DragFinish.argtypes = [ctypes.c_void_p]
-            shell32.DragFinish.restype = None
-
-            self.root.update_idletasks()
-            client_hwnd = self.root.winfo_id()
-            top_hwnd = user32.GetAncestor(client_hwnd, GA_ROOT) or user32.GetParent(client_hwnd) or client_hwnd
-
-            def handle_drop(hDrop):
-                try:
-                    count = shell32.DragQueryFileW(hDrop, 0xFFFFFFFF, None, 0)
-                    paths = []
-                    for i in range(count):
-                        buf = ctypes.create_unicode_buffer(1024)
-                        shell32.DragQueryFileW(hDrop, i, buf, 1024)
-                        if buf.value:
-                            paths.append(buf.value)
-                    shell32.DragFinish(hDrop)
-                    if paths:
-                        self.root.after_idle(self._on_files_dropped, paths)
-                except BaseException as e:
-                    try:
-                        self.log(f"拖拽处理发生异常: {e}", "WARNING")
-                    except Exception:
-                        pass
-
-            # 预先获取顶层窗口原过程指针，避免在替换那一瞬重入导致指针为 NULL
-            orig_proc = GetWindowLongPtrW(top_hwnd, GWLP_WNDPROC)
-            if not orig_proc:
-                return
-
-            def wnd_proc(hWnd, msg, wParam, lParam):
-                try:
-                    if msg == WM_DROPFILES:
-                        handle_drop(wParam)
-                        return 0
-                except BaseException:
-                    pass
-                try:
-                    return CallWindowProcW(orig_proc, hWnd, msg, wParam, lParam)
-                except BaseException:
-                    return 0
-
-            # 强引用保存，防止 Python GC 回收导致内存悬空指针
-            self._dnd_wndproc_ref = WNDPROC(wnd_proc)
-            self._dnd_top_hwnd = top_hwnd
-            self._dnd_orig_proc = orig_proc
-
-            shell32.DragAcceptFiles(top_hwnd, True)
-            SetWindowLongPtrW(top_hwnd, GWLP_WNDPROC, ctypes.cast(self._dnd_wndproc_ref, ctypes.c_void_p))
-
-            # 窗口关闭时安全还原原过程
-            def on_root_destroy(event):
-                if event.widget == self.root and hasattr(self, "_dnd_orig_proc") and self._dnd_orig_proc:
-                    try:
-                        shell32.DragAcceptFiles(self._dnd_top_hwnd, False)
-                        SetWindowLongPtrW(self._dnd_top_hwnd, GWLP_WNDPROC, self._dnd_orig_proc)
-                        self._dnd_orig_proc = None
-                    except Exception:
-                        pass
-            self.root.bind("<Destroy>", on_root_destroy, add="+")
-
-        except Exception as e:
-            try:
-                self.log(f"初始化拖拽支持失败: {e}", "WARNING")
-            except Exception:
-                pass
-
-    def _on_files_dropped(self, paths):
-        """处理通过 Windows 拖拽释放到窗口中的文件或目录。"""
-        if not paths:
-            return
-        try:
-            first_path = os.path.normpath(paths[0])
-            ext = os.path.splitext(first_path)[1].lower()
-
-            # 拖入字体文件
-            if ext in ('.ttf', '.otf', '.ttc'):
-                self.font_file_var.set(first_path)
-                self.log(f"拖拽载入字体文件: {first_path}", "INFO")
-                self.schedule_preview_refresh()
-                return
-
-            # 拖入目录或视频文件
-            if os.path.isdir(first_path) or ext in VIDEO_EXTENSIONS:
-                self.input_path_var.set(first_path)
-                if not self.save_dir_var.get():
-                    if os.path.isdir(first_path):
-                        self.save_dir_var.set(first_path)
-                    else:
-                        self.save_dir_var.set(os.path.dirname(first_path))
-                if os.path.isfile(first_path):
-                    self._apply_jk_to_ui(os.path.basename(first_path))
-                elif os.path.isdir(first_path):
-                    fname = None
-                    try:
-                        for f in sorted(os.listdir(first_path)):
-                            if os.path.splitext(f)[1].lower() in VIDEO_EXTENSIONS:
-                                fname = f
-                                break
-                    except Exception:
-                        pass
-                    if fname:
-                        self._apply_jk_to_ui(fname)
-                self._on_input_path_edited()
-                self.log(f"拖拽载入输入路径: {first_path}", "INFO")
-            else:
-                self.log(f"不支持拖入该文件格式: {first_path}", "WARNING")
-        except Exception as e:
-            self.log(f"拖拽载入文件处理失败: {e}", "ERROR")
+        if hasattr(self.stop_btn, "_button_tooltip") and self.stop_btn._button_tooltip:
+            self.stop_btn._button_tooltip.text = (
+                "【暂停批处理】\n"
+                "点击将暂停当前任务，待当前正在处理的文件完成后挂起；\n"
+                "暂停后按钮将切换为“继续”，可随时点击恢复批处理。"
+            )
 
 def run_selftest():
     """打包自检(--selftest): 确认单文件 exe 自带 ffmpeg/ffprobe/字体, 无需外部依赖。
