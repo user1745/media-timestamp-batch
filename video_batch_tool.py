@@ -461,34 +461,81 @@ class ToggleSwitch(tk.Frame):
 
 
 class ButtonTooltip:
-    """为按钮提供鼠标悬浮说明。"""
+    """为控件（包括按钮、Toggle 开关及其复合子部件）提供鼠标悬浮说明。"""
     def __init__(self, widget, text):
         self.widget = widget
         self.text = text
         self.window = None
-        widget.bind("<Enter>", self.show, add="+")
-        widget.bind("<Leave>", self.hide, add="+")
+        self._hide_id = None
+        self._bind_all(widget)
+
+    def _bind_all(self, w):
+        w.bind("<Enter>", self.show, add="+")
+        w.bind("<Leave>", self.hide, add="+")
+        for child in w.winfo_children():
+            self._bind_all(child)
 
     def show(self, _event=None):
-        if self.window or str(self.widget["state"]) == "disabled":
+        if self._hide_id:
+            try:
+                self.widget.after_cancel(self._hide_id)
+            except Exception:
+                pass
+            self._hide_id = None
+        if self.window:
             return
-        self.window = tk.Toplevel(self.widget)
-        self.window.wm_overrideredirect(True)
-        self.window.attributes("-topmost", True)
-        label = tk.Label(
-            self.window, text=self.text, bg="#fff8dc", fg="#202020",
-            relief="solid", borderwidth=1, padx=6, pady=3,
-            font=("Microsoft YaHei", 9)
-        )
-        label.pack()
-        self.window.update_idletasks()
-        x = self.widget.winfo_rootx() + 8
-        y = self.widget.winfo_rooty() + self.widget.winfo_height() + 4
-        self.window.geometry(f"+{x}+{y}")
+        try:
+            if hasattr(self.widget, "keys") and "state" in self.widget.keys() and str(self.widget["state"]) == "disabled":
+                return
+        except Exception:
+            pass
+
+        try:
+            self.window = tk.Toplevel(self.widget)
+            self.window.wm_overrideredirect(True)
+            self.window.attributes("-topmost", True)
+            label = tk.Label(
+                self.window, text=self.text, bg="#fff8dc", fg="#202020",
+                relief="solid", borderwidth=1, padx=7, pady=4,
+                font=("Microsoft YaHei", 9), justify=tk.LEFT
+            )
+            label.pack()
+            self.window.update_idletasks()
+            x = self.widget.winfo_rootx() + 8
+            y = self.widget.winfo_rooty() + self.widget.winfo_height() + 4
+            # 屏幕右边缘防溢出处理
+            screen_w = self.widget.winfo_screenwidth()
+            tip_w = self.window.winfo_width()
+            if x + tip_w > screen_w - 10:
+                x = max(10, screen_w - tip_w - 10)
+            self.window.geometry(f"+{x}+{y}")
+        except Exception:
+            if self.window:
+                try:
+                    self.window.destroy()
+                except Exception:
+                    pass
+                self.window = None
 
     def hide(self, _event=None):
+        if self._hide_id:
+            try:
+                self.widget.after_cancel(self._hide_id)
+            except Exception:
+                pass
+        # 80ms 防抖延时：鼠标在 Toggle 开关的 Canvas 与 Label 之间滑动时保持提示不闪烁
+        try:
+            self._hide_id = self.widget.after(80, self._do_hide)
+        except Exception:
+            self._do_hide()
+
+    def _do_hide(self):
+        self._hide_id = None
         if self.window:
-            self.window.destroy()
+            try:
+                self.window.destroy()
+            except Exception:
+                pass
             self.window = None
 
 class VideoBatchToolApp:
@@ -962,7 +1009,6 @@ class VideoBatchToolApp:
             bg="#ffffff"
         )
         self.compress_toggle_btn.pack(side=tk.LEFT, padx=(0, 6))
-        ButtonTooltip(self.compress_toggle_btn, "开启后，若处理后的视频体积大于目标大小，将自动进行二次两趟编码压缩至目标大小以内。关闭则保留原始处理画质。")
 
         self.target_mb_spin = ttk.Spinbox(compress_box, from_=1, to=2000, width=5, textvariable=self.target_mb_var)
         self.target_mb_spin.pack(side=tk.LEFT)
@@ -1312,7 +1358,7 @@ class VideoBatchToolApp:
             widgets[3].grid(row=1, column=4, sticky=tk.W, pady=(6, 0))
 
     def _install_button_tooltips(self):
-        """递归为窗口中的按钮和复选按钮绑定使用说明。"""
+        """递归为窗口中的按钮、Toggle 开关及复选按钮绑定详细使用说明。"""
         descriptions = {
             "选择文件": "选择一个视频文件作为输入。",
             "选择文件夹": "选择包含视频的文件夹作为输入。",
@@ -1322,16 +1368,37 @@ class VideoBatchToolApp:
             "暂停": "暂停当前任务，当前文件停止后可点击继续。",
             "继续": "继续处理当前未完成的视频。",
             "开始": "开始批量处理视频。",
-            "启用裁剪拉伸": "按下方四边裁剪宽度裁掉画面边缘, 再拉伸到 1920x1080。",
-            "启用动态时间戳": "在视频画面上叠加动态时间戳水印。",
-            "启用字体自动反色": "字色随背景明暗自动切换: 暗底白字 / 浅底黑字。",
-            "启用字体描边": "在时间戳字符周围画一圈描边 (FFmpeg drawtext borderw/bordercolor)。取消勾选则不画描边。",
+            # 5 个 Toggle 开关的使用说明提示
+            "启用裁剪拉伸": (
+                "【启用裁剪拉伸】\n"
+                "开启后，按下方设置的四边裁剪像素裁切源画面边缘，并拉伸统一缩放到 1920×1080 交付标准分辨率；\n"
+                "关闭则保持原始视频画质与分辨率不变。"
+            ),
+            "启用动态时间戳": (
+                "【启用动态时间戳】\n"
+                "开启后，在视频画面指定位置自动渲染叠加带实时秒数递增的动态时间戳；\n"
+                "关闭则不添加时间戳水印。"
+            ),
+            "启用字体自动反色": (
+                "【启用字体自动反色】\n"
+                "开启后，时间戳文字将实时采样底层画面明暗背景，自动切换黑白字（暗底呈现白字、浅底呈现黑字），\n"
+                "确保在复杂明暗变换画面下始终清晰可辨。"
+            ),
+            "启用字体描边": (
+                "【启用字体描边】\n"
+                "开启后，在时间戳文字边缘添加高对比度描边（可自定义描边宽度与颜色），\n"
+                "进一步增强文字立体感与复杂背景下的辨识度。"
+            ),
+            "启用目标体积二次压缩 (≤MB):": (
+                "【启用目标体积二次压缩】\n"
+                "开启后，若处理后的视频体积超出右侧设定的目标 MB 上限，工具将自动启动极优二次两趟编码将其压缩至目标体积以内；\n"
+                "若已达标或关闭则直接保留最高画质。"
+            ),
         }
 
         def visit(parent):
             for child in parent.winfo_children():
                 if isinstance(child, ToggleSwitch):
-                    # ToggleSwitch 自绘控件, 没有 cget("text"), 直接用 text 属性
                     tip = descriptions.get(child.text, f"切换{child.text}设置。")
                     child._button_tooltip = ButtonTooltip(child, tip)
                     visit(child)
@@ -3903,34 +3970,54 @@ class VideoBatchToolApp:
             import ctypes
             from ctypes import wintypes
 
-            user32 = ctypes.windll.user32
-            shell32 = ctypes.windll.shell32
+            # 兜底 sys.stdout / sys.stderr，防止 PyInstaller windowed 模式下
+            # ctypes 回调内部触发未捕获异常时调用 Py_FatalError 导致应用闪退
+            class _SafeNullWriter:
+                def write(self, _s): pass
+                def flush(self): pass
+            if sys.stdout is None:
+                sys.stdout = _SafeNullWriter()
+            if sys.stderr is None:
+                sys.stderr = _SafeNullWriter()
 
             WM_DROPFILES = 0x0233
             GWLP_WNDPROC = -4
-            LRESULT = ctypes.c_int64 if ctypes.sizeof(ctypes.c_void_p) == 8 else ctypes.c_long
-            WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
+            GA_ROOT = 2
 
-            SetWindowLongPtr = user32.SetWindowLongPtrW if hasattr(user32, "SetWindowLongPtrW") else user32.SetWindowLongW
-            SetWindowLongPtr.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_void_p]
-            SetWindowLongPtr.restype = ctypes.c_void_p
+            is_64bit = ctypes.sizeof(ctypes.c_void_p) == 8
+            LRESULT = ctypes.c_int64 if is_64bit else ctypes.c_long
+            WPARAM = ctypes.c_uint64 if is_64bit else ctypes.c_uint
+            LPARAM = ctypes.c_int64 if is_64bit else ctypes.c_long
 
-            CallWindowProc = user32.CallWindowProcW
-            CallWindowProc.argtypes = [ctypes.c_void_p, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
-            CallWindowProc.restype = LRESULT
+            WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, WPARAM, LPARAM)
+
+            user32 = ctypes.windll.user32
+            shell32 = ctypes.windll.shell32
+
+            GetWindowLongPtrW = user32.GetWindowLongPtrW if hasattr(user32, "GetWindowLongPtrW") else user32.GetWindowLongW
+            GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
+            GetWindowLongPtrW.restype = ctypes.c_void_p
+
+            SetWindowLongPtrW = user32.SetWindowLongPtrW if hasattr(user32, "SetWindowLongPtrW") else user32.SetWindowLongW
+            SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_void_p]
+            SetWindowLongPtrW.restype = ctypes.c_void_p
+
+            CallWindowProcW = user32.CallWindowProcW
+            CallWindowProcW.argtypes = [ctypes.c_void_p, wintypes.HWND, wintypes.UINT, WPARAM, LPARAM]
+            CallWindowProcW.restype = LRESULT
 
             shell32.DragAcceptFiles.argtypes = [wintypes.HWND, wintypes.BOOL]
             shell32.DragAcceptFiles.restype = None
 
-            shell32.DragQueryFileW.argtypes = [wintypes.HANDLE, wintypes.UINT, wintypes.LPWSTR, wintypes.UINT]
+            shell32.DragQueryFileW.argtypes = [ctypes.c_void_p, wintypes.UINT, wintypes.LPWSTR, wintypes.UINT]
             shell32.DragQueryFileW.restype = wintypes.UINT
 
-            shell32.DragFinish.argtypes = [wintypes.HANDLE]
+            shell32.DragFinish.argtypes = [ctypes.c_void_p]
             shell32.DragFinish.restype = None
 
             self.root.update_idletasks()
             client_hwnd = self.root.winfo_id()
-            toplevel_hwnd = user32.GetParent(client_hwnd)
+            top_hwnd = user32.GetAncestor(client_hwnd, GA_ROOT) or user32.GetParent(client_hwnd) or client_hwnd
 
             def handle_drop(hDrop):
                 try:
@@ -3939,52 +4026,101 @@ class VideoBatchToolApp:
                     for i in range(count):
                         buf = ctypes.create_unicode_buffer(1024)
                         shell32.DragQueryFileW(hDrop, i, buf, 1024)
-                        paths.append(buf.value)
+                        if buf.value:
+                            paths.append(buf.value)
                     shell32.DragFinish(hDrop)
                     if paths:
                         self.root.after_idle(self._on_files_dropped, paths)
-                except Exception:
+                except BaseException as e:
+                    try:
+                        self.log(f"拖拽处理发生异常: {e}", "WARNING")
+                    except Exception:
+                        pass
+
+            # 预先获取顶层窗口原过程指针，避免在替换那一瞬重入导致指针为 NULL
+            orig_proc = GetWindowLongPtrW(top_hwnd, GWLP_WNDPROC)
+            if not orig_proc:
+                return
+
+            def wnd_proc(hWnd, msg, wParam, lParam):
+                try:
+                    if msg == WM_DROPFILES:
+                        handle_drop(wParam)
+                        return 0
+                except BaseException:
                     pass
+                try:
+                    return CallWindowProcW(orig_proc, hWnd, msg, wParam, lParam)
+                except BaseException:
+                    return 0
 
-            self._dnd_handlers = {}
-            for hwnd in filter(None, (client_hwnd, toplevel_hwnd)):
-                shell32.DragAcceptFiles(hwnd, True)
-                old_p_holder = [None]
-                def make_proc(holder):
-                    def wnd_proc(hWnd, msg, wParam, lParam):
-                        if msg == WM_DROPFILES:
-                            handle_drop(wParam)
-                            return 0
-                        return CallWindowProc(holder[0], hWnd, msg, wParam, lParam)
-                    return WNDPROC(wnd_proc)
+            # 强引用保存，防止 Python GC 回收导致内存悬空指针
+            self._dnd_wndproc_ref = WNDPROC(wnd_proc)
+            self._dnd_top_hwnd = top_hwnd
+            self._dnd_orig_proc = orig_proc
 
-                c_proc = make_proc(old_p_holder)
-                old_p_holder[0] = SetWindowLongPtr(hwnd, GWLP_WNDPROC, ctypes.cast(c_proc, ctypes.c_void_p))
-                self._dnd_handlers[hwnd] = (c_proc, old_p_holder[0])
-        except Exception:
-            pass
+            shell32.DragAcceptFiles(top_hwnd, True)
+            SetWindowLongPtrW(top_hwnd, GWLP_WNDPROC, ctypes.cast(self._dnd_wndproc_ref, ctypes.c_void_p))
+
+            # 窗口关闭时安全还原原过程
+            def on_root_destroy(event):
+                if event.widget == self.root and hasattr(self, "_dnd_orig_proc") and self._dnd_orig_proc:
+                    try:
+                        shell32.DragAcceptFiles(self._dnd_top_hwnd, False)
+                        SetWindowLongPtrW(self._dnd_top_hwnd, GWLP_WNDPROC, self._dnd_orig_proc)
+                        self._dnd_orig_proc = None
+                    except Exception:
+                        pass
+            self.root.bind("<Destroy>", on_root_destroy, add="+")
+
+        except Exception as e:
+            try:
+                self.log(f"初始化拖拽支持失败: {e}", "WARNING")
+            except Exception:
+                pass
 
     def _on_files_dropped(self, paths):
         """处理通过 Windows 拖拽释放到窗口中的文件或目录。"""
         if not paths:
             return
-        first_path = os.path.normpath(paths[0])
-        ext = os.path.splitext(first_path)[1].lower()
+        try:
+            first_path = os.path.normpath(paths[0])
+            ext = os.path.splitext(first_path)[1].lower()
 
-        # 拖入字体文件
-        if ext in ('.ttf', '.otf', '.ttc'):
-            self.font_file_var.set(first_path)
-            self.log(f"拖拽载入字体文件: {first_path}", "INFO")
-            self.schedule_preview_refresh()
-            return
+            # 拖入字体文件
+            if ext in ('.ttf', '.otf', '.ttc'):
+                self.font_file_var.set(first_path)
+                self.log(f"拖拽载入字体文件: {first_path}", "INFO")
+                self.schedule_preview_refresh()
+                return
 
-        # 拖入目录或视频文件
-        if os.path.isdir(first_path) or ext in VIDEO_EXTENSIONS:
-            self.input_path_var.set(first_path)
-            self._on_input_path_edited()
-            self.log(f"拖拽载入输入路径: {first_path}", "INFO")
-        else:
-            self.log(f"不支持拖入该文件格式: {first_path}", "WARNING")
+            # 拖入目录或视频文件
+            if os.path.isdir(first_path) or ext in VIDEO_EXTENSIONS:
+                self.input_path_var.set(first_path)
+                if not self.save_dir_var.get():
+                    if os.path.isdir(first_path):
+                        self.save_dir_var.set(first_path)
+                    else:
+                        self.save_dir_var.set(os.path.dirname(first_path))
+                if os.path.isfile(first_path):
+                    self._apply_jk_to_ui(os.path.basename(first_path))
+                elif os.path.isdir(first_path):
+                    fname = None
+                    try:
+                        for f in sorted(os.listdir(first_path)):
+                            if os.path.splitext(f)[1].lower() in VIDEO_EXTENSIONS:
+                                fname = f
+                                break
+                    except Exception:
+                        pass
+                    if fname:
+                        self._apply_jk_to_ui(fname)
+                self._on_input_path_edited()
+                self.log(f"拖拽载入输入路径: {first_path}", "INFO")
+            else:
+                self.log(f"不支持拖入该文件格式: {first_path}", "WARNING")
+        except Exception as e:
+            self.log(f"拖拽载入文件处理失败: {e}", "ERROR")
 
 def run_selftest():
     """打包自检(--selftest): 确认单文件 exe 自带 ffmpeg/ffprobe/字体, 无需外部依赖。

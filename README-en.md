@@ -51,7 +51,8 @@ English | [简体中文](README.md)
 | **Crop & scale** | Crop by any margin then stretch to 1920×1080. Font size, offsets and outline width are all specified in **source-video pixels**, so toggling the feature never shifts the layout. |
 | **Batch processing** | One file or a whole folder (forced recursive subfolder traversal and folder structure preservation). Toggle switch for optional two-pass target size compression (default ≤ 15 MB or custom/disabled) and exported matching `.jpg` cover. |
 | **Encoder speed presets** | `ultrafast` / `fast` / `medium` / GPU hardware acceleration (auto-detects NVIDIA NVENC, Intel QSV, AMD AMF). GPU failures automatically fall back to CPU. |
-| **Native Drag & Drop** | Drag and drop video files or folders directly into the window to load paths, or drop font files to switch fonts. Pure standard library implementation. |
+| **Native Drag & Drop** | Drag and drop video files or folders directly into any part of the window to load paths, or drop font files to switch fonts; deeply reinforced Win32 message dispatch and memory handle lifecycle preventing crashes. |
+| **Hover Tooltips** | All 5 capsule Toggle switches feature mouse-hover tooltips detailing their behavior and operational impact, disappearing smoothly on mouse leave. |
 | **JK16 / JK5 rules** | Files whose names contain `JK16` or `JK5` automatically get a preset rendering profile. |
 | **Native dialogs** | All prompts use `tkinter.messagebox`, inheriting your Windows theme, DPI scaling, system fonts and colours. No custom-drawn popups. |
 | **Pause / resume / cancel** | Interrupt a batch run at any time; cancelling removes the incomplete output directory for you. |
@@ -157,14 +158,17 @@ Numbering: spaces are skipped, all other visible characters are numbered from `1
 </details>
 
 <details>
-<summary><b>The four switches</b></summary>
+<summary><b>The Five Toggle Switches (with Hover Tooltips)</b></summary>
+
+Hovering over any Toggle switch displays an instructional tooltip explaining its functionality, which disappears when moving the mouse away:
 
 | Switch | Effect |
 | --- | --- |
-| **Crop & scale** | Crop by the four margins, then stretch to 1920×1080 |
-| **Dynamic timestamp** | Overlay the ticking timestamp |
-| **Auto contrast colours** | Flip between black and white glyphs based on background brightness |
-| **Font outline** | Add an outline; the colour can default to the automatic contrast pair |
+| **Secondary Target Compression** | Run two-pass x264 compression if output exceeds target size (default 15MB, adjustable); keep full quality if disabled |
+| **Crop & scale** | Crop by the four margins, then stretch to standard 1920×1080 resolution |
+| **Dynamic timestamp** | Overlay the real-time ticking timestamp |
+| **Auto contrast colours** | Flip between black and white glyphs based on background brightness for clarity |
+| **Font outline** | Add high-contrast outline borders; color can automatically pick the contrast pair |
 
 </details>
 
