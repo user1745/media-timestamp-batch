@@ -9,6 +9,7 @@ import shutil
 import re
 import math
 import struct
+import json
 import calendar
 import unicodedata
 from datetime import datetime
@@ -45,6 +46,50 @@ APP_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__
 ))
 DEFAULT_FONT_NAME = "凤凰点阵体VonwaonBitmap16px.ttf"
+CONFIG_FILE_NAME = "video_batch_tool_config.json"
+
+
+def get_config_path():
+    """获取配置文件路径: 优先存放在 exe 同目录下(绿色便携模式), 若无写权限则存到 APPDATA。"""
+    portable_path = os.path.join(APP_DIR, CONFIG_FILE_NAME)
+    try:
+        if os.path.exists(portable_path):
+            with open(portable_path, "a", encoding="utf-8") as f:
+                pass
+            return portable_path
+        else:
+            with open(portable_path, "w", encoding="utf-8") as f:
+                pass
+            os.remove(portable_path)
+            return portable_path
+    except Exception:
+        pass
+
+    appdata = os.environ.get("APPDATA") or tempfile.gettempdir()
+    cfg_dir = os.path.join(appdata, "video_batch_tool")
+    try:
+        os.makedirs(cfg_dir, exist_ok=True)
+    except Exception:
+        pass
+    return os.path.join(cfg_dir, "config.json")
+
+
+def _safe_copy_font(src, dst):
+    """带缓存的字体复制: 若目标文件已存在且大小及修改时间一致, 则跳过磁盘写入, 消除预览时的冗余 I/O。"""
+    try:
+        if not src or not os.path.exists(src):
+            return None
+        if os.path.exists(dst):
+            st_s = os.stat(src)
+            st_d = os.stat(dst)
+            if st_s.st_size == st_d.st_size and abs(st_s.st_mtime - st_d.st_mtime) < 1.0:
+                return dst
+        shutil.copy2(src, dst)
+        return dst
+    except Exception:
+        if os.path.exists(dst) and os.path.getsize(dst) > 0:
+            return dst
+        return None
 
 
 # ---------------------------------------------------------------------------
@@ -514,6 +559,10 @@ class VideoBatchToolApp:
         # State Variables - Timestamp & Controls
         self.enable_timestamp_var = tk.BooleanVar(value=True)
         self.enable_outline_var = tk.BooleanVar(value=True)
+        self.recursive_scan_var = tk.BooleanVar(value=True)
+        self.enable_compress_var = tk.BooleanVar(value=True)
+        self.target_mb_var = tk.StringVar(value="15")
+        self.preview_sec_var = tk.StringVar(value="0")
         self.time_format_var = tk.StringVar(value=TIMESTAMP_FORMATS[0][0])
         self.position_var = tk.StringVar(value="左上")
         self.font_color_var = tk.StringVar(value="#ffffff")
@@ -597,6 +646,14 @@ class VideoBatchToolApp:
         # 启动即写明资源来源(内置 / exe 同目录 / 本机 PATH), 用来确认单文件 exe
         # 到底在用内置资源还是本机已安装的环境。队列随后由日志线程消费输出。
         self._log_environment_sources()
+
+        # 加载上次记忆的用户配置, 并按配置同步控件状态
+        self.load_config()
+        self._sync_crop_widgets()
+        self._sync_outline_widgets()
+        self._sync_compress_widgets()
+        self._refresh_color_swatches()
+        self.root.protocol("WM_DELETE_WINDOW", self.on_close)
 
         # Start periodic log & preview consumers
         self.root.after(100, self.process_log_queue)
@@ -920,6 +977,23 @@ class VideoBatchToolApp:
         )
         preset_combobox.grid(row=2, column=1, columnspan=2, sticky=tk.EW, pady=3)
 
+        # Row 3: Scan & Target Size Settings
+        ttk.Label(grid_frame, text="处理选项:", style="SubHeader.TLabel").grid(row=3, column=0, sticky=tk.W, pady=3, padx=(0, 6))
+        scan_compress_frame = ttk.Frame(grid_frame, style="InnerCard.TFrame")
+        scan_compress_frame.grid(row=3, column=1, columnspan=2, sticky=tk.EW, pady=3)
+
+        subfolder_check = ttk.Checkbutton(scan_compress_frame, text="包含子目录", variable=self.recursive_scan_var)
+        subfolder_check.pack(side=tk.LEFT, padx=(0, 16))
+        ButtonTooltip(subfolder_check, "选择文件夹时，是否递归查找并批量处理所有子目录下的视频。")
+
+        compress_check = ttk.Checkbutton(scan_compress_frame, text="启用目标体积二次压缩(≤MB):", variable=self.enable_compress_var, command=self._sync_compress_widgets)
+        compress_check.pack(side=tk.LEFT, padx=(0, 6))
+        ButtonTooltip(compress_check, "开启后，若处理后的视频体积大于目标大小，将自动进行二次两趟编码压缩至目标大小以内。关闭则保留原始处理画质。")
+
+        self.target_mb_spin = ttk.Spinbox(scan_compress_frame, from_=1, to=2000, width=5, textvariable=self.target_mb_var)
+        self.target_mb_spin.pack(side=tk.LEFT)
+        ButtonTooltip(self.target_mb_spin, "二次压缩的目标文件大小 (单位: MB)。默认 15MB。")
+
         # ---------------- 📑 Section 2: Timestamp Parameters & Controls Card ----------------
         param_card = ttk.Frame(left_col, style="Card.TFrame", padding=12)
         param_card.pack(side=tk.TOP, fill=tk.X, pady=(0, 10))
@@ -1222,6 +1296,19 @@ class VideoBatchToolApp:
         )
         self.preview_label.pack(fill=tk.BOTH, expand=True)
 
+        # 预览区底部控制条: 截帧时间点设置
+        preview_ctrl_bar = ttk.Frame(self.preview_card, style="InnerCard.TFrame")
+        preview_ctrl_bar.pack(fill=tk.X, pady=(2, 0))
+        ttk.Label(preview_ctrl_bar, text="预览截帧时间:", style="SubHeader.TLabel").pack(side=tk.LEFT, padx=(0, 4))
+        preview_sec_spin = ttk.Spinbox(preview_ctrl_bar, from_=0, to=7200, width=5, textvariable=self.preview_sec_var, command=self.schedule_preview_refresh)
+        preview_sec_spin.pack(side=tk.LEFT, padx=(0, 6))
+        preview_sec_spin.bind("<KeyRelease>", lambda e: self.schedule_preview_refresh())
+        ButtonTooltip(preview_sec_spin, "指定用于预览的视频时间戳（秒）。\n若片头有纯黑场或片头动画，可调整为 1s 或 5s 查看实际画面效果。")
+        for s in (0, 1, 3, 5):
+            btn = ttk.Button(preview_ctrl_bar, text=f"{s}s", width=3, style="Primary.TButton",
+                             command=lambda val=s: self._set_preview_sec(val))
+            btn.pack(side=tk.LEFT, padx=2)
+
     def _on_toggle_row_configure(self, event):
         """开关行宽度变化时按可用宽度重新排布(单行/双行切换)。"""
         if event.widget is not self._toggle_row:
@@ -1475,13 +1562,12 @@ class VideoBatchToolApp:
             return False
         ext = os.path.splitext(font_path)[1].lower() or ".ttf"
         dst = os.path.join(tempfile.gettempdir(), f"video_batch_tool_font{ext}")
-        try:
-            shutil.copy2(font_path, dst)
+        res = _safe_copy_font(font_path, dst)
+        if res:
             self._prepared_font_path = dst
             return True
-        except Exception:
-            self._prepared_font_path = None
-            return False
+        self._prepared_font_path = None
+        return False
 
     def _get_preview_source(self):
         """返回预览源视频: 输入为文件则直接用, 为目录则取第一个视频文件
@@ -1734,6 +1820,7 @@ class VideoBatchToolApp:
             "outline": self._outline_spec(self.font_color_var.get().strip() or "#ffffff"),
             "outline_w": self._outline_width(),
             "preview_w": self._preview_width(),
+            "preview_sec": self.preview_sec_var.get().strip(),
         }
 
         self._preview_running = True
@@ -1771,10 +1858,17 @@ class VideoBatchToolApp:
 
             # 修复时间戳偏差: 强制把当前帧的 pts 重置为 0,确保 drawtext
             # 渲染的时间 = 用户在"起始时间"里设置的精确时刻(起始时间 + 0 秒)。
-            # 之前 -ss 1 直接截帧,实际取到的是最近的 keyframe,pts 通常为几秒
-            # (GOP=3~4s 时常见 ≈3s),导致预览时间总比面板多 3 秒左右。
             # 这里把 pts 归零后,无论后续 -ss 调到哪个时间点,都稳定显示起始时间。
             prefix_parts.append("setpts=PTS-STARTPTS")
+
+            preview_sec = "0"
+            try:
+                sec_val = float(snap.get("preview_sec", "0") or "0")
+                if sec_val < 0:
+                    sec_val = 0.0
+                preview_sec = f"{sec_val:.2f}"
+            except Exception:
+                preview_sec = "0"
 
             out_png = os.path.join(tempfile.gettempdir(), "video_batch_tool_preview.png")
 
@@ -1785,7 +1879,7 @@ class VideoBatchToolApp:
                 font_path = snap["font_file"]
                 ext = os.path.splitext(font_path)[1].lower() or ".ttf"
                 font_dst = os.path.join(tempfile.gettempdir(), f"video_batch_tool_font{ext}")
-                shutil.copy2(font_path, font_dst)
+                _safe_copy_font(font_path, font_dst)
                 font_escaped = font_dst.replace("\\", "/").replace(":", "\\:")
                 vid_w, vid_h = self._probe_video_size(ffmpeg_exe, src_file)
                 for p in prefix_parts:
@@ -1805,8 +1899,8 @@ class VideoBatchToolApp:
                     "outline_w": snap.get("outline_w", 0),
                 }, preview_w=snap["preview_w"])
                 cmd = [
-                    ffmpeg_exe, "-y", "-ss", "0", "-i", src_file,
-                    # 只取第一帧视频: 明确关掉音频/字幕/数据流, 省掉打开与
+                    ffmpeg_exe, "-y", "-ss", preview_sec, "-i", src_file,
+                    # 只取指定帧视频: 明确关掉音频/字幕/数据流, 省掉打开与
                     # 初始化这些解码器的时间(预览每次改动都要跑一遍 ffmpeg)
                     "-an", "-sn", "-dn",
                     "-frames:v", "1",
@@ -1822,7 +1916,7 @@ class VideoBatchToolApp:
                         try:
                             ext = os.path.splitext(font_path)[1].lower() or ".ttf"
                             font_dst = os.path.join(tempfile.gettempdir(), f"video_batch_tool_font{ext}")
-                            shutil.copy2(font_path, font_dst)
+                            _safe_copy_font(font_path, font_dst)
                             font_escaped = font_dst.replace("\\", "/").replace(":", "\\:")
                             fontsize = self._scaled_fontsize(snap["font_pct"], snap["size_scale"])
                             color_val = snap["font_color"]
@@ -1841,11 +1935,11 @@ class VideoBatchToolApp:
 
                 filter_parts.append(f"scale={snap['preview_w']}:-2")
                 filter_str = ",".join(filter_parts)
-                # -ss 0: 从视频开头读取; 配合 setpts=PTS-STARTPTS 让 pts 从 0 起算,
+                # -ss preview_sec: 从指定时间点读取; 配合 setpts=PTS-STARTPTS 让 pts 从 0 起算,
                 # drawtext 渲染的时间精确等于"起始时间",与面板输入完全一致。
                 cmd = [
-                    ffmpeg_exe, "-y", "-ss", "0", "-i", src_file,
-                    # 同上: 预览只要第一帧视频, 不必打开音频/字幕/数据流
+                    ffmpeg_exe, "-y", "-ss", preview_sec, "-i", src_file,
+                    # 同上: 预览只要单帧视频, 不必打开音频/字幕/数据流
                     "-an", "-sn", "-dn",
                     "-frames:v", "1", "-vf", filter_str,
                     # 预览专用: PNG 用最快压缩等级, 少花几十毫秒换回一帧
@@ -1923,6 +2017,9 @@ class VideoBatchToolApp:
         if self.enable_timestamp_var.get():
             if not self._prepare_font_file():
                 return
+
+        # 开始处理前保存当前有效配置
+        self.save_config()
 
         self.is_processing = True
         self.stop_requested = False
@@ -2054,10 +2151,9 @@ class VideoBatchToolApp:
         # Temp dir always resolves to a plain ASCII path like
         # C:/Users/<name>/AppData/Local/Temp/... - safe for FFmpeg fontfile.
         dst = os.path.join(tempfile.gettempdir(), f"video_batch_tool_font{ext}")
-        try:
-            shutil.copy2(font_path, dst)
-        except Exception as e:
-            msg = f"字体文件复制失败：{e}"
+        dst = _safe_copy_font(font_path, dst)
+        if not dst:
+            msg = "字体文件复制失败或无法访问！"
             self.log("  └─ ⚠️ " + msg, "ERROR")
             messagebox.showwarning("字体错误", msg)
             return False
@@ -2203,23 +2299,55 @@ class VideoBatchToolApp:
             pass
         return 0.0
 
+    def _probe_has_audio(self, ffmpeg_exe, file_path):
+        """探测视频文件是否包含音频流。"""
+        ffprobe_exe = find_ffprobe_exe(ffmpeg_exe)
+        if os.path.exists(ffprobe_exe):
+            cmd = [
+                ffprobe_exe, "-v", "error",
+                "-select_streams", "a:0",
+                "-show_entries", "stream=codec_name",
+                "-of", "default=noprint_wrappers=1:nokey=1",
+                file_path
+            ]
+            try:
+                res = subprocess.run(
+                    cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                    text=True, encoding='utf-8', errors='replace',
+                    creationflags=subprocess.CREATE_NO_WINDOW if sys.platform.startswith("win") else 0,
+                    timeout=5
+                )
+                return bool(res.stdout.strip())
+            except Exception:
+                pass
+        return True
+
     def _compress_to_target_size(self, ffmpeg_exe, src_file, out_file,
-                                  target_mb=15, log_prefix="", duration=None):
+                                  target_mb=15, log_prefix="", duration=None,
+                                  speed_preset=None):
         """两阶段编码将视频压缩到目标大小(MB)。
 
         target_mb: 目标大小, 默认 15MB
         duration:  调用方已知时传入(秒), 避免再次 ffprobe; 否则本函数探测。
-                  衔接优化: 处理视频阶段 ffmpeg 已经把 Duration 行打到 stderr,
-                  batch_worker 解析后传进来, 节省 ~300ms ffprobe 冷启动。
-        返回: True 成功, False 失败 (含 stop_requested 触发的中止)。
+        speed_preset: 用户选择的速度预设(使压缩编码器速度与用户选择一致)。
+        返回: True 成功, False 失败或无需压缩 (含 stop_requested 触发的中止)。
         """
-        # 先检查文件大小: 已小于目标大小直接跳过, 也能顺带省下 ffprobe 调用
+        # 检查是否开启了目标体积压缩
+        if hasattr(self, "enable_compress_var") and not self.enable_compress_var.get():
+            return False
+
+        try:
+            target_mb = float(self.target_mb_var.get().strip() or str(target_mb))
+        except Exception:
+            target_mb = 15.0
+
+        # 先检查文件大小: 已小于目标大小直接跳过, 顺带省下后续调用
         try:
             file_size_mb = os.path.getsize(src_file) / (1024 * 1024)
         except OSError:
             file_size_mb = 0.0
-        if file_size_mb <= target_mb * 1.1:
-            self.log(f"{log_prefix}源文件已小于 {target_mb}MB ({file_size_mb:.1f}MB), 无需压缩", "INFO")
+        if file_size_mb <= target_mb * 1.05:
+            self.log(f"{log_prefix}文件体积 ({file_size_mb:.1f}MB) 已在目标体积 (≤{target_mb:.1f}MB) 范围内, 无需二次压缩", "INFO")
             return False
 
         # 需要压缩才探测/接收 duration
@@ -2229,14 +2357,16 @@ class VideoBatchToolApp:
             self.log(f"{log_prefix}无法探测视频时长, 跳过压缩", "WARNING")
             return False
 
+        has_audio = self._probe_has_audio(ffmpeg_exe, src_file)
+        audio_kbps = 96 if has_audio else 0
+
         # 目标视频码率 = (目标大小 * 8192 / 时长) - 音频码率
         # 留 3% 给容器封装开销
         total_kbits = target_mb * 8192 * 0.97
-        audio_kbps = 96
-        video_kbps = max(100, int(total_kbits / duration) - audio_kbps)
+        video_kbps = max(80, int(total_kbits / duration) - audio_kbps)
 
         dur_str = self._fmt_hms(duration)
-        self.log(f"{log_prefix}开始压缩: 时长{duration:.0f}s, 目标视频码率{video_kbps}kbps", "INFO")
+        self.log(f"{log_prefix}开始二次压缩: 时长{duration:.0f}s, 目标≤{target_mb:.1f}MB (视频码率{video_kbps}kbps{' + 音频96kbps' if has_audio else ' 无音频'})", "INFO")
 
         passlog_prefix = os.path.join(os.path.dirname(out_file), "ffmpeg2pass")
         devnull = "NUL" if sys.platform.startswith("win") else "/dev/null"
@@ -2244,12 +2374,21 @@ class VideoBatchToolApp:
         if self.stop_requested:
             return False
 
+        # 自适应编码预设: 避免极速模式被强制拉长到 slow
+        x264_preset = "medium"
+        if speed_preset:
+            sp = speed_preset.lower()
+            if "ultrafast" in sp or "fast" in sp:
+                x264_preset = "fast"
+            elif "medium" in sp:
+                x264_preset = "medium"
+
         # Pass 1 — Popen + readline polling, 过程中显示进度避免"长时间等待"显得卡住
         # 注意: 第 1 遍必须与第 2 遍使用同一 preset, 否则 x264 会因 weightp 等统计参数不一致
         #       直接拒绝编码 ("different weightp setting than first pass")。
         cmd1 = [
             ffmpeg_exe, "-y", "-i", src_file,
-            "-c:v", "libx264", "-preset", "slow",
+            "-c:v", "libx264", "-preset", x264_preset,
             "-b:v", f"{video_kbps}k",
             "-pass", "1", "-passlogfile", passlog_prefix,
             "-an", "-f", "mp4", devnull
@@ -2302,12 +2441,15 @@ class VideoBatchToolApp:
         # Pass 2
         cmd2 = [
             ffmpeg_exe, "-y", "-i", src_file,
-            "-c:v", "libx264", "-preset", "slow",
+            "-c:v", "libx264", "-preset", x264_preset,
             "-b:v", f"{video_kbps}k",
             "-pass", "2", "-passlogfile", passlog_prefix,
-            "-c:a", "aac", "-b:a", f"{audio_kbps}k",
-            out_file
         ]
+        if has_audio:
+            cmd2 += ["-c:a", "aac", "-b:a", f"{audio_kbps}k"]
+        else:
+            cmd2 += ["-an"]
+        cmd2.append(out_file)
         proc2 = subprocess.Popen(
             cmd2, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
             text=True, encoding='utf-8', errors='replace', bufsize=1,
@@ -2408,24 +2550,27 @@ class VideoBatchToolApp:
 
     def get_file_list(self, input_path):
         files_to_process = []
+        recursive = getattr(self, "recursive_scan_var", None)
+        is_recursive = recursive.get() if recursive else True
+
         if os.path.isfile(input_path):
             ext = os.path.splitext(input_path)[1].lower()
             if ext in VIDEO_EXTENSIONS:
                 files_to_process.append(input_path)
         elif os.path.isdir(input_path):
-            for file in os.listdir(input_path):
-                full_p = os.path.join(input_path, file)
-                if os.path.isfile(full_p):
-                    ext = os.path.splitext(file)[1].lower()
-                    if ext in VIDEO_EXTENSIONS:
-                        files_to_process.append(full_p)
-
-            if not files_to_process:
+            if is_recursive:
                 for root, dirs, files in os.walk(input_path):
                     for file in files:
                         ext = os.path.splitext(file)[1].lower()
                         if ext in VIDEO_EXTENSIONS:
                             files_to_process.append(os.path.join(root, file))
+            else:
+                for file in os.listdir(input_path):
+                    full_p = os.path.join(input_path, file)
+                    if os.path.isfile(full_p):
+                        ext = os.path.splitext(file)[1].lower()
+                        if ext in VIDEO_EXTENSIONS:
+                            files_to_process.append(full_p)
 
         return files_to_process
 
@@ -2450,12 +2595,45 @@ class VideoBatchToolApp:
             })
         return (None, None)
 
-    def get_encoder_params(self, raw_codec):
+    def _probe_supported_gpu_encoder(self, ffmpeg_exe):
+        """探测本机实际支持的 GPU 硬件编码器 (NVENC -> QSV -> AMF)。"""
+        if hasattr(self, "_cached_gpu_result"):
+            return self._cached_gpu_result
+
+        candidates = [
+            ("h264_nvenc", ["-preset", "p1"], "hevc_nvenc"),
+            ("h264_qsv", ["-preset", "veryfast"], "hevc_qsv"),
+            ("h264_amf", ["-quality", "speed"], "hevc_amf"),
+        ]
+        flags = subprocess.CREATE_NO_WINDOW if sys.platform.startswith("win") else 0
+        for h264_enc, preset_args, hevc_enc in candidates:
+            try:
+                res = subprocess.run(
+                    [ffmpeg_exe, "-y", "-hide_banner", "-f", "lavfi",
+                     "-i", "color=c=black:s=256x256:d=0.04", "-c:v", h264_enc,
+                     "-frames:v", "1", "-f", "null", "NUL"],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                    creationflags=flags, timeout=3
+                )
+                if res.returncode == 0:
+                    self._cached_gpu_result = (h264_enc, preset_args, hevc_enc)
+                    return self._cached_gpu_result
+            except Exception:
+                pass
+        self._cached_gpu_result = (None, None, None)
+        return self._cached_gpu_result
+
+    def get_encoder_params(self, raw_codec, ffmpeg_exe=""):
         preset_choice = self.preset_var.get()
 
         if "GPU" in preset_choice:
-            # Try GPU acceleration
-            if raw_codec in ["hevc", "h265"]:
+            is_hevc = raw_codec in ["hevc", "h265"]
+            h264_enc, preset_args, hevc_enc = self._probe_supported_gpu_encoder(ffmpeg_exe or find_ffmpeg_exe())
+            if h264_enc:
+                enc = hevc_enc if is_hevc else h264_enc
+                return ["-c:v", enc] + preset_args
+            # 探测失败时默认降级 NVENC 尝试
+            if is_hevc:
                 return ["-c:v", "hevc_nvenc", "-preset", "p1"]
             else:
                 return ["-c:v", "h264_nvenc", "-preset", "p1"]
@@ -2671,6 +2849,20 @@ class VideoBatchToolApp:
         """"启用字体描边"切换: 同步描边宽度/描边颜色控件可用性并刷新预览。"""
         self._sync_outline_widgets()
         self._on_toggle_click()
+
+    def _sync_compress_widgets(self):
+        """二次压缩开关切换: 同步目标大小输入框可用性。"""
+        if hasattr(self, "target_mb_spin"):
+            state = "normal" if self.enable_compress_var.get() else "disabled"
+            try:
+                self.target_mb_spin.configure(state=state)
+            except Exception:
+                pass
+
+    def _set_preview_sec(self, sec):
+        """快捷切换预览截帧时间点。"""
+        self.preview_sec_var.set(str(sec))
+        self.schedule_preview_refresh()
 
     def _on_toggle_click(self):
         """4 个总开关 (启用裁剪拉伸 / 启用动态时间戳 / 启用字体自动反色 / 启用字体描边)
@@ -3116,6 +3308,8 @@ class VideoBatchToolApp:
         # 影响本组判断。四周额外覆盖字形的抗锯齿像素，保证整字同色。
         crop_y = max(0, int(y_base) - 6)
         crop_h = int(line_h) + 16
+        if crop_y + crop_h > vid_h:
+            crop_h = max(1, vid_h - crop_y)
 
         # 计算每组的水平范围。每个组只采样一次，组内所有字符共用结果。
         cum = 0.0
@@ -3159,8 +3353,10 @@ class VideoBatchToolApp:
         for group_index, (start, end) in enumerate(group_spans):
             group_x = max(0, int(x_base + start) - 3)
             group_w = max(1, int(end - start) + 6)
-            sample_x = (x_base + (start + end) / 2.0) - group_x
-            sample_y = (y_base + line_h / 2.0) - crop_y
+            if group_x + group_w > vid_w:
+                group_w = max(1, vid_w - group_x)
+            sample_x = max(0.0, min(float(group_w - 1), (x_base + (start + end) / 2.0) - group_x))
+            sample_y = max(0.0, min(float(crop_h - 1), (y_base + line_h / 2.0) - crop_y))
             geq_expr = f"lum({sample_x:.1f},{sample_y:.1f})"
             segments.extend([
                 f"[luma_in{group_index}]crop={group_w}:{crop_h}:{group_x}:{crop_y},"
@@ -3287,7 +3483,15 @@ class VideoBatchToolApp:
             filename = os.path.basename(src_file)
             name_without_ext, _ = os.path.splitext(filename)
 
-            sub_dir = os.path.join(target_dir, name_without_ext)
+            if os.path.isdir(input_path):
+                rel_dir = os.path.relpath(os.path.dirname(src_file), input_path)
+                if rel_dir and rel_dir != ".":
+                    sub_dir = os.path.join(target_dir, rel_dir, name_without_ext)
+                else:
+                    sub_dir = os.path.join(target_dir, name_without_ext)
+            else:
+                sub_dir = os.path.join(target_dir, name_without_ext)
+
             os.makedirs(sub_dir, exist_ok=True)
             # 记录当前正在处理的子目录: 取消时清理未完成的目录, 成功后清空
             self._current_sub_dir = sub_dir
@@ -3325,7 +3529,7 @@ class VideoBatchToolApp:
 
             # Codec detection & encoder parameter selection
             raw_codec = self.detect_video_codec(ffmpeg_exe, src_file)
-            encoder_args = self.get_encoder_params(raw_codec)
+            encoder_args = self.get_encoder_params(raw_codec, ffmpeg_exe)
 
             # Build filter chain: 裁剪拉伸(可选) + 动态时间戳(可选)
             crop_enabled = self.enable_crop_scale_var.get()
@@ -3538,10 +3742,15 @@ class VideoBatchToolApp:
                     compressed = False
                     if os.path.exists(temp_file):
                         if not self.stop_requested:
+                            try:
+                                t_mb = float(self.target_mb_var.get().strip() or "15")
+                            except Exception:
+                                t_mb = 15.0
                             compressed = self._compress_to_target_size(
                                 ffmpeg_exe, temp_file, out_file,
-                                target_mb=15, log_prefix="  └─ ",
+                                target_mb=t_mb, log_prefix="  └─ ",
                                 duration=_src_duration,
+                                speed_preset=self.preset_var.get(),
                             )
                     if compressed:
                         try:
@@ -3549,16 +3758,19 @@ class VideoBatchToolApp:
                         except Exception:
                             pass
                         success_count += 1
-                        self.log(f"  └─ 处理成功: {out_file}", "SUCCESS")
+                        self.log(f"  └─ 二次压缩成功: {out_file}", "SUCCESS")
                     elif os.path.exists(temp_file) and not self.stop_requested:
-                        # 压缩失败, 直接用时间戳处理后的临时文件
+                        # 压缩未启用、无需压缩或压缩失败, 直接使用处理后的临时文件
                         try:
                             os.replace(temp_file, out_file)
                             success_count += 1
-                            self.log(f"  └─ 压缩失败, 使用原始处理结果: {out_file}", "WARNING")
+                            if hasattr(self, "enable_compress_var") and not self.enable_compress_var.get():
+                                self.log(f"  └─ 处理成功(保持原画质): {out_file}", "SUCCESS")
+                            else:
+                                self.log(f"  └─ 处理成功: {out_file}", "SUCCESS")
                         except Exception:
                             failed_count += 1
-                            self.log(f"  └─ 压缩失败且无法移动临时文件", "ERROR")
+                            self.log(f"  └─ 无法移动临时文件至输出路径", "ERROR")
                     elif os.path.exists(temp_file) and self.stop_requested:
                         # 总任务取消: 删 temp_file, 保留 sub_dir 让 after-loop 整体清理
                         try:
@@ -3617,10 +3829,15 @@ class VideoBatchToolApp:
 
                             compressed = False
                             if os.path.exists(temp_file) and not self.stop_requested:
+                                try:
+                                    t_mb = float(self.target_mb_var.get().strip() or "15")
+                                except Exception:
+                                    t_mb = 15.0
                                 compressed = self._compress_to_target_size(
                                     ffmpeg_exe, temp_file, out_file,
-                                    target_mb=15, log_prefix="  └─ ",
+                                    target_mb=t_mb, log_prefix="  └─ ",
                                     duration=_fb_duration,
+                                    speed_preset="ultrafast",
                                 )
                             if compressed:
                                 try:
@@ -3628,12 +3845,12 @@ class VideoBatchToolApp:
                                 except Exception:
                                     pass
                                 success_count += 1
-                                self.log(f"  └─ CPU 降级+压缩成功: {out_file}", "SUCCESS")
+                                self.log(f"  └─ CPU 降级+二次压缩成功: {out_file}", "SUCCESS")
                             elif os.path.exists(temp_file) and not self.stop_requested:
                                 try:
                                     os.replace(temp_file, out_file)
                                     success_count += 1
-                                    self.log(f"  └─ CPU 降级成功(压缩失败): {out_file}", "WARNING")
+                                    self.log(f"  └─ CPU 降级处理成功: {out_file}", "SUCCESS")
                                 except Exception:
                                     failed_count += 1
                                     self.log("  └─ 降级后移动临时文件失败", "ERROR")
@@ -3744,6 +3961,118 @@ class VideoBatchToolApp:
         self.stop_btn.config(state=tk.DISABLED)
         self.stop_btn.config(text="⏸  暂停", style="Stop.TButton", command=self.stop_processing)
         self.stop_btn._button_tooltip.text = "暂停当前任务，当前文件停止后可点击继续。"
+
+    def load_config(self):
+        """加载已保存的用户偏好设置。"""
+        cfg_path = get_config_path()
+        if not os.path.exists(cfg_path):
+            return
+        try:
+            with open(cfg_path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                return
+
+            if "save_dir" in data and os.path.isdir(data["save_dir"]):
+                self.save_dir_var.set(data["save_dir"])
+            if "preset" in data:
+                self.preset_var.set(data["preset"])
+            if "time_format" in data:
+                self.time_format_var.set(data["time_format"])
+            if "position" in data:
+                self.position_var.set(data["position"])
+            if "font_size" in data:
+                self.font_size_var.set(str(data["font_size"]))
+            if "font_color" in data:
+                self.font_color_var.set(data["font_color"])
+            if "font_file" in data and os.path.exists(data["font_file"]):
+                self.font_file_var.set(data["font_file"])
+            if "outline_w" in data:
+                self.outline_w_var.set(str(data["outline_w"]))
+            if "outline_color" in data:
+                self.outline_color_var.set(data["outline_color"])
+            if "x_offset" in data:
+                self.x_offset_var.set(str(data["x_offset"]))
+            if "y_offset" in data:
+                self.y_offset_var.set(str(data["y_offset"]))
+            if "add_text" in data:
+                self.add_text_var.set(data["add_text"])
+            if "add_text_pos" in data:
+                self.add_text_pos_var.set(data["add_text_pos"])
+            if "char_rule" in data:
+                self.char_rule_var.set(data["char_rule"])
+            if "crop_top" in data:
+                self.crop_top_var.set(str(data["crop_top"]))
+            if "crop_bottom" in data:
+                self.crop_bottom_var.set(str(data["crop_bottom"]))
+            if "crop_left" in data:
+                self.crop_left_var.set(str(data["crop_left"]))
+            if "crop_right" in data:
+                self.crop_right_var.set(str(data["crop_right"]))
+            if "enable_crop_scale" in data:
+                self.enable_crop_scale_var.set(bool(data["enable_crop_scale"]))
+            if "enable_timestamp" in data:
+                self.enable_timestamp_var.set(bool(data["enable_timestamp"]))
+            if "auto_invert" in data:
+                self.auto_invert_var.set(bool(data["auto_invert"]))
+            if "enable_outline" in data:
+                self.enable_outline_var.set(bool(data["enable_outline"]))
+            if "recursive_scan" in data:
+                self.recursive_scan_var.set(bool(data["recursive_scan"]))
+            if "enable_compress" in data:
+                self.enable_compress_var.set(bool(data["enable_compress"]))
+            if "target_mb" in data:
+                self.target_mb_var.set(str(data["target_mb"]))
+            if "preview_sec" in data:
+                self.preview_sec_var.set(str(data["preview_sec"]))
+        except Exception:
+            pass
+
+    def save_config(self):
+        """保存当前用户偏好设置到配置文件。"""
+        cfg_path = get_config_path()
+        try:
+            data = {
+                "save_dir": self.save_dir_var.get(),
+                "preset": self.preset_var.get(),
+                "time_format": self.time_format_var.get(),
+                "position": self.position_var.get(),
+                "font_size": self.font_size_var.get(),
+                "font_color": self.font_color_var.get(),
+                "font_file": self.font_file_var.get(),
+                "outline_w": self.outline_w_var.get(),
+                "outline_color": self.outline_color_var.get(),
+                "x_offset": self.x_offset_var.get(),
+                "y_offset": self.y_offset_var.get(),
+                "add_text": self.add_text_var.get(),
+                "add_text_pos": self.add_text_pos_var.get(),
+                "char_rule": self.char_rule_var.get(),
+                "crop_top": self.crop_top_var.get(),
+                "crop_bottom": self.crop_bottom_var.get(),
+                "crop_left": self.crop_left_var.get(),
+                "crop_right": self.crop_right_var.get(),
+                "enable_crop_scale": self.enable_crop_scale_var.get(),
+                "enable_timestamp": self.enable_timestamp_var.get(),
+                "auto_invert": self.auto_invert_var.get(),
+                "enable_outline": self.enable_outline_var.get(),
+                "recursive_scan": self.recursive_scan_var.get(),
+                "enable_compress": self.enable_compress_var.get(),
+                "target_mb": self.target_mb_var.get(),
+                "preview_sec": self.preview_sec_var.get(),
+            }
+            os.makedirs(os.path.dirname(os.path.abspath(cfg_path)), exist_ok=True)
+            with open(cfg_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=2)
+        except Exception:
+            pass
+
+    def on_close(self):
+        """窗口关闭前自动保存用户配置。"""
+        try:
+            self.save_config()
+        except Exception:
+            pass
+        self.root.destroy()
 
 def run_selftest():
     """打包自检(--selftest): 确认单文件 exe 自带 ffmpeg/ffprobe/字体, 无需外部依赖。
