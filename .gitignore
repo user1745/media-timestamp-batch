@@ -13,6 +13,3 @@ dist/
 .idea/
 .vscode/
 *.log
-
-# Defensive: prior Android port (removed 2026-10-15)
-android/

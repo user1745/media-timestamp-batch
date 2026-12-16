@@ -1,0 +1,3107 @@
+{
+ "slots": [
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 11,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((1797429909+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 12,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((1797429909+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1797429909+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 16,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 17,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor(1797429909+t),10)",
+     "group": "second"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "星期三",
+   "add_text_pos": "日期和时间之间",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 11,
+     "kind": "static",
+     "char": "星",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 12,
+     "kind": "static",
+     "char": "期",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": "三",
+     "expr": null,
+     "group": "add_text_value"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((1797429909+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((1797429909+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 16,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 17,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1797429909+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 19,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 20,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 21,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor(1797429909+t),10)",
+     "group": "second"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "星期三",
+   "add_text_pos": "时间戳开头",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "星",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "期",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "三",
+     "expr": null,
+     "group": "add_text_value"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 11,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 12,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((1797429909+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((1797429909+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 16,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 17,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1797429909+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 19,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 20,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 21,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor(1797429909+t),10)",
+     "group": "second"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "记录",
+   "add_text_pos": "时间戳末尾",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 11,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((1797429909+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 12,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((1797429909+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1797429909+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 16,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 17,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor(1797429909+t),10)",
+     "group": "second"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 19,
+     "kind": "static",
+     "char": "记",
+     "expr": null,
+     "group": "add_text"
+    },
+    {
+     "idx": 20,
+     "kind": "static",
+     "char": "录",
+     "expr": null,
+     "group": "add_text"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY年MM月DD日 HH:MM:SS",
+   "start": "2026年12月16日 00:00:05",
+   "add_text": "星期三",
+   "add_text_pos": "日期和时间之间",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "年",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "月",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 11,
+     "kind": "static",
+     "char": "日",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 12,
+     "kind": "static",
+     "char": "星",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": "期",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 14,
+     "kind": "static",
+     "char": "三",
+     "expr": null,
+     "group": "add_text_value"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "floor(mod(floor((1797379205+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 16,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(mod(floor((1797379205+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 17,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797379205+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 19,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797379205+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 20,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 21,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797379205+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 22,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor(1797379205+t),10)",
+     "group": "second"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM",
+   "start": "2026-01-01 23:59",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 11,
+     "kind": "dyn",
+     "char": "2",
+     "expr": "floor(mod(floor((1767311940+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 12,
+     "kind": "dyn",
+     "char": "3",
+     "expr": "mod(mod(floor((1767311940+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1767311940+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor((1767311940+t)/60),10)",
+     "group": "minute"
+    }
+   ]
+  },
+  {
+   "time_format": "HH:MM",
+   "start": "14:05",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((-2208938100+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 2,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((-2208938100+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 4,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((-2208938100+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 5,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((-2208938100+t)/60),10)",
+     "group": "minute"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY/MM/DD HH:MM:SS",
+   "start": "2026/02/28 08:07:06",
+   "add_text": "星期日",
+   "add_text_pos": "时间戳开头",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "星",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "期",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "日",
+     "expr": null,
+     "group": "add_text_label"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "/",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 11,
+     "kind": "static",
+     "char": "/",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 12,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": "8",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "floor(mod(floor((1772266026+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "8",
+     "expr": "mod(mod(floor((1772266026+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 16,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 17,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1772266026+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "7",
+     "expr": "mod(floor((1772266026+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 19,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 20,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1772266026+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 21,
+     "kind": "dyn",
+     "char": "6",
+     "expr": "mod(floor(1772266026+t),10)",
+     "group": "second"
+    }
+   ]
+  },
+  {
+   "time_format": "DD-MM-YYYY HH:MM:SS",
+   "start": "16-12-2026 14:05:09",
+   "add_text": "ABC",
+   "add_text_pos": "时间戳开头",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "A",
+     "expr": null,
+     "group": "add_text"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "B",
+     "expr": null,
+     "group": "add_text"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "C",
+     "expr": null,
+     "group": "add_text"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "-",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 11,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 12,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 13,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 14,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((1797429909+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((1797429909+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 16,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 17,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1797429909+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 19,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 20,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 21,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor(1797429909+t),10)",
+     "group": "second"
+    }
+   ]
+  },
+  {
+   "time_format": "YYYY年MM月DD日 HH:MM:SS",
+   "start": "2026年12月16日 14:05:09",
+   "add_text": "星期",
+   "add_text_pos": "时间戳末尾",
+   "expected": [
+    {
+     "idx": 1,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 2,
+     "kind": "static",
+     "char": "0",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 3,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 4,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 5,
+     "kind": "static",
+     "char": "年",
+     "expr": null,
+     "group": "year"
+    },
+    {
+     "idx": 6,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 7,
+     "kind": "static",
+     "char": "2",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 8,
+     "kind": "static",
+     "char": "月",
+     "expr": null,
+     "group": "month"
+    },
+    {
+     "idx": 9,
+     "kind": "static",
+     "char": "1",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 10,
+     "kind": "static",
+     "char": "6",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": 11,
+     "kind": "static",
+     "char": "日",
+     "expr": null,
+     "group": "day"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 12,
+     "kind": "dyn",
+     "char": "1",
+     "expr": "floor(mod(floor((1797429909+t)/3600),24)/10)",
+     "group": "hour"
+    },
+    {
+     "idx": 13,
+     "kind": "dyn",
+     "char": "4",
+     "expr": "mod(mod(floor((1797429909+t)/3600),24),10)",
+     "group": "hour"
+    },
+    {
+     "idx": 14,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "minute"
+    },
+    {
+     "idx": 15,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/600),6)",
+     "group": "minute"
+    },
+    {
+     "idx": 16,
+     "kind": "dyn",
+     "char": "5",
+     "expr": "mod(floor((1797429909+t)/60),10)",
+     "group": "minute"
+    },
+    {
+     "idx": 17,
+     "kind": "static",
+     "char": ":",
+     "expr": null,
+     "group": "second"
+    },
+    {
+     "idx": 18,
+     "kind": "dyn",
+     "char": "0",
+     "expr": "mod(floor((1797429909+t)/10),6)",
+     "group": "second"
+    },
+    {
+     "idx": 19,
+     "kind": "dyn",
+     "char": "9",
+     "expr": "mod(floor(1797429909+t),10)",
+     "group": "second"
+    },
+    {
+     "idx": null,
+     "kind": "space",
+     "char": " ",
+     "expr": null,
+     "group": null
+    },
+    {
+     "idx": 20,
+     "kind": "static",
+     "char": "星",
+     "expr": null,
+     "group": "add_text"
+    },
+    {
+     "idx": 21,
+     "kind": "static",
+     "char": "期",
+     "expr": null,
+     "group": "add_text"
+    }
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "raw": "",
+   "expected": {}
+  },
+  {
+   "raw": "1,7,9-11=#000000",
+   "expected": {
+    "1": {
+     "color": "#000000",
+     "size": null
+    },
+    "7": {
+     "color": "#000000",
+     "size": null
+    },
+    "9": {
+     "color": "#000000",
+     "size": null
+    },
+    "10": {
+     "color": "#000000",
+     "size": null
+    },
+    "11": {
+     "color": "#000000",
+     "size": null
+    }
+   }
+  },
+  {
+   "raw": "1-4=#ffffff",
+   "expected": {
+    "1": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "2": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "3": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "4": {
+     "color": "#ffffff",
+     "size": null
+    }
+   }
+  },
+  {
+   "raw": "6-7=#ffffff;12-14=#ffffff",
+   "expected": {
+    "6": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "7": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "12": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "13": {
+     "color": "#ffffff",
+     "size": null
+    },
+    "14": {
+     "color": "#ffffff",
+     "size": null
+    }
+   }
+  },
+  {
+   "raw": "1,3=红色",
+   "expected": {
+    "1": {
+     "color": "#ff0000",
+     "size": null
+    },
+    "3": {
+     "color": "#ff0000",
+     "size": null
+    }
+   }
+  },
+  {
+   "raw": "2=#ff0000@60",
+   "expected": {
+    "2": {
+     "color": "#ff0000",
+     "size": 60
+    }
+   }
+  },
+  {
+   "raw": "5-6=jjj",
+   "expected": {}
+  },
+  {
+   "raw": "reset",
+   "expected": {}
+  },
+  {
+   "raw": "1-2=#ffffff;reset;3=#000000",
+   "expected": {}
+  },
+  {
+   "raw": "9-7=白@ 32",
+   "expected": {}
+  },
+  {
+   "raw": "1=#abc",
+   "expected": {}
+  },
+  {
+   "raw": "1=#ABCDEF",
+   "expected": {
+    "1": {
+     "color": "#abcdef",
+     "size": null
+    }
+   }
+  },
+  {
+   "raw": " 1 , 2 - 4 = #00ff00 @ 48 ",
+   "expected": {
+    "1": {
+     "color": "#00ff00",
+     "size": 48
+    },
+    "2": {
+     "color": "#00ff00",
+     "size": 48
+    },
+    "3": {
+     "color": "#00ff00",
+     "size": 48
+    },
+    "4": {
+     "color": "#00ff00",
+     "size": 48
+    }
+   }
+  }
+ ],
+ "char_chain": [
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "星期三",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "",
+   "base_size": 49,
+   "base_color": "#ffffff",
+   "position": "左上",
+   "x_off": 50,
+   "y_off": 56,
+   "outline": null,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+465.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+490.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+514.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+539.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+563.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+588.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+612.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff'"
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "星期三",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "",
+   "base_size": 49,
+   "base_color": "#ffffff",
+   "position": "左上",
+   "x_off": 50,
+   "y_off": 56,
+   "outline": [
+    2,
+    "black"
+   ],
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+465.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+490.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+514.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+539.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+563.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+588.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+612.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black'"
+  },
+  {
+   "time_format": "YYYY年MM月DD日 HH:MM:SS",
+   "start": "2026年12月16日 14:05:09",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "1-4=#ffffff;9-10=#000000@60",
+   "base_size": 49,
+   "base_color": "yellow",
+   "position": "右下",
+   "x_off": 12,
+   "y_off": 34,
+   "outline": [
+    3,
+    "white"
+   ],
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-574.5-(12):y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=w-574.5-(12)+24.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-574.5-(12)+49.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-574.5-(12)+73.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='年':x=w-574.5-(12)+98.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-574.5-(12)+147.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-574.5-(12)+171.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='月':x=w-574.5-(12)+196.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-574.5-(12)+245.0:y=h-60-(34)+60:y_align=baseline:fontsize=60:fontcolor='#000000':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-574.5-(12)+275.0:y=h-60-(34)+60:y_align=baseline:fontsize=60:fontcolor='#000000':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='日':x=w-574.5-(12)+305.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=w-574.5-(12)+378.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=w-574.5-(12)+403.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-574.5-(12)+427.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=w-574.5-(12)+452.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=w-574.5-(12)+476.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-574.5-(12)+501.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=w-574.5-(12)+525.5:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=w-574.5-(12)+550.0:y=h-60-(34)+60:y_align=baseline:fontsize=49:fontcolor='yellow':borderw=3:bordercolor='white'"
+  },
+  {
+   "time_format": "YYYY/MM/DD HH:MM:SS",
+   "start": "2026/01/02 03:04:05",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "",
+   "base_size": 60,
+   "base_color": "#00ff00",
+   "position": "正中",
+   "x_off": -10,
+   "y_off": 0,
+   "outline": null,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-570.0)/2+(-10):y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-570.0)/2+(-10)+30.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-570.0)/2+(-10)+60.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-570.0)/2+(-10)+90.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='/':x=(w-570.0)/2+(-10)+120.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-570.0)/2+(-10)+150.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-570.0)/2+(-10)+180.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='/':x=(w-570.0)/2+(-10)+210.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-570.0)/2+(-10)+240.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-570.0)/2+(-10)+270.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1767323045+t)/3600)\\,24)/10)\\:d}':x=(w-570.0)/2+(-10)+330.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1767323045+t)/3600)\\,24)\\,10)\\:d}':x=(w-570.0)/2+(-10)+360.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-570.0)/2+(-10)+390.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767323045+t)/600)\\,6)\\:d}':x=(w-570.0)/2+(-10)+420.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767323045+t)/60)\\,10)\\:d}':x=(w-570.0)/2+(-10)+450.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-570.0)/2+(-10)+480.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767323045+t)/10)\\,6)\\:d}':x=(w-570.0)/2+(-10)+510.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1767323045+t)\\,10)\\:d}':x=(w-570.0)/2+(-10)+540.0:y=(h-60)/2+(0)+60:y_align=baseline:fontsize=60:fontcolor='#00ff00'"
+  },
+  {
+   "time_format": "DD-MM-YYYY HH:MM:SS",
+   "start": "16-12-2026 14:05:09",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "4-6=红色@32",
+   "base_size": 40,
+   "base_color": "#ffffff",
+   "position": "中上",
+   "x_off": 0,
+   "y_off": 0,
+   "outline": [
+    1,
+    "red"
+   ],
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-380.0)/2+(0):y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-380.0)/2+(0)+20.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-380.0)/2+(0)+40.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-380.0)/2+(0)+60.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-380.0)/2+(0)+80.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-380.0)/2+(0)+100.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-380.0)/2+(0)+120.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-380.0)/2+(0)+140.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-380.0)/2+(0)+160.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-380.0)/2+(0)+180.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=(w-380.0)/2+(0)+220.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=(w-380.0)/2+(0)+240.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-380.0)/2+(0)+260.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=(w-380.0)/2+(0)+280.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=(w-380.0)/2+(0)+300.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-380.0)/2+(0)+320.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=(w-380.0)/2+(0)+340.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=(w-380.0)/2+(0)+360.0:y=0+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=1:bordercolor='red'"
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM",
+   "start": "2026-01-01 23:59",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "",
+   "base_size": 49,
+   "base_color": "#ffffff",
+   "position": "左下",
+   "x_off": 5,
+   "y_off": 5,
+   "outline": null,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=5+24.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=5+49.0:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=5+73.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=5+98.0:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=5+122.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=5+147.0:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=5+171.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=5+196.0:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=5+220.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1767311940+t)/3600)\\,24)/10)\\:d}':x=5+269.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1767311940+t)/3600)\\,24)\\,10)\\:d}':x=5+294.0:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=5+318.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767311940+t)/600)\\,6)\\:d}':x=5+343.0:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767311940+t)/60)\\,10)\\:d}':x=5+367.5:y=h-49-(5)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff'"
+  },
+  {
+   "time_format": "HH:MM",
+   "start": "14:05",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "",
+   "base_size": 49,
+   "base_color": "#ffffff",
+   "position": "右上",
+   "x_off": 5,
+   "y_off": 5,
+   "outline": null,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((-2208938100+t)/3600)\\,24)/10)\\:d}':x=w-122.5-(5):y=5+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((-2208938100+t)/3600)\\,24)\\,10)\\:d}':x=w-122.5-(5)+24.5:y=5+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-122.5-(5)+49.0:y=5+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((-2208938100+t)/600)\\,6)\\:d}':x=w-122.5-(5)+73.5:y=5+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((-2208938100+t)/60)\\,10)\\:d}':x=w-122.5-(5)+98.0:y=5+49:y_align=baseline:fontsize=49:fontcolor='#ffffff'"
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "OK",
+   "add_text_pos": "时间戳末尾",
+   "rules_raw": "",
+   "base_size": 49,
+   "base_color": "#ffffff",
+   "position": "中下",
+   "x_off": 0,
+   "y_off": 0,
+   "outline": null,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-539.0)/2+(0):y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-539.0)/2+(0)+24.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-539.0)/2+(0)+49.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-539.0)/2+(0)+73.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-539.0)/2+(0)+98.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-539.0)/2+(0)+122.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-539.0)/2+(0)+147.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-539.0)/2+(0)+171.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-539.0)/2+(0)+196.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-539.0)/2+(0)+220.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=(w-539.0)/2+(0)+269.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=(w-539.0)/2+(0)+294.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-539.0)/2+(0)+318.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=(w-539.0)/2+(0)+343.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=(w-539.0)/2+(0)+367.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-539.0)/2+(0)+392.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=(w-539.0)/2+(0)+416.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=(w-539.0)/2+(0)+441.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='O':x=(w-539.0)/2+(0)+490.0:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='K':x=(w-539.0)/2+(0)+514.5:y=h-49-(0)+49:y_align=baseline:fontsize=49:fontcolor='#ffffff'"
+  },
+  {
+   "time_format": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "",
+   "add_text_pos": "日期和时间之间",
+   "rules_raw": "5=#123456@100",
+   "base_size": 30,
+   "base_color": "#ffffff",
+   "position": "左上",
+   "x_off": 0,
+   "y_off": 0,
+   "outline": null,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=0+15.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=0+30.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=0+45.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=0+60.0:y=0+100:y_align=baseline:fontsize=100:fontcolor='#123456',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=0+110.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=0+125.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=0+140.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=0+155.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=0+170.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=0+200.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=0+215.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=0+230.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=0+245.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=0+260.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=0+275.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=0+290.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=0+305.0:y=0+100:y_align=baseline:fontsize=30:fontcolor='#ffffff'"
+  }
+ ],
+ "invert": [
+  {
+   "fmt": "YYYY-MM-DD HH:MM:SS",
+   "start": "2026-12-16 14:05:09",
+   "add_text": "星期三",
+   "add_pos": "日期和时间之间",
+   "rules_raw": "",
+   "prefix": [],
+   "fontsize": 49,
+   "position": "左上",
+   "x_off": 50,
+   "y_off": 56,
+   "vid_w": 1920,
+   "vid_h": 1080,
+   "outline_w": 2,
+   "preview_w": 446,
+   "static": false,
+   "expected": "[0:v]null,format=rgb24,split=10[luma_in0][luma_in1][luma_in2][luma_in3][luma_in4][luma_in5][luma_in6][luma_in7][blank1][blank2];[blank2]lut=r=0:g=0:b=0[mask_canvas0];[luma_in0]crop=104:65:47:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw0];[group_raw0]geq=lum='lum(52.0,30.5)'[group_q0];[group_q0]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask0];[mask_canvas0][group_mask0]overlay=47:50[mask_canvas1];[luma_in1]crop=79:65:145:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw1];[group_raw1]geq=lum='lum(39.8,30.5)'[group_q1];[group_q1]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask1];[mask_canvas1][group_mask1]overlay=145:50[mask_canvas2];[luma_in2]crop=79:65:218:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw2];[group_raw2]geq=lum='lum(40.2,30.5)'[group_q2];[group_q2]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask2];[mask_canvas2][group_mask2]overlay=218:50[mask_canvas3];[luma_in3]crop=104:65:316:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw3];[group_raw3]geq=lum='lum(52.5,30.5)'[group_q3];[group_q3]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask3];[mask_canvas3][group_mask3]overlay=316:50[mask_canvas4];[luma_in4]crop=55:65:414:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw4];[group_raw4]geq=lum='lum(28.0,30.5)'[group_q4];[group_q4]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask4];[mask_canvas4][group_mask4]overlay=414:50[mask_canvas5];[luma_in5]crop=55:65:488:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw5];[group_raw5]geq=lum='lum(27.5,30.5)'[group_q5];[group_q5]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask5];[mask_canvas5][group_mask5]overlay=488:50[mask_canvas6];[luma_in6]crop=79:65:537:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw6];[group_raw6]geq=lum='lum(39.8,30.5)'[group_q6];[group_q6]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask6];[mask_canvas6][group_mask6]overlay=537:50[mask_canvas7];[luma_in7]crop=79:65:610:50,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw7];[group_raw7]geq=lum='lum(40.2,30.5)'[group_q7];[group_q7]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask7];[mask_canvas7][group_mask7]overlay=610:50[mask_canvas8];[mask_canvas8]format=gray[mask_q];[mask_q]format=rgb24[mask_rgb];[blank1]split=2[blank_k][blank_w];[blank_k]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+465.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+490.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+514.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+539.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+563.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+588.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+612.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=2:bordercolor='white'[black_ver];[blank_w]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+465.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+490.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+514.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+539.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+563.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+588.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+612.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=2:bordercolor='black'[white_ver];[black_ver][white_ver][mask_rgb]maskedmerge=planes=7,format=yuv420p[v1];[v1]scale=446:-2[vout]"
+  },
+  {
+   "fmt": "YYYY年MM月DD日 HH:MM:SS",
+   "start": "2026年12月16日 14:05:09",
+   "add_text": "",
+   "add_pos": "日期和时间之间",
+   "rules_raw": "1-4=#ffffff;6-7=#ffffff@60",
+   "prefix": [
+    "crop=iw-20:ih-10:10:10",
+    "scale=1920:1080"
+   ],
+   "fontsize": 65,
+   "position": "右下",
+   "x_off": 120,
+   "y_off": 112,
+   "vid_w": 1920,
+   "vid_h": 1080,
+   "outline_w": 3,
+   "preview_w": null,
+   "static": false,
+   "expected": "[0:v]crop=iw-20:ih-10:10:10,scale=1920:1080,format=rgb24,split=8[luma_in0][luma_in1][luma_in2][luma_in3][luma_in4][luma_in5][blank1][blank2];[blank2]lut=r=0:g=0:b=0[mask_canvas0];[luma_in0]crop=201:81:1054:897,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw0];[group_raw0]geq=lum='lum(101.0,38.5)'[group_q0];[group_q0]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask0];[mask_canvas0][group_mask0]overlay=1054:897[mask_canvas1];[luma_in1]crop=131:81:1249:897,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw1];[group_raw1]geq=lum='lum(66.0,38.5)'[group_q1];[group_q1]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask1];[mask_canvas1][group_mask1]overlay=1249:897[mask_canvas2];[luma_in2]crop=136:81:1374:897,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw2];[group_raw2]geq=lum='lum(68.5,38.5)'[group_q2];[group_q2]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask2];[mask_canvas2][group_mask2]overlay=1374:897[mask_canvas3];[luma_in3]crop=71:81:1537:897,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw3];[group_raw3]geq=lum='lum(35.5,38.5)'[group_q3];[group_q3]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask3];[mask_canvas3][group_mask3]overlay=1537:897[mask_canvas4];[luma_in4]crop=103:81:1602:897,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw4];[group_raw4]geq=lum='lum(51.8,38.5)'[group_q4];[group_q4]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask4];[mask_canvas4][group_mask4]overlay=1602:897[mask_canvas5];[luma_in5]crop=103:81:1699:897,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw5];[group_raw5]geq=lum='lum(52.2,38.5)'[group_q5];[group_q5]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask5];[mask_canvas5][group_mask5]overlay=1699:897[mask_canvas6];[mask_canvas6]format=gray[mask_q];[mask_q]format=rgb24[mask_rgb];[blank1]split=2[blank_k][blank_w];[blank_k]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-742.5-(120):y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=w-742.5-(120)+32.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-742.5-(120)+65.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-742.5-(120)+97.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='年':x=w-742.5-(120)+130.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-742.5-(120)+195.0:y=h-65-(112)+65:y_align=baseline:fontsize=60:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-742.5-(120)+225.0:y=h-65-(112)+65:y_align=baseline:fontsize=60:fontcolor='#ffffff':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='月':x=w-742.5-(120)+255.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-742.5-(120)+320.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-742.5-(120)+352.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='日':x=w-742.5-(120)+385.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=w-742.5-(120)+482.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=w-742.5-(120)+515.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-742.5-(120)+547.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=w-742.5-(120)+580.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=w-742.5-(120)+612.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-742.5-(120)+645.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=w-742.5-(120)+677.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=w-742.5-(120)+710.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='black':borderw=3:bordercolor='white'[black_ver];[blank_w]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-742.5-(120):y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=w-742.5-(120)+32.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-742.5-(120)+65.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-742.5-(120)+97.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='年':x=w-742.5-(120)+130.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-742.5-(120)+195.0:y=h-65-(112)+65:y_align=baseline:fontsize=60:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-742.5-(120)+225.0:y=h-65-(112)+65:y_align=baseline:fontsize=60:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='月':x=w-742.5-(120)+255.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-742.5-(120)+320.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-742.5-(120)+352.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='日':x=w-742.5-(120)+385.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=w-742.5-(120)+482.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=w-742.5-(120)+515.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-742.5-(120)+547.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=w-742.5-(120)+580.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=w-742.5-(120)+612.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-742.5-(120)+645.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=w-742.5-(120)+677.5:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=w-742.5-(120)+710.0:y=h-65-(112)+65:y_align=baseline:fontsize=65:fontcolor='white':borderw=3:bordercolor='black'[white_ver];[black_ver][white_ver][mask_rgb]maskedmerge=planes=7,format=yuv420p[v1];[v1]null[vout]"
+  },
+  {
+   "fmt": "YYYY/MM/DD HH:MM:SS",
+   "start": "2026/12/01 09:00:00",
+   "add_text": "星期三",
+   "add_pos": "时间戳开头",
+   "rules_raw": "",
+   "prefix": [
+    "scale=1920:1080"
+   ],
+   "fontsize": 49,
+   "position": "正中",
+   "x_off": 0,
+   "y_off": 0,
+   "vid_w": 1920,
+   "vid_h": 1080,
+   "outline_w": 0,
+   "preview_w": 500,
+   "static": true,
+   "expected": "[0:v]scale=1920:1080,format=rgb24,split=12[luma_in0][luma_in1][luma_in2][luma_in3][luma_in4][luma_in5][luma_in6][luma_in7][luma_in8][luma_in9][blank1][blank2];[blank2]lut=r=0:g=0:b=0[mask_canvas0];[luma_in0]crop=104:65:638:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw0];[group_raw0]geq=lum='lum(52.5,31.0)'[group_q0];[group_q0]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask0];[mask_canvas0][group_mask0]overlay=638:509[mask_canvas1];[luma_in1]crop=55:65:736:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw1];[group_raw1]geq=lum='lum(28.0,31.0)'[group_q1];[group_q1]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask1];[mask_canvas1][group_mask1]overlay=736:509[mask_canvas2];[luma_in2]crop=104:65:810:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw2];[group_raw2]geq=lum='lum(52.0,31.0)'[group_q2];[group_q2]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask2];[mask_canvas2][group_mask2]overlay=810:509[mask_canvas3];[luma_in3]crop=30:65:908:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw3];[group_raw3]geq=lum='lum(15.2,31.0)'[group_q3];[group_q3]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask3];[mask_canvas3][group_mask3]overlay=908:509[mask_canvas4];[luma_in4]crop=55:65:932:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw4];[group_raw4]geq=lum='lum(28.0,31.0)'[group_q4];[group_q4]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask4];[mask_canvas4][group_mask4]overlay=932:509[mask_canvas5];[luma_in5]crop=30:65:981:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw5];[group_raw5]geq=lum='lum(15.8,31.0)'[group_q5];[group_q5]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask5];[mask_canvas5][group_mask5]overlay=981:509[mask_canvas6];[luma_in6]crop=55:65:1006:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw6];[group_raw6]geq=lum='lum(27.5,31.0)'[group_q6];[group_q6]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask6];[mask_canvas6][group_mask6]overlay=1006:509[mask_canvas7];[luma_in7]crop=55:65:1079:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw7];[group_raw7]geq=lum='lum(28.0,31.0)'[group_q7];[group_q7]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask7];[mask_canvas7][group_mask7]overlay=1079:509[mask_canvas8];[luma_in8]crop=79:65:1128:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw8];[group_raw8]geq=lum='lum(40.2,31.0)'[group_q8];[group_q8]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask8];[mask_canvas8][group_mask8]overlay=1128:509[mask_canvas9];[luma_in9]crop=79:65:1202:509,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw9];[group_raw9]geq=lum='lum(39.8,31.0)'[group_q9];[group_q9]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask9];[mask_canvas9][group_mask9]overlay=1202:509[mask_canvas10];[mask_canvas10]format=gray[mask_q];[mask_q]format=rgb24[mask_rgb];[blank1]split=2[blank_k][blank_w];[blank_k]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=(w-637.0)/2+(0):y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=(w-637.0)/2+(0)+49.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=(w-637.0)/2+(0)+98.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-637.0)/2+(0)+171.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-637.0)/2+(0)+196.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-637.0)/2+(0)+220.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-637.0)/2+(0)+245.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='/':x=(w-637.0)/2+(0)+269.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-637.0)/2+(0)+294.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-637.0)/2+(0)+318.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='/':x=(w-637.0)/2+(0)+343.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-637.0)/2+(0)+367.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-637.0)/2+(0)+392.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1796115600+t)/3600)\\,24)/10)\\:d}':x=(w-637.0)/2+(0)+441.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1796115600+t)/3600)\\,24)\\,10)\\:d}':x=(w-637.0)/2+(0)+465.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-637.0)/2+(0)+490.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1796115600+t)/600)\\,6)\\:d}':x=(w-637.0)/2+(0)+514.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1796115600+t)/60)\\,10)\\:d}':x=(w-637.0)/2+(0)+539.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-637.0)/2+(0)+563.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1796115600+t)/10)\\,6)\\:d}':x=(w-637.0)/2+(0)+588.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1796115600+t)\\,10)\\:d}':x=(w-637.0)/2+(0)+612.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='black'[black_ver];[blank_w]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=(w-637.0)/2+(0):y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=(w-637.0)/2+(0)+49.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=(w-637.0)/2+(0)+98.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-637.0)/2+(0)+171.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-637.0)/2+(0)+196.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-637.0)/2+(0)+220.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-637.0)/2+(0)+245.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='/':x=(w-637.0)/2+(0)+269.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-637.0)/2+(0)+294.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-637.0)/2+(0)+318.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='/':x=(w-637.0)/2+(0)+343.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-637.0)/2+(0)+367.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-637.0)/2+(0)+392.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1796115600+t)/3600)\\,24)/10)\\:d}':x=(w-637.0)/2+(0)+441.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1796115600+t)/3600)\\,24)\\,10)\\:d}':x=(w-637.0)/2+(0)+465.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-637.0)/2+(0)+490.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1796115600+t)/600)\\,6)\\:d}':x=(w-637.0)/2+(0)+514.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1796115600+t)/60)\\,10)\\:d}':x=(w-637.0)/2+(0)+539.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-637.0)/2+(0)+563.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1796115600+t)/10)\\,6)\\:d}':x=(w-637.0)/2+(0)+588.0:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1796115600+t)\\,10)\\:d}':x=(w-637.0)/2+(0)+612.5:y=(h-49)/2+(0)+49:y_align=baseline:fontsize=49:fontcolor='white'[white_ver];[black_ver][white_ver][mask_rgb]maskedmerge=planes=7,format=yuv420p[v1];[v1]scale=500:-2[vout]"
+  },
+  {
+   "fmt": "YYYY-MM-DD HH:MM",
+   "start": "2026-01-01 23:59",
+   "add_text": "",
+   "add_pos": "日期和时间之间",
+   "rules_raw": "",
+   "prefix": [],
+   "fontsize": 49,
+   "position": "中下",
+   "x_off": 10,
+   "y_off": 20,
+   "vid_w": 1080,
+   "vid_h": 1920,
+   "outline_w": 1,
+   "preview_w": null,
+   "static": true,
+   "expected": "[0:v]null,format=rgb24,split=7[luma_in0][luma_in1][luma_in2][luma_in3][luma_in4][blank1][blank2];[blank2]lut=r=0:g=0:b=0[mask_canvas0];[luma_in0]crop=104:65:351:1845,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw0];[group_raw0]geq=lum='lum(52.0,30.5)'[group_q0];[group_q0]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask0];[mask_canvas0][group_mask0]overlay=351:1845[mask_canvas1];[luma_in1]crop=79:65:449:1845,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw1];[group_raw1]geq=lum='lum(39.8,30.5)'[group_q1];[group_q1]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask1];[mask_canvas1][group_mask1]overlay=449:1845[mask_canvas2];[luma_in2]crop=79:65:522:1845,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw2];[group_raw2]geq=lum='lum(40.2,30.5)'[group_q2];[group_q2]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask2];[mask_canvas2][group_mask2]overlay=522:1845[mask_canvas3];[luma_in3]crop=55:65:620:1845,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw3];[group_raw3]geq=lum='lum(28.0,30.5)'[group_q3];[group_q3]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask3];[mask_canvas3][group_mask3]overlay=620:1845[mask_canvas4];[luma_in4]crop=79:65:669:1845,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw4];[group_raw4]geq=lum='lum(40.2,30.5)'[group_q4];[group_q4]lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask4];[mask_canvas4][group_mask4]overlay=669:1845[mask_canvas5];[mask_canvas5]format=gray[mask_q];[mask_q]format=rgb24[mask_rgb];[blank1]split=2[blank_k][blank_w];[blank_k]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-392.0)/2+(10):y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-392.0)/2+(10)+24.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-392.0)/2+(10)+49.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-392.0)/2+(10)+73.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-392.0)/2+(10)+98.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-392.0)/2+(10)+122.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-392.0)/2+(10)+147.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-392.0)/2+(10)+171.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-392.0)/2+(10)+196.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-392.0)/2+(10)+220.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1767311940+t)/3600)\\,24)/10)\\:d}':x=(w-392.0)/2+(10)+269.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1767311940+t)/3600)\\,24)\\,10)\\:d}':x=(w-392.0)/2+(10)+294.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-392.0)/2+(10)+318.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767311940+t)/600)\\,6)\\:d}':x=(w-392.0)/2+(10)+343.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767311940+t)/60)\\,10)\\:d}':x=(w-392.0)/2+(10)+367.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='black':borderw=1:bordercolor='white'[black_ver];[blank_w]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-392.0)/2+(10):y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-392.0)/2+(10)+24.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-392.0)/2+(10)+49.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-392.0)/2+(10)+73.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-392.0)/2+(10)+98.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-392.0)/2+(10)+122.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-392.0)/2+(10)+147.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-392.0)/2+(10)+171.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-392.0)/2+(10)+196.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-392.0)/2+(10)+220.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1767311940+t)/3600)\\,24)/10)\\:d}':x=(w-392.0)/2+(10)+269.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1767311940+t)/3600)\\,24)\\,10)\\:d}':x=(w-392.0)/2+(10)+294.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-392.0)/2+(10)+318.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767311940+t)/600)\\,6)\\:d}':x=(w-392.0)/2+(10)+343.0:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1767311940+t)/60)\\,10)\\:d}':x=(w-392.0)/2+(10)+367.5:y=h-49-(20)+49:y_align=baseline:fontsize=49:fontcolor='white':borderw=1:bordercolor='black'[white_ver];[black_ver][white_ver][mask_rgb]maskedmerge=planes=7,format=yuv420p[v1];[v1]null[vout]"
+  },
+  {
+   "fmt": "HH:MM",
+   "start": "14:05",
+   "add_text": "",
+   "add_pos": "日期和时间之间",
+   "rules_raw": "",
+   "prefix": [],
+   "fontsize": 30,
+   "position": "右上",
+   "x_off": 0,
+   "y_off": 0,
+   "vid_w": 640,
+   "vid_h": 480,
+   "outline_w": 2,
+   "preview_w": 320,
+   "static": false,
+   "expected": "[0:v]null,format=rgb24,split=4[luma_in0][luma_in1][blank1][blank2];[blank2]lut=r=0:g=0:b=0[mask_canvas0];[luma_in0]crop=36:46:562:0,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw0];[group_raw0]geq=lum='lum(18.0,15.0)'[group_q0];[group_q0]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask0];[mask_canvas0][group_mask0]overlay=562:0[mask_canvas1];[luma_in1]crop=48:46:592:0,format=gray,gblur=sigma=40:sigmaV=15,lut=y='if(lt(val,128),255,0)'[group_raw1];[group_raw1]geq=lum='lum(25.5,15.0)'[group_q1];[group_q1]tmix=frames=75,lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask1];[mask_canvas1][group_mask1]overlay=592:0[mask_canvas2];[mask_canvas2]format=gray[mask_q];[mask_q]format=rgb24[mask_rgb];[blank1]split=2[blank_k][blank_w];[blank_k]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((-2208938100+t)/3600)\\,24)/10)\\:d}':x=w-75.0-(0):y=0+30:y_align=baseline:fontsize=30:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((-2208938100+t)/3600)\\,24)\\,10)\\:d}':x=w-75.0-(0)+15.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-75.0-(0)+30.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((-2208938100+t)/600)\\,6)\\:d}':x=w-75.0-(0)+45.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='black':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((-2208938100+t)/60)\\,10)\\:d}':x=w-75.0-(0)+60.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='black':borderw=2:bordercolor='white'[black_ver];[blank_w]drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((-2208938100+t)/3600)\\,24)/10)\\:d}':x=w-75.0-(0):y=0+30:y_align=baseline:fontsize=30:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((-2208938100+t)/3600)\\,24)\\,10)\\:d}':x=w-75.0-(0)+15.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-75.0-(0)+30.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((-2208938100+t)/600)\\,6)\\:d}':x=w-75.0-(0)+45.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='white':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((-2208938100+t)/60)\\,10)\\:d}':x=w-75.0-(0)+60.0:y=0+30:y_align=baseline:fontsize=30:fontcolor='white':borderw=2:bordercolor='black'[white_ver];[black_ver][white_ver][mask_rgb]maskedmerge=planes=7,format=yuv420p[v1];[v1]scale=320:-2[vout]"
+  }
+ ],
+ "drawtext": [
+  {
+   "name": "default",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+294.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+343.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+392.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+416.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black'"
+  },
+  {
+   "name": "timestamp disabled",
+   "vars": {
+    "enable_timestamp_var": false,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": ""
+  },
+  {
+   "name": "right bottom red",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY年MM月DD日 HH:MM:SS",
+    "start_time_var": "2026年12月16日 14:05:09",
+    "x_offset_var": "-30",
+    "y_offset_var": "20",
+    "char_rule_var": "",
+    "add_text_var": "星期三",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "60",
+    "position_var": "右下",
+    "font_color_var": "红",
+    "outline_w_var": "3",
+    "outline_color_var": "白"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-900.0-(-30):y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=w-900.0-(-30)+30.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-900.0-(-30)+60.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-900.0-(-30)+90.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='年':x=w-900.0-(-30)+120.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-900.0-(-30)+180.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=w-900.0-(-30)+210.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='月':x=w-900.0-(-30)+240.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=w-900.0-(-30)+300.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=w-900.0-(-30)+330.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='日':x=w-900.0-(-30)+360.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='星':x=w-900.0-(-30)+450.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='期':x=w-900.0-(-30)+510.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='三':x=w-900.0-(-30)+570.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=w-900.0-(-30)+660.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=w-900.0-(-30)+690.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-900.0-(-30)+720.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=w-900.0-(-30)+750.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=w-900.0-(-30)+780.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=w-900.0-(-30)+810.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=w-900.0-(-30)+840.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=w-900.0-(-30)+870.0:y=h-60-(20)+60:y_align=baseline:fontsize=60:fontcolor='红':borderw=3:bordercolor='#ffffff'"
+  },
+  {
+   "name": "scaled crop + jk override",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "正中",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {
+    "time_format": "YYYY年MM月DD日 HH:MM:SS",
+    "start_time": "2026年12月16日 14:05:09",
+    "x_offset": "0",
+    "char_rules": "1-4=#ffffff",
+    "size_scale": 1.333333,
+    "x_scale": 1.333333,
+    "y_scale": 1.0
+   },
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-617.5)/2+(0):y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=(w-617.5)/2+(0)+32.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-617.5)/2+(0)+65.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-617.5)/2+(0)+97.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-617.5)/2+(0)+130.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-617.5)/2+(0)+162.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=(w-617.5)/2+(0)+195.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=(w-617.5)/2+(0)+227.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=(w-617.5)/2+(0)+260.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=(w-617.5)/2+(0)+292.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=(w-617.5)/2+(0)+357.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=(w-617.5)/2+(0)+390.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-617.5)/2+(0)+422.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=(w-617.5)/2+(0)+455.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=(w-617.5)/2+(0)+487.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=(w-617.5)/2+(0)+520.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=(w-617.5)/2+(0)+552.5:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=(w-617.5)/2+(0)+585.0:y=(h-65)/2+(56)+65:y_align=baseline:fontsize=65:fontcolor='#ffffff':borderw=3:bordercolor='black'"
+  },
+  {
+   "name": "custom rule override",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {
+    "char_rules": "1-4=#ffffff;5=#000000@60",
+    "x_offset": "12"
+   },
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=12:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=12+24.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=12+49.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=12+73.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=12+98.0:y=56+60:y_align=baseline:fontsize=60:fontcolor='#000000':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=12+128.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=12+152.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=12+177.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=12+201.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=12+226.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=12+275.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=12+299.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=12+324.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=12+348.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=12+373.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=12+397.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=12+422.0:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=12+446.5:y=56+60:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black'"
+  },
+  {
+   "name": "outline disabled",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": false,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "5",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+294.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+343.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+392.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+416.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff'"
+  },
+  {
+   "name": "auto outline dark text",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#000000",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+294.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+343.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+392.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+416.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#000000':borderw=2:bordercolor='white'"
+  },
+  {
+   "name": "outline named color",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "红色"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+294.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+343.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+392.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+416.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='#ff0000'"
+  },
+  {
+   "name": "no prepared font",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": false,
+   "expected": null
+  },
+  {
+   "name": "font size too small fallback",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "50",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "5",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=50+20.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+40.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+60.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+80.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+100.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=50+120.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=50+140.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=50+160.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=50+180.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=50+220.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=50+240.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+260.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=50+280.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=50+300.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=50+320.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=50+340.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=50+360.0:y=56+40:y_align=baseline:fontsize=40:fontcolor='#ffffff':borderw=2:bordercolor='black'"
+  },
+  {
+   "name": "bad x offset",
+   "vars": {
+    "enable_timestamp_var": true,
+    "enable_outline_var": true,
+    "time_format_var": "YYYY-MM-DD HH:MM:SS",
+    "start_time_var": "2026-12-16 14:05:09",
+    "x_offset_var": "abc",
+    "y_offset_var": "56",
+    "char_rule_var": "",
+    "add_text_var": "",
+    "add_text_pos_var": "日期和时间之间",
+    "font_size_var": "49",
+    "position_var": "左上",
+    "font_color_var": "#ffffff",
+    "outline_w_var": "2",
+    "outline_color_var": "自动"
+   },
+   "call": {},
+   "prepared": true,
+   "expected": "drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=20:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='0':x=20+24.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=20+49.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=20+73.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=20+98.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=20+122.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='2':x=20+147.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='-':x=20+171.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='1':x=20+196.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='6':x=20+220.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:floor(mod(floor((1797429909+t)/3600)\\,24)/10)\\:d}':x=20+269.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(mod(floor((1797429909+t)/3600)\\,24)\\,10)\\:d}':x=20+294.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=20+318.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/600)\\,6)\\:d}':x=20+343.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/60)\\,10)\\:d}':x=20+367.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='\\:':x=20+392.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor((1797429909+t)/10)\\,6)\\:d}':x=20+416.5:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black',drawtext=fontfile='/data/user/0/com.dongjianxue.tsbatch/files/fonts/font.ttf':text='%{eif\\:mod(floor(1797429909+t)\\,10)\\:d}':x=20+441.0:y=56+49:y_align=baseline:fontsize=49:fontcolor='#ffffff':borderw=2:bordercolor='black'"
+  }
+ ],
+ "misc": {
+  "normalize_color": [
+   {
+    "raw": "#fff",
+    "expected": "#ffffff"
+   },
+   {
+    "raw": "#FFF",
+    "expected": "#FFFFFF"
+   },
+   {
+    "raw": "#112233",
+    "expected": "#112233"
+   },
+   {
+    "raw": "#11223344",
+    "expected": "#11223344"
+   },
+   {
+    "raw": "#12345",
+    "expected": null
+   },
+   {
+    "raw": "红",
+    "expected": "#ff0000"
+   },
+   {
+    "raw": "红色",
+    "expected": "#ff0000"
+   },
+   {
+    "raw": "black",
+    "expected": "black"
+   },
+   {
+    "raw": "RED",
+    "expected": "red"
+   },
+   {
+    "raw": "not a color",
+    "expected": null
+   },
+   {
+    "raw": "",
+    "expected": null
+   },
+   {
+    "raw": null,
+    "expected": null
+   },
+   {
+    "raw": " 白 ",
+    "expected": "#ffffff"
+   },
+   {
+    "raw": "#gggggg",
+    "expected": null
+   }
+  ],
+  "contrast_outline": [
+   {
+    "color": "#ffffff",
+    "expected": "black"
+   },
+   {
+    "color": "#000000",
+    "expected": "white"
+   },
+   {
+    "color": "#808080",
+    "expected": "black"
+   },
+   {
+    "color": "#ffcc00",
+    "expected": "black"
+   },
+   {
+    "color": "#00ff00",
+    "expected": "black"
+   },
+   {
+    "color": "yellow",
+    "expected": "black"
+   },
+   {
+    "color": "white",
+    "expected": "black"
+   },
+   {
+    "color": "红",
+    "expected": "white"
+   },
+   {
+    "color": "白色",
+    "expected": "black"
+   },
+   {
+    "color": "灰色",
+    "expected": "black"
+   },
+   {
+    "color": "black",
+    "expected": "black"
+   },
+   {
+    "color": "no_color",
+    "expected": "white"
+   },
+   {
+    "color": "",
+    "expected": "white"
+   }
+  ],
+  "resolve_outline_color": [
+   {
+    "raw": "自动",
+    "text_color": "#ffffff",
+    "expected": "black"
+   },
+   {
+    "raw": "自动",
+    "text_color": "#000000",
+    "expected": "white"
+   },
+   {
+    "raw": "红色",
+    "text_color": "#ffffff",
+    "expected": "#ff0000"
+   },
+   {
+    "raw": "",
+    "text_color": "#ffffff",
+    "expected": "black"
+   },
+   {
+    "raw": "blue",
+    "text_color": "#ffffff",
+    "expected": "blue"
+   },
+   {
+    "raw": "胡说",
+    "text_color": "#000000",
+    "expected": "white"
+   },
+   {
+    "raw": "#00ff00",
+    "text_color": "#000000",
+    "expected": "#00ff00"
+   },
+   {
+    "raw": "AUTO",
+    "text_color": "#ffffff",
+    "expected": "black"
+   },
+   {
+    "raw": "auto",
+    "text_color": "#ffffff",
+    "expected": "black"
+   }
+  ],
+  "outline_width": [
+   {
+    "enable": true,
+    "w": "2",
+    "scale": 1.0,
+    "expected": 2
+   },
+   {
+    "enable": true,
+    "w": "2",
+    "scale": 1.3333,
+    "expected": 3
+   },
+   {
+    "enable": true,
+    "w": "0",
+    "scale": 2.0,
+    "expected": 0
+   },
+   {
+    "enable": true,
+    "w": "-3",
+    "scale": 1.0,
+    "expected": 0
+   },
+   {
+    "enable": true,
+    "w": "25",
+    "scale": 1.0,
+    "expected": 20
+   },
+   {
+    "enable": true,
+    "w": "abc",
+    "scale": 1.0,
+    "expected": 0
+   },
+   {
+    "enable": false,
+    "w": "5",
+    "scale": 1.0,
+    "expected": 0
+   },
+   {
+    "enable": true,
+    "w": "20",
+    "scale": 0.5,
+    "expected": 10
+   },
+   {
+    "enable": true,
+    "w": "1",
+    "scale": 2.0,
+    "expected": 2
+   }
+  ],
+  "crop_scale_filters": [
+   {
+    "enable": true,
+    "crop": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "expected": [
+     "scale=1920:1080"
+    ]
+   },
+   {
+    "enable": true,
+    "crop": [
+     10,
+     20,
+     30,
+     40
+    ],
+    "expected": [
+     "crop=iw-70:ih-30:30:10",
+     "scale=1920:1080"
+    ]
+   },
+   {
+    "enable": true,
+    "crop": [
+     0,
+     20,
+     0,
+     40
+    ],
+    "expected": [
+     "crop=iw-40:ih-20:0:0",
+     "scale=1920:1080"
+    ]
+   },
+   {
+    "enable": true,
+    "crop": [
+     10,
+     0,
+     30,
+     0
+    ],
+    "expected": [
+     "crop=iw-30:ih-10:30:10",
+     "scale=1920:1080"
+    ]
+   },
+   {
+    "enable": true,
+    "crop": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "expected": [
+     "crop=iw-2:ih-2:1:1",
+     "scale=1920:1080"
+    ]
+   },
+   {
+    "enable": false,
+    "crop": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "expected": []
+   },
+   {
+    "enable": false,
+    "crop": [
+     10,
+     20,
+     30,
+     40
+    ],
+    "expected": []
+   },
+   {
+    "enable": false,
+    "crop": [
+     0,
+     20,
+     0,
+     40
+    ],
+    "expected": []
+   },
+   {
+    "enable": false,
+    "crop": [
+     10,
+     0,
+     30,
+     0
+    ],
+    "expected": []
+   },
+   {
+    "enable": false,
+    "crop": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "expected": []
+   }
+  ],
+  "scale_factors": [
+   {
+    "src_w": 1920,
+    "src_h": 1080,
+    "enable": true,
+    "crop": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "expected": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "src_w": 2560,
+    "src_h": 1440,
+    "enable": true,
+    "crop": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "expected": [
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "src_w": 1920,
+    "src_h": 1080,
+    "enable": true,
+    "crop": [
+     10,
+     20,
+     30,
+     40
+    ],
+    "expected": [
+     1.037837837837838,
+     1.0285714285714285
+    ]
+   },
+   {
+    "src_w": 1080,
+    "src_h": 1920,
+    "enable": true,
+    "crop": [
+     0,
+     0,
+     120,
+     0
+    ],
+    "expected": [
+     2.0,
+     0.5625
+    ]
+   },
+   {
+    "src_w": 3840,
+    "src_h": 2160,
+    "enable": false,
+    "crop": [
+     100,
+     100,
+     100,
+     100
+    ],
+    "expected": [
+     1.0,
+     1.0
+    ]
+   },
+   {
+    "src_w": 1920,
+    "src_h": 1080,
+    "enable": true,
+    "crop": [
+     0,
+     0,
+     0,
+     9999
+    ],
+    "expected": [
+     1920.0,
+     1.0
+    ]
+   }
+  ],
+  "scaled_fontsize": [
+   {
+    "font_size": "49",
+    "k": 1.0,
+    "expected": 49
+   },
+   {
+    "font_size": "49",
+    "k": 1.333333,
+    "expected": 65
+   },
+   {
+    "font_size": "49",
+    "k": 0.5,
+    "expected": 24
+   },
+   {
+    "font_size": "5",
+    "k": 2.0,
+    "expected": 80
+   },
+   {
+    "font_size": "abc",
+    "k": 1.0,
+    "expected": 54
+   },
+   {
+    "font_size": "60",
+    "k": 1.077922,
+    "expected": 65
+   },
+   {
+    "font_size": "300",
+    "k": 1.0,
+    "expected": 300
+   },
+   {
+    "font_size": "10",
+    "k": 1.0,
+    "expected": 10
+   }
+  ],
+  "scale_rules": [
+   {
+    "raw": "1-4=#ffffff",
+    "k": 1.333,
+    "expected": {
+     "1": {
+      "color": "#ffffff",
+      "size": null
+     },
+     "2": {
+      "color": "#ffffff",
+      "size": null
+     },
+     "3": {
+      "color": "#ffffff",
+      "size": null
+     },
+     "4": {
+      "color": "#ffffff",
+      "size": null
+     }
+    }
+   },
+   {
+    "raw": "5=#000000@32;6=#123456",
+    "k": 2.0,
+    "expected": {
+     "5": {
+      "color": "#000000",
+      "size": 64
+     },
+     "6": {
+      "color": "#123456",
+      "size": null
+     }
+    }
+   },
+   {
+    "raw": "",
+    "k": 1.5,
+    "expected": {}
+   },
+   {
+    "raw": "3=红色@60",
+    "k": 1.0,
+    "expected": {}
+   }
+  ],
+  "image_output_ext": [
+   {
+    "path": "a.jpg",
+    "expected": ".jpg"
+   },
+   {
+    "path": "a.JPEG",
+    "expected": ".jpg"
+   },
+   {
+    "path": "a.png",
+    "expected": ".png"
+   },
+   {
+    "path": "a.webp",
+    "expected": ".webp"
+   },
+   {
+    "path": "a.BMP",
+    "expected": ".bmp"
+   },
+   {
+    "path": "a.tiff",
+    "expected": ".tiff"
+   },
+   {
+    "path": "a.tif",
+    "expected": ".tif"
+   },
+   {
+    "path": "a.mp4",
+    "expected": ".mp4"
+   },
+   {
+    "path": "无扩展名",
+    "expected": ""
+   }
+  ],
+  "is_image_file": [
+   {
+    "path": "a.jpg",
+    "expected": true
+   },
+   {
+    "path": "a.JPEG",
+    "expected": true
+   },
+   {
+    "path": "a.png",
+    "expected": true
+   },
+   {
+    "path": "a.webp",
+    "expected": true
+   },
+   {
+    "path": "a.TIF",
+    "expected": true
+   },
+   {
+    "path": "a.tiff",
+    "expected": true
+   },
+   {
+    "path": "a.mp4",
+    "expected": false
+   },
+   {
+    "path": "a.mkv",
+    "expected": false
+   },
+   {
+    "path": "a.gif",
+    "expected": false
+   },
+   {
+    "path": "a",
+    "expected": false
+   }
+  ],
+  "detect_jk_rule": [
+   {
+    "filename": "JK16_test.mp4",
+    "rule": "JK16",
+    "overrides": {
+     "time_format": "YYYY年MM月DD日 HH:MM:SS",
+     "x_off": 0,
+     "char_rules": "1-4=#ffffff"
+    }
+   },
+   {
+    "filename": "my_jk5_pic.jpg",
+    "rule": "JK5",
+    "overrides": {
+     "time_format": "YYYY年MM月DD日 HH:MM:SS",
+     "x_off": 0,
+     "char_rules": "6-7=#ffffff;12-14=#ffffff"
+    }
+   },
+   {
+    "filename": "normal.mp4",
+    "rule": null,
+    "overrides": null
+   },
+   {
+    "filename": "jk16.JPG",
+    "rule": "JK16",
+    "overrides": {
+     "time_format": "YYYY年MM月DD日 HH:MM:SS",
+     "x_off": 0,
+     "char_rules": "1-4=#ffffff"
+    }
+   },
+   {
+    "filename": "JK5",
+    "rule": "JK5",
+    "overrides": {
+     "time_format": "YYYY年MM月DD日 HH:MM:SS",
+     "x_off": 0,
+     "char_rules": "6-7=#ffffff;12-14=#ffffff"
+    }
+   },
+   {
+    "filename": "ajk16b.png",
+    "rule": "JK16",
+    "overrides": {
+     "time_format": "YYYY年MM月DD日 HH:MM:SS",
+     "x_off": 0,
+     "char_rules": "1-4=#ffffff"
+    }
+   },
+   {
+    "filename": "",
+    "rule": null,
+    "overrides": null
+   }
+  ],
+  "get_encoder_params": [
+   {
+    "preset": "极速模式 (ultrafast - 强烈推荐)",
+    "codec": "h264",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "ultrafast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "极速模式 (ultrafast - 强烈推荐)",
+    "codec": "hevc",
+    "expected": [
+     "-c:v",
+     "libx265",
+     "-preset",
+     "ultrafast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "极速模式 (ultrafast - 强烈推荐)",
+    "codec": "h265",
+    "expected": [
+     "-c:v",
+     "libx265",
+     "-preset",
+     "ultrafast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "极速模式 (ultrafast - 强烈推荐)",
+    "codec": "vp9",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "ultrafast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "极速模式 (ultrafast - 强烈推荐)",
+    "codec": "av1",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "ultrafast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "快速模式 (fast - 速度与体积兼顾)",
+    "codec": "h264",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "fast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "快速模式 (fast - 速度与体积兼顾)",
+    "codec": "hevc",
+    "expected": [
+     "-c:v",
+     "libx265",
+     "-preset",
+     "fast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "快速模式 (fast - 速度与体积兼顾)",
+    "codec": "h265",
+    "expected": [
+     "-c:v",
+     "libx265",
+     "-preset",
+     "fast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "快速模式 (fast - 速度与体积兼顾)",
+    "codec": "vp9",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "fast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "快速模式 (fast - 速度与体积兼顾)",
+    "codec": "av1",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "fast",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "标准模式 (medium - 高压缩率)",
+    "codec": "h264",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "medium",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "标准模式 (medium - 高压缩率)",
+    "codec": "hevc",
+    "expected": [
+     "-c:v",
+     "libx265",
+     "-preset",
+     "medium",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "标准模式 (medium - 高压缩率)",
+    "codec": "h265",
+    "expected": [
+     "-c:v",
+     "libx265",
+     "-preset",
+     "medium",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "标准模式 (medium - 高压缩率)",
+    "codec": "vp9",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "medium",
+     "-crf",
+     "26"
+    ]
+   },
+   {
+    "preset": "标准模式 (medium - 高压缩率)",
+    "codec": "av1",
+    "expected": [
+     "-c:v",
+     "libx264",
+     "-preset",
+     "medium",
+     "-crf",
+     "26"
+    ]
+   }
+  ],
+  "image_encode_args": [
+   {
+    "ext": ".jpg",
+    "expected": [
+     "-q:v",
+     "2"
+    ]
+   },
+   {
+    "ext": ".jpeg",
+    "expected": [
+     "-q:v",
+     "2"
+    ]
+   },
+   {
+    "ext": ".JPG",
+    "expected": [
+     "-q:v",
+     "2"
+    ]
+   },
+   {
+    "ext": ".webp",
+    "expected": [
+     "-quality",
+     "90"
+    ]
+   },
+   {
+    "ext": ".png",
+    "expected": []
+   },
+   {
+    "ext": ".bmp",
+    "expected": []
+   },
+   {
+    "ext": ".tif",
+    "expected": []
+   },
+   {
+    "ext": ".tiff",
+    "expected": []
+   },
+   {
+    "ext": "",
+    "expected": []
+   }
+  ],
+  "fmt_hms": [
+   {
+    "seconds": 0,
+    "expected": "00:00:00"
+   },
+   {
+    "seconds": 59.4,
+    "expected": "00:00:59"
+   },
+   {
+    "seconds": 59.6,
+    "expected": "00:01:00"
+   },
+   {
+    "seconds": 3600,
+    "expected": "01:00:00"
+   },
+   {
+    "seconds": 3661.4,
+    "expected": "01:01:01"
+   },
+   {
+    "seconds": 86399,
+    "expected": "23:59:59"
+   },
+   {
+    "seconds": -5,
+    "expected": "00:00:00"
+   }
+  ],
+  "reformat_start_time": [
+   {
+    "old_format": "YYYY-MM-DD HH:MM:SS",
+    "cur": "2026-12-16 14:05:09",
+    "new_format": "YYYY年MM月DD日 HH:MM:SS",
+    "expected": "2026年12月16日 14:05:09"
+   },
+   {
+    "old_format": "YYYY-MM-DD HH:MM:SS",
+    "cur": "2026-12-16 14:05:09",
+    "new_format": "YYYY/MM/DD HH:MM:SS",
+    "expected": "2026/12/16 14:05:09"
+   },
+   {
+    "old_format": "YYYY年MM月DD日 HH:MM:SS",
+    "cur": "2026年01月02日 03:04:05",
+    "new_format": "DD-MM-YYYY HH:MM:SS",
+    "expected": "02-01-2026 03:04:05"
+   },
+   {
+    "old_format": "YYYY-MM-DD HH:MM:SS",
+    "cur": "2026-12-16 14:05:09",
+    "new_format": "HH:MM",
+    "expected": "14:05"
+   },
+   {
+    "old_format": "YYYY-MM-DD HH:MM",
+    "cur": "2026-12-16 14:05",
+    "new_format": "YYYY-MM-DD HH:MM:SS",
+    "expected": "2026-12-16 14:05:00"
+   },
+   {
+    "old_format": "YYYY-MM-DD HH:MM:SS",
+    "cur": "bad input",
+    "new_format": "YYYY/MM/DD HH:MM:SS",
+    "expected": "bad input"
+   }
+  ],
+  "weekday": [
+   {
+    "fmt": "YYYY-MM-DD HH:MM:SS",
+    "cur": "2026-12-16 14:05:09",
+    "has_weekday": true,
+    "weekday": "星期三"
+   },
+   {
+    "fmt": "YYYY-MM-DD HH:MM:SS",
+    "cur": "2026-12-20 00:00:00",
+    "has_weekday": true,
+    "weekday": "星期日"
+   },
+   {
+    "fmt": "YYYY年MM月DD日 HH:MM:SS",
+    "cur": "2026年01月01日 08:00:00",
+    "has_weekday": true,
+    "weekday": "星期四"
+   },
+   {
+    "fmt": "YYYY-MM-DD HH:MM:SS",
+    "cur": "invalid",
+    "has_weekday": true,
+    "weekday": "星期三"
+   }
+  ]
+ }
+}

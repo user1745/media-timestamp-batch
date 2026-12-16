@@ -1,0 +1,6 @@
+# 复制为 android/local.properties 并按本机环境填写 SDK 路径（该文件不提交到 Git）
+# Windows 示例：
+# sdk.dir=D\:\\Android\\Sdk
+# Linux / macOS 示例：
+# sdk.dir=/path/to/Android/Sdk
+sdk.dir=/path/to/Android/Sdk

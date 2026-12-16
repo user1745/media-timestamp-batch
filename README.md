@@ -10,7 +10,7 @@
 [![GUI](https://img.shields.io/badge/GUI-Tkinter-purple.svg)](https://docs.python.org/3/library/tkinter.html)
 [![Build](https://img.shields.io/badge/build-PyInstaller%206.22-blue.svg)](https://pyinstaller.org/)
 
-[English](README-en.md) | <b>简体中文</b>
+[English](README-en.md) | <b>简体中文</b> | [构建说明](BUILD.md)
 
 </div>
 

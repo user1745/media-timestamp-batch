@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#0d6efd</item>
+        <item name="colorPrimaryDark">#0a58ca</item>
+        <item name="colorAccent">#0d6efd</item>
+        <item name="android:windowBackground">#f0f2f5</item>
+        <item name="android:statusBarColor">#0a58ca</item>
+        <item name="android:navigationBarColor">#0a58ca</item>
+        <item name="android:textColorPrimary">#212529</item>
+        <item name="android:textColorSecondary">#495057</item>
+    </style>
+
+    <style name="CardTitle">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">#0d47a1</item>
+    </style>
+
+    <style name="FieldLabel">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">#495057</item>
+        <item name="android:singleLine">true</item>
+    </style>
+
+    <style name="FieldEdit">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">#212529</item>
+        <item name="android:background">@drawable/edit_bg</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:textCursorDrawable">@null</item>
+        <item name="android:selectAllOnFocus">false</item>
+    </style>
+
+    <style name="SmallBtn">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">#ffffff</item>
+        <item name="android:background">@drawable/btn_primary_bg</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">5dp</item>
+        <item name="android:paddingBottom">5dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:gravity">center</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="SmallBtnGray" parent="SmallBtn">
+        <item name="android:background">@drawable/btn_gray_bg</item>
+    </style>
+
+    <style name="SmallBtnRed" parent="SmallBtn">
+        <item name="android:background">@drawable/btn_red_bg</item>
+    </style>
+
+    <style name="SmallBtnGreen" parent="SmallBtn">
+        <item name="android:background">@drawable/btn_green_bg</item>
+    </style>
+</resources>

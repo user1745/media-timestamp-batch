@@ -1,0 +1,19 @@
+# Android 构建缓存、本地配置与签名文件
+.gradle/
+.kotlin/
+.idea/
+local.properties
+build/
+**/build/
+app/build/
+
+# 签名密钥与密码不要提交到仓库
+keystore/
+keystore.properties
+*.jks
+*.keystore
+
+# FFmpeg/第三方源码包与构建日志（可重新下载）
+ffmpeg-build/src/
+ffmpeg-build/*.log
+ffmpeg-build/*.err

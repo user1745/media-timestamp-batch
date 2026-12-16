@@ -21,6 +21,15 @@ except NameError:             # 兜底: 直接当脚本执行 spec 时
 _FONT = '（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf'
 _FONT_ALT = '（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf'
 
+
+def _font_path(name):
+    """优先使用仓库根目录的字体，兼容旧布局 dist/ 下的字体。"""
+    for d in (_BASE, os.path.join(_BASE, 'dist')):
+        p = os.path.join(d, name)
+        if os.path.exists(p):
+            return p
+    return os.path.join(_BASE, name)
+
 a = Analysis(
     ['video_batch_tool.py'],
     pathex=[],
@@ -29,8 +38,8 @@ a = Analysis(
         (os.path.join(_BASE, 'dist', 'ffprobe.exe'), '.'),
     ],
     datas=[
-        (os.path.join(_BASE, 'dist', _FONT), '.'),
-        (os.path.join(_BASE, 'dist', _FONT_ALT), '.'),
+        (_font_path(_FONT), '.'),
+        (_font_path(_FONT_ALT), '.'),
         (os.path.join(_BASE, 'assets', 'copy_log_normal.png'), 'assets'),
         (os.path.join(_BASE, 'assets', 'copy_log_hover.png'), 'assets'),
         (os.path.join(_BASE, 'assets', 'copy_log_success.png'), 'assets'),
