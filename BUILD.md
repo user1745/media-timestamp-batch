@@ -19,9 +19,11 @@
 
 环境要求：
 
-- Python 3.8+（建议使用较新的 Python 3 版本）
-- PyInstaller（项目使用 6.22 打包验证）
-- `ffmpeg.exe` 和 `ffprobe.exe`：需要自行准备可用的 Windows 版本，放入 `dist\` 目录（`video_batch_tool.spec` 会从该目录读取并嵌入 exe）
+- Python 3.8+（建议使用较新的 Python 3 版本；已验证 Python 3.14）
+- PyInstaller（已验证 6.22.1），可执行 `python -m pip install -r requirements-build.txt` 安装
+- `ffmpeg.exe` 和 `ffprobe.exe`：需要 Windows 静态构建版本，放入 `dist\` 目录（`video_batch_tool.spec` 会从该目录读取并嵌入 exe）
+  - 方式一：在项目根目录运行 `powershell -ExecutionPolicy Bypass -File .\fetch_ffmpeg.ps1`，脚本会从 gyan.dev 下载 ffmpeg release essentials 包并解压到 `dist\`（当前作者本机 exe 使用 ffmpeg 9.0.1 essentials build 打包验证；脚本获取到的是 gyan.dev 当前最新版本，实测可下载到 ffmpeg 9.1 essentials build）
+  - 方式二：自行准备 `ffmpeg.exe`、`ffprobe.exe` 并放入 `dist\`
 
 字体文件已随仓库放在项目根目录：
 
@@ -48,7 +50,7 @@ python video_batch_tool.py
 
 - JDK 17
 - Android SDK：`compileSdk = 36`、`buildToolsVersion = "36.0.0"`
-- Gradle 8.11.1（项目使用该版本验证）
+- 项目已内置 Gradle Wrapper（Gradle 8.11.1），不需要单独安装 Gradle；首次运行会自动下载 Gradle 发行包
 
 配置步骤：
 
@@ -64,12 +66,21 @@ python video_batch_tool.py
 
 ```powershell
 cd android
-gradle assembleRelease
+.\gradlew.bat assembleRelease
 ```
 
-（也可以使用本机 Gradle 8.11.1 的完整路径调用 `gradle.bat`。）
+Linux / macOS 使用 `./gradlew assembleRelease`。
+
+> Windows 注意：建议将仓库克隆到不含 `&` 的路径（例如 `D:\src\video-batch-tool`），否则 `gradlew.bat` 可能因批处理脚本对 `&` 的解析问题报错；如当前路径含有 `&`，可创建一个纯英文路径的目录联接（junction）后从该路径构建。
 
 输出文件：`android\app\build\outputs\apk\release\app-release.apk`。
+
+运行 Android 单元测试（黄金用例）：
+
+```powershell
+cd android
+.\gradlew.bat testReleaseUnitTest
+```
 
 Android 工程内的相关资源：
 
