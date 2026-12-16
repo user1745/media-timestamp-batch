@@ -159,6 +159,24 @@ def find_font_file():
     return ""
 
 
+BUILTIN_FONT_NAMES = (
+    "（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf",
+    "（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf",
+)
+
+
+def find_builtin_fonts():
+    """返回随包内置的两款字体的 (显示文件名, 实际路径) 列表（同目录优先）。"""
+    out = []
+    for name in BUILTIN_FONT_NAMES:
+        for d in resource_dirs():
+            p = os.path.join(d, name)
+            if os.path.isfile(p):
+                out.append((name, os.path.normpath(p)))
+                break
+    return out
+
+
 def describe_source(path):
     """给一个资源路径贴上"它来自哪里"的标签。
 
@@ -614,6 +632,7 @@ class VideoBatchToolApp:
         self.start_time_var = tk.StringVar(value=datetime.now().strftime(TIMESTAMP_FORMATS[0][3]))
         self.font_size_var = tk.StringVar(value="49")
         self.font_file_var = tk.StringVar()
+        self.font_file_display_var = tk.StringVar()
         self.y_offset_var = tk.StringVar(value="56")
         # 添加文字: 默认显示起始时间对应的真实星期; 用户输入静态文字后不再自动修改。
         self.add_text_var = tk.StringVar()
@@ -836,7 +855,22 @@ class VideoBatchToolApp:
         用户想换字体, 把 ttf 放到 exe 同目录即可覆盖内置字体。"""
         font = find_font_file()
         if font:
-            self.font_file_var.set(font)
+            self._set_font_file_path(font)
+
+    def _set_font_file_path(self, path):
+        """保存完整字体路径供渲染使用，输入框仅显示 ttf 文件名。"""
+        path = os.path.normpath(path) if path else ""
+        self.font_file_var.set(path)
+        self.font_file_display_var.set(os.path.basename(path) if path else "")
+
+    def _on_font_selected(self, event=None):
+        """字体下拉框选中内置字体时，按显示文件名解析回完整路径。"""
+        name = self.font_file_display_var.get().strip()
+        for display_name, path in find_builtin_fonts():
+            if display_name == name:
+                self.font_file_var.set(path)
+                self.schedule_preview_refresh()
+                return
 
     def _log_environment_sources(self):
         """启动时写明实际使用的 ffmpeg/字体来自哪里, 并落一份快照文件。
@@ -1094,9 +1128,14 @@ class VideoBatchToolApp:
         font_file_box.grid(row=2, column=3, sticky=tk.EW, pady=3)
         font_file_box.columnconfigure(0, weight=1)
 
-        font_file_entry = ttk.Entry(font_file_box, textvariable=self.font_file_var)
-        font_file_entry.grid(row=0, column=0, sticky=tk.EW, padx=(0, 4))
-        font_file_entry.bind("<KeyRelease>", lambda e: self.schedule_preview_refresh())
+        font_file_combo = ttk.Combobox(
+            font_file_box,
+            textvariable=self.font_file_display_var,
+            values=[name for name, _ in find_builtin_fonts()],
+            state="readonly"
+        )
+        font_file_combo.grid(row=0, column=0, sticky=tk.EW, padx=(0, 4))
+        font_file_combo.bind("<<ComboboxSelected>>", self._on_font_selected)
         ttk.Button(font_file_box, text="浏览", style="Primary.TButton", command=self.browse_font_file).grid(row=0, column=1, sticky=tk.E)
 
         # Left Column: Row 3 - X Offset (px)
@@ -1524,7 +1563,7 @@ class VideoBatchToolApp:
             filetypes=[("字体文件", "*.ttf *.otf *.ttc"), ("所有文件", "*.*")]
         )
         if file_path:
-            self.font_file_var.set(os.path.normpath(file_path))
+            self._set_font_file_path(file_path)
             self.schedule_preview_refresh()
 
     # Logger helper
