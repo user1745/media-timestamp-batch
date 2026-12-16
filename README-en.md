@@ -1,8 +1,8 @@
 <div align="center">
 
-# Image & Video Dynamic Timestamp Batch Tool
+# Image & Video Timestamp Batch Processing
 
-**A Windows desktop app that burns a timestamp watermark onto videos and images in bulk — ticking second-by-second on video and frozen at the start time on still images — with live preview, automatic contrast-aware colours, crop-and-scale, and automatic 15 MB size-capping.**
+**A Windows desktop and Android app that burns a timestamp watermark onto videos and images in bulk — ticking second-by-second on video and frozen at the start time on still images — with live preview, automatic contrast-aware colours, crop-and-scale, and automatic 15 MB size-capping.**
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
@@ -15,7 +15,7 @@ English | [简体中文](README.md)
 </div>
 
 <div align="center">
-  <img src="docs/screenshot.png" width="800" alt="Main window of the Image & Video Dynamic Timestamp Batch Tool, showing the live preview panel on the right">
+  <img src="docs/screenshot.png" width="800" alt="Main window of Image & Video Timestamp Batch Processing, showing the live preview panel on the right">
 </div>
 
 > The screenshot above shows the main window: parameters and the log on the left, a live preview on the right. Notice the timestamp renders **white over the dark part of the frame and flips to black over the light part** — that is the *Auto Contrast* switch at work.
@@ -86,8 +86,8 @@ Take `video_batch_tool.exe` from the `dist/` directory and copy it to the target
 No `pip install` needed. Clone and run:
 
 ```bash
-git clone https://github.com/user1745/video-batch-tool.git
-cd video-batch-tool
+git clone https://github.com/user1745/media-timestamp-batch.git
+cd media-timestamp-batch
 python video_batch_tool.py
 ```
 
@@ -198,13 +198,13 @@ The project ships a PyInstaller spec that folds FFmpeg, FFprobe and the font int
 # Install the build tool
 pip install pyinstaller==6.22.1
 
-# Build (artifacts go to dist_new/, intermediate files to build/)
-python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_batch_tool.spec
+# Build (artifacts go to dist/, intermediate files to build/)
+python -m PyInstaller --noconfirm --distpath dist --workpath build video_batch_tool.spec
 ```
 
-Then copy `dist_new/video_batch_tool.exe` over `dist/`.
+The output file is `dist/video_batch_tool.exe`.
 
-> ⚠️ **Prerequisite**: `video_batch_tool.spec` reads `ffmpeg.exe`, `ffprobe.exe`, `（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf` and `（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf` from the `dist/` directory. Those files must be present or the build fails.
+> ⚠️ **Prerequisite**: `video_batch_tool.spec` reads `ffmpeg.exe` and `ffprobe.exe` from the `dist/` directory (run `fetch_ffmpeg.ps1` to download them). The two `.ttf` fonts are read from the project root first. See [BUILD.md](BUILD.md) for details.
 
 > 💡 **Smaller alternative**: for an *exe + sibling resources* layout, blank out `binaries` and `datas` in the spec — you then just have to ship FFmpeg and the font beside the exe.
 
@@ -275,7 +275,7 @@ The chosen source is written to the log at startup and can be verified with `--s
 ## Project Structure
 
 ```text
-video-batch-tool/
+media-timestamp-batch/
 ├── video_batch_tool.py              # All source code (single file, ~4300 lines)
 ├── video_batch_tool.spec            # PyInstaller single-file build config
 ├── README.md                         # Simplified Chinese docs (GitHub renders this by default)

@@ -1,8 +1,8 @@
 <div align="center">
 
-# 图片&视频动态时间戳批量处理工具
+# 图片与视频时间戳批量处理
 
-**给批量视频/图片叠加动态时间戳水印的 Windows 桌面工具 —— 支持实时预览、自动反色、裁剪拉伸与按 15MB 目标二次压缩。**
+**给批量视频/图片叠加动态时间戳水印的 Windows 桌面与 Android 应用 —— 支持实时预览、自动反色、裁剪拉伸与按 15MB 目标二次压缩。**
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
@@ -15,7 +15,7 @@
 </div>
 
 <div align="center">
-  <img src="docs/screenshot.png" width="800" alt="图片&视频动态时间戳批量处理工具主界面，右侧效果预览面板实时渲染时间戳">
+  <img src="docs/screenshot.png" width="800" alt="图片与视频时间戳批量处理主界面，右侧效果预览面板实时渲染时间戳">
 </div>
 
 > 上图为工具主界面：左侧为参数面板与日志，右侧效果预览实时渲染。注意时间戳在深色画面上自动显示为白字、在浅色画面上自动转为黑字 —— 这就是"启用字体自动反色"的效果。
@@ -86,8 +86,8 @@
 无需 `pip install`，克隆后直接运行：
 
 ```bash
-git clone https://github.com/user1745/video-batch-tool.git
-cd video-batch-tool
+git clone https://github.com/user1745/media-timestamp-batch.git
+cd media-timestamp-batch
 python video_batch_tool.py
 ```
 
@@ -197,13 +197,13 @@ X 偏移与 Y 偏移在所选基准位置上做微调，单位为**源视频像�
 # 先安装打包工具
 pip install pyinstaller==6.22.1
 
-# 执行打包（输出到 dist_new/，中间产物在 build/）
-python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_batch_tool.spec
+# 执行打包（直接输出到 dist/，中间产物在 build/）
+python -m PyInstaller --noconfirm --distpath dist --workpath build video_batch_tool.spec
 ```
 
-打包完成后把 `dist_new/video_batch_tool.exe` 覆盖到 `dist/` 即可。
+打包完成后输出文件为 `dist/video_batch_tool.exe`。
 
-> ⚠️ **打包前置条件**：`video_batch_tool.spec` 从 `dist/` 目录读取 `ffmpeg.exe`、`ffprobe.exe`、`（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf` 和 `（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf`。这些文件必须存在于 `dist/` 目录，否则打包会失败。
+> ⚠️ **打包前置条件**：`video_batch_tool.spec` 从 `dist/` 目录读取 `ffmpeg.exe` 和 `ffprobe.exe`（可运行 `fetch_ffmpeg.ps1` 自动下载）；两款 `.ttf` 字体优先从项目根目录读取。详细步骤见 [BUILD.md](BUILD.md)。
 
 > 💡 **分发体积可选**：若想改用 "exe + 同目录资源" 的小体积分发方式，把 spec 中 `binaries` 与 `datas` 清空即可 —— 此时需保证 exe 同目录携带 FFmpeg 与字体。
 
@@ -275,7 +275,7 @@ exe 同目录（便于用户外挂覆盖）
 ## 项目结构
 
 ```text
-图片&视频动态时间戳批量处理工具/
+media-timestamp-batch/
 ├── video_batch_tool.py              # 全部源码（单文件，约 4300 行）
 ├── video_batch_tool.spec            # PyInstaller 单文件打包配置
 ├── README.md                         # 本文件（中文说明，GitHub 首页自动渲染）

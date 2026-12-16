@@ -1,4 +1,4 @@
-# Contributing to Image & Video Dynamic Timestamp Batch Tool
+# Contributing to Image & Video Timestamp Batch Processing
 
 Thanks for taking the time to contribute! This document covers how to report
 problems, propose changes, and what the maintainer expects from a pull request.
@@ -57,8 +57,8 @@ more useful than "add a loop".
 ### 1. Set up
 
 ```bash
-git clone https://github.com/user1745/video-batch-tool.git
-cd video-batch-tool
+git clone https://github.com/user1745/media-timestamp-batch.git
+cd media-timestamp-batch
 ```
 
 There is nothing to install — the app is standard library only.
@@ -85,7 +85,7 @@ python video_batch_tool.py
 
 # 4) Rebuild the exe if your change affects packaging
 pip install pyinstaller==6.22.1
-python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_batch_tool.spec
+python -m PyInstaller --noconfirm --distpath dist --workpath build video_batch_tool.spec
 ```
 
 ### 4. Coding conventions

@@ -1,4 +1,4 @@
-# 参与贡献 · 图片&视频动态时间戳批量处理工具
+# 参与贡献 · 图片与视频时间戳批量处理
 
 感谢你愿意花时间参与贡献！本文说明如何反馈问题、提交改动，以及维护者对 Pull Request 的期望。
 
@@ -50,8 +50,8 @@
 ### 1. 准备环境
 
 ```bash
-git clone https://github.com/user1745/video-batch-tool.git
-cd video-batch-tool
+git clone https://github.com/user1745/media-timestamp-batch.git
+cd media-timestamp-batch
 ```
 
 无需安装任何依赖 —— 程序只用标准库。
@@ -78,7 +78,7 @@ python video_batch_tool.py
 
 # 4) 若改动涉及打包，重新构建 exe
 pip install pyinstaller==6.22.1
-python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_batch_tool.spec
+python -m PyInstaller --noconfirm --distpath dist --workpath build video_batch_tool.spec
 ```
 
 ### 4. 代码约定

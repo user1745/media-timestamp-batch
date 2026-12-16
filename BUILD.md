@@ -71,7 +71,7 @@ cd android
 
 Linux / macOS 使用 `./gradlew assembleRelease`。
 
-> Windows 注意：建议将仓库克隆到不含 `&` 的路径（例如 `D:\src\video-batch-tool`），否则 `gradlew.bat` 可能因批处理脚本对 `&` 的解析问题报错；如当前路径含有 `&`，可创建一个纯英文路径的目录联接（junction）后从该路径构建。
+> Windows 注意：建议将仓库克隆到不含 `&` 的路径（例如 `D:\src\media-timestamp-batch`），否则 `gradlew.bat` 可能因批处理脚本对 `&` 的解析问题报错；如当前路径含有 `&`，可创建一个纯英文路径的目录联接（junction）后从该路径构建。
 
 输出文件：`android\app\build\outputs\apk\release\app-release.apk`。
 
