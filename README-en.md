@@ -1,8 +1,8 @@
 <div align="center">
 
-# Video Dynamic Timestamp Batch Tool
+# Image & Video Dynamic Timestamp Batch Tool
 
-**A Windows desktop app that burns a second-by-second ticking timestamp overlay onto videos in bulk — with live preview, automatic contrast-aware colours, crop-and-scale, and automatic 15 MB size-capping.**
+**A Windows desktop app that burns a timestamp watermark onto videos and images in bulk — ticking second-by-second on video and frozen at the start time on still images — with live preview, automatic contrast-aware colours, crop-and-scale, and automatic 15 MB size-capping.**
 
 [![License: GPL-2.0-or-later](https://img.shields.io/badge/License-GPL--2.0--or--later-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
@@ -15,7 +15,7 @@ English | [简体中文](README.md)
 </div>
 
 <div align="center">
-  <img src="docs/screenshot.png" width="800" alt="Main window of the Video Dynamic Timestamp Batch Tool, showing the live preview panel on the right">
+  <img src="docs/screenshot.png" width="800" alt="Main window of the Image & Video Dynamic Timestamp Batch Tool, showing the live preview panel on the right">
 </div>
 
 > The screenshot above shows the main window: parameters and the log on the left, a live preview on the right. Notice the timestamp renders **white over the dark part of the frame and flips to black over the light part** — that is the *Auto Contrast* switch at work.
@@ -44,12 +44,13 @@ English | [简体中文](README.md)
 
 | Feature | Description |
 | --- | --- |
-| **Dynamic timestamp** | The clock ticks with the video instead of staying static. The date part is a literal string; the six `HH:MM:SS` digits are evaluated per frame by FFmpeg's `drawtext` `eif` expression. |
-| **Live preview** | Every parameter change refreshes the preview automatically. Uses *throttling*, not debouncing, so the image keeps following you even while dragging spinners. |
+| **Dynamic timestamp** | On video the clock ticks with the frames: the date part is a literal string; the six `HH:MM:SS` digits are evaluated per frame by FFmpeg's `drawtext` `eif` expression. On still images it renders as a static timestamp equal to the configured start time. |
+| **Image support** | JPG / JPEG / PNG / BMP / WebP / TIFF inputs share every editing feature with video (timestamp, per-character styling, outline, auto contrast colours, crop & scale, JK16/JK5 rules). Output keeps the source format (JPEG is normalised to `.jpg`) and no cover image is exported; an image whose sibling folder also holds a same-named video is written as `name_img.<ext>` to avoid clashing with the video's cover. |
+| **Live preview** | Every parameter change refreshes the preview automatically (videos and images alike). Uses *throttling*, not debouncing, so the image keeps following you even while dragging spinners. |
 | **Per-character styling** | Colour and font size per character via `index=colour[@size]`, with range support such as `1,7,9-11`. |
-| **Automatic contrast colours** | Samples the brightness behind the text, flipping the whole glyph between white and black automatically with edge boundary protection — what you see in preview is what you get. |
-| **Crop & scale** | Crop by any margin then stretch to 1920×1080. Font size, offsets and outline width are all specified in **source-video pixels**, so toggling the feature never shifts the layout. |
-| **Batch processing** | One file or a whole folder (forced recursive subfolder traversal and folder structure preservation). Toggle switch for optional two-pass target size compression (default ≤ 15 MB or custom/disabled) and exported matching `.jpg` cover. |
+| **Automatic contrast colours** | Samples the brightness behind the text, flipping the whole glyph between white and black automatically with edge boundary protection — what you see in preview is what you get. For still images the single frame's brightness decides. |
+| **Crop & scale** | Crop by any margin then stretch to 1920×1080. Font size, offsets and outline width are all specified in **source pixels**, so toggling the feature never shifts the layout. |
+| **Batch processing** | One file or a whole folder (forced recursive subfolder traversal and folder structure preservation; videos and images can be mixed). Toggle switch for optional target-size compression (default ≤ 15 MB or custom/disabled) and exported matching `.jpg` cover. Oversized JPG/WebP images are re-encoded with progressively lower quality; lossless PNG/BMP/TIFF are skipped with a log note. |
 | **Encoder speed presets** | `ultrafast` / `fast` / `medium` / GPU hardware acceleration (auto-detects NVIDIA NVENC, Intel QSV, AMD AMF). GPU failures automatically fall back to CPU. |
 | **Hover Tooltips** | All 5 capsule Toggle switches and action buttons (Cancel, Pause, Resume, etc.) feature mouse-hover tooltips detailing their behavior and operational impact, disappearing smoothly on mouse leave. |
 | **JK16 / JK5 rules** | Files whose names contain `JK16` or `JK5` automatically get a preset rendering profile. |
@@ -100,7 +101,7 @@ pip install pyinstaller==6.22.1
 
 ## Quick Start
 
-1. **Choose an input** — click **Select File** for a single video, or **Select Folder** to process a whole directory.
+1. **Choose an input** — click **Select File** for a single video or image, or **Select Folder** to process a whole directory.
 2. **Choose an output** — pick a destination in *Save directory* (leave empty to get an `output` folder beside the input).
 3. **Tune the parameters** — format, position, font, size, X/Y offset, outline, and so on. The preview on the right refreshes as you type.
 4. **Press play** — hit **▶ Start**; progress and logs appear in the bottom panel.
@@ -181,7 +182,9 @@ Hovering over any Toggle switch displays an instructional tooltip explaining its
 <details>
 <summary><b>Output size handling</b></summary>
 
-After overlaying the watermark the app runs **two x264 passes** to squeeze each output under **15 MB**, and writes a same-named `.jpg` cover alongside it. Useful for platforms with a hard upload limit.
+After overlaying the watermark the app runs **two x264 passes** to squeeze each video under the target size (default **15 MB**), and writes a same-named `.jpg` cover alongside it. Useful for platforms with a hard upload limit.
+
+Image inputs keep their original format (JPEG is normalised to `.jpg`), skip the two-pass x264 path and export no cover: when target-size compression is enabled and an image exceeds the limit, JPG/WebP are re-encoded with progressively lower quality until they fit (if even the lowest quality still overshoots, the original render is kept and a warning is logged); lossless PNG/BMP/TIFF images are skipped with a log note. In a mixed folder, an image sharing its name with a sibling video is written as `name_img.<ext>` so the video's `.jpg` cover never collides with it.
 
 </details>
 
@@ -273,7 +276,7 @@ The chosen source is written to the log at startup and can be verified with `--s
 
 ```text
 video-batch-tool/
-├── video_batch_tool.py              # All source code (single file, ~3900 lines)
+├── video_batch_tool.py              # All source code (single file, ~4300 lines)
 ├── video_batch_tool.spec            # PyInstaller single-file build config
 ├── README.md                         # Simplified Chinese docs (GitHub renders this by default)
 ├── README-en.md                      # This file (English)
@@ -342,6 +345,15 @@ If it reports FFmpeg missing, make sure `ffmpeg.exe`, `ffprobe.exe` and the font
 <summary><b>I cannot hear the cues</b></summary>
 
 Run `--cue-test` to play the success and failure tones. If silent, check the Windows system volume and the *System sounds* device.
+
+</details>
+
+<details>
+<summary><b>Which image formats are supported and what is written out?</b></summary>
+
+Inputs: `.jpg` / `.jpeg` / `.png` / `.bmp` / `.webp` / `.tif` / `.tiff` (animated GIF is intentionally excluded). Output keeps the source format: JPEG is normalised to `.jpg`, other extensions stay unchanged, and the layout mirrors video (`save dir/<relative dir>/<name>/<name>.<ext>`). Images export no JPG cover and ignore the video encoder-speed presets.
+
+> Note: the auto-contrast filter chain ends in `yuv420p`, so transparent PNG areas become opaque in the output (alpha is not preserved).
 
 </details>
 

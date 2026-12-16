@@ -1,4 +1,4 @@
-# Contributing to Video Dynamic Timestamp Batch Tool
+# Contributing to Image & Video Dynamic Timestamp Batch Tool
 
 Thanks for taking the time to contribute! This document covers how to report
 problems, propose changes, and what the maintainer expects from a pull request.

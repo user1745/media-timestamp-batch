@@ -28,6 +28,27 @@ if sys.platform.startswith("win"):
 
 VIDEO_EXTENSIONS = {'.mp4', '.mkv', '.avi', '.mov', '.flv', '.wmv', '.m4v', '.ts', '.webm', '.mpg', '.mpeg'}
 
+# 图片输入扩展名。GIF(多帧动图)故意不在列: 单帧静态编辑语义不明确。
+# 输出保持原格式, 仅 JPEG 统一为 .jpg; 其中只有 jpg/webp 是有损格式,
+# 可以靠逐级降低质量达成"目标体积二次压缩", png/bmp/tiff 无损格式直接跳过。
+IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.webp', '.tif', '.tiff'}
+MEDIA_EXTENSIONS = VIDEO_EXTENSIONS | IMAGE_EXTENSIONS
+LOSSY_IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.webp'}
+
+
+def is_image_file(path):
+    """按扩展名判断是否为受支持的图片输入。"""
+    return os.path.splitext(str(path))[1].lower() in IMAGE_EXTENSIONS
+
+
+def image_output_ext(path):
+    """图片输出扩展名: 保持原格式(小写), JPEG 统一为 .jpg。"""
+    ext = os.path.splitext(str(path))[1].lower()
+    if ext in ('.jpg', '.jpeg'):
+        return '.jpg'
+    return ext
+
+
 # Timestamp display formats.
 # Each entry: (下拉框显示名, FFmpeg drawtext strftime 格式(冒号已按三重反斜杠转义),
 #              起始时间 strptime 格式, 起始时间 strftime 格式)
@@ -536,7 +557,7 @@ class ButtonTooltip:
 class VideoBatchToolApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("视频动态时间戳批量处理工具（阿董）")
+        self.root.title("图片&视频动态时间戳批量处理工具（阿董）")
         # 初始小窗: 宽 2500(不超过屏幕), 高 = 工作区高 - WINDOW_V_MARGIN。
         # 用主监视器尺寸计算, 避免多显示器时 winfo_screenwidth 返回虚拟桌面总宽
         # 导致窗口整体向右偏移。
@@ -1114,7 +1135,7 @@ class VideoBatchToolApp:
         outline_spin.bind("<KeyRelease>", lambda e: self.schedule_preview_refresh())
         ButtonTooltip(
             outline_spin,
-            "描边宽度(源视频像素标定, 开启裁剪拉伸时自动换算), 0=不描边。\n"
+            "描边宽度(源画面像素标定, 开启裁剪拉伸时自动换算), 0=不描边。\n"
             "点阵字体换算: 字号49时 1 个点阵格 ≈ 3px,\n"
             "想复刻原监控那种'半格黑边'填 1~2。"
         )
@@ -1156,10 +1177,10 @@ class VideoBatchToolApp:
             self.crop_left_spin, self.crop_right_spin,
         )
         for spin, tip in (
-            (self.crop_top_spin, "上边框裁掉的像素数(源视频像素, 在拉伸之前裁剪)。\n默认 0 = 不裁上方。"),
-            (self.crop_bottom_spin, "下边框裁掉的像素数(源视频像素)。"),
-            (self.crop_left_spin, "左边框裁掉的像素数(源视频像素)。"),
-            (self.crop_right_spin, "右边框裁掉的像素数(源视频像素)。\n四边全填 0 = 不裁剪, 只做拉伸。"),
+            (self.crop_top_spin, "上边框裁掉的像素数(源画面像素, 在拉伸之前裁剪)。\n默认 0 = 不裁上方。"),
+            (self.crop_bottom_spin, "下边框裁掉的像素数(源画面像素)。"),
+            (self.crop_left_spin, "左边框裁掉的像素数(源画面像素)。"),
+            (self.crop_right_spin, "右边框裁掉的像素数(源画面像素)。\n四边全填 0 = 不裁剪, 只做拉伸。"),
         ):
             ButtonTooltip(spin, tip)
 
@@ -1301,7 +1322,7 @@ class VideoBatchToolApp:
         self.preview_label = tk.Label(
             self.preview_box,
             bg="#181818", fg="#aeb6c2",
-            text="请先在“输入路径”中\n选择视频文件或文件夹\n\n修改参数后此处将自动刷新",
+            text="请先在“输入路径”中\n选择视频/图片文件或文件夹\n\n修改参数后此处将自动刷新",
             font=("Microsoft YaHei", 9),
             justify="center",
             relief="flat", bd=0
@@ -1352,14 +1373,14 @@ class VideoBatchToolApp:
     def _install_button_tooltips(self):
         """递归为窗口中的按钮、Toggle 开关及复选按钮绑定详细使用说明。"""
         descriptions = {
-            "选择文件": "选择一个视频文件作为输入。",
-            "选择文件夹": "选择包含视频的文件夹作为输入。",
+            "选择文件": "选择一个视频或图片文件作为输入。",
+            "选择文件夹": "选择包含视频或图片的文件夹作为输入。",
             "浏览": "选择对应的保存目录或字体文件。",
             "清空": "清空路径、日志和预览显示。处理期间不可清空。",
             "取消": (
                 "【取消批处理】\n"
                 "点击将立即中止并取消当前的批处理任务，\n"
-                "并自动安全清理删除当前未完成的输出视频及临时目录。"
+                "并自动安全清理删除当前未完成的输出文件及临时目录。"
             ),
             "暂停": (
                 "【暂停批处理】\n"
@@ -1368,24 +1389,25 @@ class VideoBatchToolApp:
             ),
             "继续": (
                 "【继续批处理】\n"
-                "点击将从当前暂停的位置继续向下批量处理剩余的视频文件。"
+                "点击将从当前暂停的位置继续向下批量处理剩余的文件。"
             ),
-            "开始": "开始批量处理视频。",
+            "开始": "开始批量处理视频或图片。",
             # 5 个 Toggle 开关的使用说明提示
             "启用裁剪拉伸": (
                 "【启用裁剪拉伸】\n"
                 "开启后，按下方设置的四边裁剪像素裁切源画面边缘，并拉伸统一缩放到 1920×1080 交付标准分辨率；\n"
-                "关闭则保持原始视频画质与分辨率不变。"
+                "关闭则保持原始画质与分辨率不变。"
             ),
             "启用动态时间戳": (
                 "【启用动态时间戳】\n"
-                "开启后，在视频画面指定位置自动渲染叠加带实时秒数递增的动态时间戳；\n"
+                "开启后，在视频/图片画面指定位置自动渲染叠加时间戳水印\n"
+                "（视频逐秒实时跳动，图片显示起始时间对应的静止时间戳）；\n"
                 "关闭则不添加时间戳水印。"
             ),
             "启用字体自动反色": (
                 "【启用字体自动反色】\n"
                 "开启后，时间戳文字将实时采样底层画面明暗背景，自动切换黑白字（暗底呈现白字、浅底呈现黑字），\n"
-                "确保在复杂明暗变换画面下始终清晰可辨。"
+                "确保在复杂明暗变换画面下始终清晰可辨（图片按自身画面亮度判定）。"
             ),
             "启用字体描边": (
                 "【启用字体描边】\n"
@@ -1395,6 +1417,7 @@ class VideoBatchToolApp:
             "启用目标体积二次压缩 (≤MB):": (
                 "【启用目标体积二次压缩】\n"
                 "开启后，若处理后的视频体积超出右侧设定的目标 MB 上限，工具将自动启动极优二次两趟编码将其压缩至目标体积以内；\n"
+                "图片（JPG/WebP）超限时逐级降低质量压缩至目标以内，PNG/BMP/TIFF 无损格式跳过并写日志；\n"
                 "若已达标或关闭则直接保留最高画质。"
             ),
         }
@@ -1456,8 +1479,15 @@ class VideoBatchToolApp:
 
     def browse_input_file(self):
         file_path = filedialog.askopenfilename(
-            title="选择视频文件",
-            filetypes=[("视频文件", "*.mp4 *.mkv *.avi *.mov *.flv *.wmv *.m4v *.ts *.webm"), ("所有文件", "*.*")]
+            title="选择视频或图片文件",
+            filetypes=[
+                ("视频/图片文件",
+                 "*.mp4 *.mkv *.avi *.mov *.flv *.wmv *.m4v *.ts *.webm *.mpg *.mpeg "
+                 "*.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff"),
+                ("视频文件", "*.mp4 *.mkv *.avi *.mov *.flv *.wmv *.m4v *.ts *.webm *.mpg *.mpeg"),
+                ("图片文件", "*.jpg *.jpeg *.png *.bmp *.webp *.tif *.tiff"),
+                ("所有文件", "*.*"),
+            ]
         )
         if file_path:
             self.input_path_var.set(os.path.normpath(file_path))
@@ -1468,14 +1498,14 @@ class VideoBatchToolApp:
             self.schedule_preview_refresh()
 
     def browse_input_dir(self):
-        dir_path = filedialog.askdirectory(title="选择视频输入文件夹")
+        dir_path = filedialog.askdirectory(title="选择视频/图片输入文件夹")
         if dir_path:
             self.input_path_var.set(os.path.normpath(dir_path))
             if not self.save_dir_var.get():
                 self.save_dir_var.set(os.path.normpath(dir_path))
             fname = None
             for f in sorted(os.listdir(dir_path)):
-                if os.path.splitext(f)[1].lower() in VIDEO_EXTENSIONS:
+                if os.path.splitext(f)[1].lower() in MEDIA_EXTENSIONS:
                     fname = f
                     break
             self._apply_jk_to_ui(fname or "")
@@ -1558,7 +1588,7 @@ class VideoBatchToolApp:
         self.log_text.config(state=tk.DISABLED)
         self._preview_photo = None
         self.preview_label.config(
-            image="", text="请先在“输入路径”中\n选择视频文件或文件夹\n\n修改参数后此处将自动刷新"
+            image="", text="请先在“输入路径”中\n选择视频/图片文件或文件夹\n\n修改参数后此处将自动刷新"
         )
 
     def _set_active_preview_source(self, source):
@@ -1607,13 +1637,13 @@ class VideoBatchToolApp:
         return False
 
     def _get_preview_source(self):
-        """返回预览源视频: 输入为文件则直接用, 为目录则取第一个视频文件
+        """返回预览源(视频或图片): 输入为文件则直接用, 为目录则取第一个媒体文件
         (含递归子目录)。
 
         `_active_preview_source` 是批处理"当前正在处理的文件", 只在**输入路径没变**
         的前提下优先——这样批处理过程中预览会跟着走, 跑完也停在最后一个文件上;
         而用户一旦换选/改写输入路径, 它就过期了, 若继续优先就会一直显示上一个
-        视频(曾经的 bug: 换选新文件后预览不更新)。
+        文件(曾经的 bug: 换选新文件后预览不更新)。
         """
         act = self._active_preview_source
         if act and os.path.isfile(act):
@@ -1627,16 +1657,16 @@ class VideoBatchToolApp:
         p = self.input_path_var.get().strip()
         if not p:
             return None
-        if os.path.isfile(p) and os.path.splitext(p)[1].lower() in VIDEO_EXTENSIONS:
+        if os.path.isfile(p) and os.path.splitext(p)[1].lower() in MEDIA_EXTENSIONS:
             return os.path.normpath(p)
         if os.path.isdir(p):
             for f in sorted(os.listdir(p)):
                 full = os.path.join(p, f)
-                if os.path.isfile(full) and os.path.splitext(f)[1].lower() in VIDEO_EXTENSIONS:
+                if os.path.isfile(full) and os.path.splitext(f)[1].lower() in MEDIA_EXTENSIONS:
                     return os.path.normpath(full)
             for dirpath, _dirs, files in os.walk(p):
                 for f in sorted(files):
-                    if os.path.splitext(f)[1].lower() in VIDEO_EXTENSIONS:
+                    if os.path.splitext(f)[1].lower() in MEDIA_EXTENSIONS:
                         return os.path.normpath(os.path.join(dirpath, f))
         return None
 
@@ -1815,7 +1845,7 @@ class VideoBatchToolApp:
 
         src = self._get_preview_source()
         if not src:
-            self._preview_queue.put(("tip", "请先在「输入路径」中选择视频文件或文件夹"))
+            self._preview_queue.put(("tip", "请先在「输入路径」中选择视频/图片文件或文件夹"))
             return
 
         # 每次渲染预览前检测 JK16/JK5 规则并更新 UI
@@ -1870,6 +1900,7 @@ class VideoBatchToolApp:
     def _preview_worker(self, src_file, ffmpeg_exe, snap):
         """后台线程: 用当前全部参数渲染一帧"实际效果"预览图并回传 UI 队列。"""
         try:
+            is_image = is_image_file(src_file)
             prefix_parts = self._crop_scale_filters(
                 snap.get("crop_scale"), snap.get("crop", (0, 0, 0, 0))
             )
@@ -1924,10 +1955,11 @@ class VideoBatchToolApp:
                     "font_file_escaped": font_escaped,
                     "vid_w": vid_w, "vid_h": vid_h,
                     "outline_w": snap.get("outline_w", 0),
-                }, preview_w=snap["preview_w"])
+                }, preview_w=snap["preview_w"], static=is_image)
                 cmd = [
-                    ffmpeg_exe, "-y", "-ss", "0", "-i", src_file,
-                    # 只取第一帧视频: 明确关掉音频/字幕/数据流, 省掉打开与
+                    ffmpeg_exe, "-y"
+                ] + (["-i", src_file] if is_image else ["-ss", "0", "-i", src_file]) + [
+                    # 只取第一帧: 明确关掉音频/字幕/数据流, 省掉打开与
                     # 初始化这些解码器的时间(预览每次改动都要跑一遍 ffmpeg)
                     "-an", "-sn", "-dn",
                     "-frames:v", "1",
@@ -1965,8 +1997,9 @@ class VideoBatchToolApp:
                 # -ss 0: 从视频开头读取; 配合 setpts=PTS-STARTPTS 让 pts 从 0 起算,
                 # drawtext 渲染的时间精确等于"起始时间",与面板输入完全一致。
                 cmd = [
-                    ffmpeg_exe, "-y", "-ss", "0", "-i", src_file,
-                    # 同上: 预览只要第一帧视频, 不必打开音频/字幕/数据流
+                    ffmpeg_exe, "-y"
+                ] + (["-i", src_file] if is_image else ["-ss", "0", "-i", src_file]) + [
+                    # 同上: 预览只要第一帧, 不必打开音频/字幕/数据流
                     "-an", "-sn", "-dn",
                     "-frames:v", "1", "-vf", filter_str,
                     # 预览专用: PNG 用最快压缩等级, 少花几十毫秒换回一帧
@@ -2066,7 +2099,7 @@ class VideoBatchToolApp:
             self.resume_event.clear()
             self.stop_btn.config(text="▶  继续", style="Primary.TButton", command=self.resume_processing)
             if hasattr(self.stop_btn, "_button_tooltip") and self.stop_btn._button_tooltip:
-                self.stop_btn._button_tooltip.text = "【继续批处理】\n点击将从当前暂停的位置继续向下批量处理剩余的视频文件。"
+                self.stop_btn._button_tooltip.text = "【继续批处理】\n点击将从当前暂停的位置继续向下批量处理剩余的文件。"
             self.log("收到暂停指令，当前文件停止后可继续处理...", "WARNING")
             self.status_var.set("已暂停，等待继续...")
 
@@ -2579,20 +2612,129 @@ class VideoBatchToolApp:
         return None
 
     def get_file_list(self, input_path):
-        """获取待处理的视频文件列表。输入为文件时直接返回；输入为目录时默认强制递归遍历所有子目录。"""
+        """获取待处理的视频/图片文件列表。输入为文件时直接返回；输入为目录时默认强制递归遍历所有子目录。"""
         files_to_process = []
         if os.path.isfile(input_path):
             ext = os.path.splitext(input_path)[1].lower()
-            if ext in VIDEO_EXTENSIONS:
+            if ext in MEDIA_EXTENSIONS:
                 files_to_process.append(input_path)
         elif os.path.isdir(input_path):
             for root, dirs, files in os.walk(input_path):
                 for file in files:
                     ext = os.path.splitext(file)[1].lower()
-                    if ext in VIDEO_EXTENSIONS:
+                    if ext in MEDIA_EXTENSIONS:
                         files_to_process.append(os.path.join(root, file))
 
         return files_to_process
+
+    @staticmethod
+    def _has_sibling_video(src_file, name_without_ext):
+        """同目录下是否存在同名(去扩展名)的视频文件。
+
+        视频处理完成会在输出子目录导出同名 .jpg 封面, 若同一源目录里又有
+        同名图片(如 a.mp4 + a.jpg), 两者输出会互相覆盖, 因此图片输出需改名。"""
+        try:
+            folder = os.path.dirname(os.path.abspath(src_file))
+            target = os.path.normcase(name_without_ext)
+            for f in os.listdir(folder):
+                stem, ext = os.path.splitext(f)
+                if ext.lower() in VIDEO_EXTENSIONS and os.path.normcase(stem) == target:
+                    return True
+        except OSError:
+            pass
+        return False
+
+    @staticmethod
+    def _image_encode_args(out_ext):
+        """图片输出的质量参数(无损格式用 FFmpeg 默认编码参数)。
+        JPG: -q:v 2(高质量, 取值越小越好); WebP: -quality 90。"""
+        ext = (out_ext or "").lower()
+        if ext in (".jpg", ".jpeg"):
+            return ["-q:v", "2"]
+        if ext == ".webp":
+            return ["-quality", "90"]
+        return []
+
+    def _compress_image_to_target_size(self, ffmpeg_exe, src_file, out_file,
+                                       target_mb=15, log_prefix=""):
+        """图片目标体积压缩(仅 jpg/webp 有损格式): 逐级降低质量重编码至 <= 目标大小。
+
+        - 需开启"启用目标体积二次压缩"且当前体积 > 目标值才执行;
+        - JPG 质量档: -q:v 2(最高) → 30 → 31(最低);
+        - WebP 质量档: quality 90 → 10(步长 10);
+        - PNG/BMP/TIFF 无损格式无法靠降质减体积: 写日志跳过, 返回 False。
+        返回 True 表示合格结果已写入 out_file; False 表示未压缩(上层按原结果处理)。
+        """
+        if hasattr(self, "enable_compress_var") and not self.enable_compress_var.get():
+            return False
+        try:
+            target_mb = float(self.target_mb_var.get().strip() or str(target_mb))
+        except Exception:
+            target_mb = 15.0
+
+        try:
+            file_size_mb = os.path.getsize(src_file) / (1024 * 1024)
+        except OSError:
+            file_size_mb = 0.0
+        if file_size_mb <= target_mb * 1.05:
+            self.log(f"{log_prefix}图片体积 ({file_size_mb:.2f}MB) 已在目标体积 (≤{target_mb:.1f}MB) 范围内, 无需二次压缩", "INFO")
+            return False
+
+        ext = os.path.splitext(out_file)[1].lower()
+        if ext not in LOSSY_IMAGE_EXTENSIONS:
+            self.log(f"{log_prefix}图片体积 ({file_size_mb:.2f}MB) 超出目标 (≤{target_mb:.1f}MB), 但 {ext or '该格式'} 为无损格式, 不适用降质二次压缩, 已跳过", "INFO")
+            return False
+
+        if ext in (".jpg", ".jpeg"):
+            # mjpeg 的 -q:v 取值 2..31, 2 画质最高; 逐级 2,4,...,30,31
+            qualities = list(range(2, 32, 2)) + [31]
+            def _q_args(q):
+                return ["-q:v", str(q)]
+        else:  # .webp
+            qualities = [90, 80, 70, 60, 50, 40, 30, 20, 10]
+            def _q_args(q):
+                return ["-quality", str(q)]
+
+        self.log(f"{log_prefix}图片体积 ({file_size_mb:.2f}MB) 超出目标 (≤{target_mb:.1f}MB), 开始逐级降质压缩...", "INFO")
+        flags = subprocess.CREATE_NO_WINDOW if sys.platform.startswith("win") else 0
+        try_stem, try_ext = os.path.splitext(out_file)
+        tmp_try = f"{try_stem}_qtry{try_ext}"
+        compressed = False
+        for q in qualities:
+            if self.stop_requested:
+                break
+            cmd = [ffmpeg_exe, "-y", "-i", src_file,
+                   "-frames:v", "1", "-update", "1"] + _q_args(q) + [tmp_try]
+            try:
+                res = subprocess.run(
+                    cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE,
+                    text=True, encoding="utf-8", errors="replace",
+                    creationflags=flags
+                )
+            except Exception as e:
+                self.log(f"{log_prefix}图片压缩异常: {e}", "ERROR")
+                break
+            if res.returncode != 0 or not os.path.exists(tmp_try):
+                continue
+            cur_mb = os.path.getsize(tmp_try) / (1024 * 1024)
+            if cur_mb <= target_mb:
+                try:
+                    os.replace(tmp_try, out_file)
+                    compressed = True
+                except Exception as e:
+                    self.log(f"{log_prefix}图片压缩结果写入失败: {e}", "ERROR")
+                self.log(f"{log_prefix}图片压缩完成: 质量档位 {q}, {cur_mb:.2f}MB", "SUCCESS")
+                break
+            self.log(f"{log_prefix}质量档位 {q}: {cur_mb:.2f}MB, 仍超目标, 继续降质...", "INFO")
+
+        if os.path.exists(tmp_try):
+            try:
+                os.remove(tmp_try)
+            except OSError:
+                pass
+        if not compressed and not self.stop_requested:
+            self.log(f"{log_prefix}已降至最低质量仍超过目标体积, 保留原图输出", "WARNING")
+        return compressed
 
     def _detect_jk_rule(self, filename):
         """检测文件名中的 JK16/JK5 特殊规则, 返回 (rule_name, overrides) 或 (None, None)。
@@ -3245,8 +3387,10 @@ class VideoBatchToolApp:
         """自动反色模式下只保留字号规则, 丢弃用户自定义颜色。"""
         return {i: {"size": r["size"]} for i, r in rules.items() if "size" in r}
 
-    def build_invert_filtergraph(self, prefix_parts, params, preview_w=None):
+    def build_invert_filtergraph(self, prefix_parts, params, preview_w=None, static=False):
         """构建自动反色 filter_complex: 每帧动态 + 分组整组同色 + 时间消抖。
+        static=True 表示单帧图片输入: 没有时间维度, 跳过 tmix 消抖, 直接按本帧
+        画面亮度判定黑白字(分组整组同色逻辑不变)。
 
         性能优化: 将 mask 处理裁剪到时间戳小区域(约 700x60), 而非全 1920x1080,
         gblur/geq/tmix 均在小区域上运行, 性能提升约 50 倍。
@@ -3363,7 +3507,8 @@ class VideoBatchToolApp:
         ]
 
         # 时间消抖: 均匀平均 75 帧(25fps≈3s), 亮度翻转需持续约1.5s。
-        debounce_chain = "tmix=frames=75"
+        # 图片输入只有单帧, 没有时间维度可消抖, static=True 时跳过 tmix。
+        debounce_prefix = "" if static else "tmix=frames=75,"
         previous_canvas = "mask_canvas0"
         for group_index, (start, end) in enumerate(group_spans):
             group_x = max(0, int(x_base + start) - 3)
@@ -3378,7 +3523,7 @@ class VideoBatchToolApp:
                 f"format=gray,gblur=sigma=40:sigmaV=15,"
                 f"lut=y='if(lt(val,128),255,0)'[group_raw{group_index}]",
                 f"[group_raw{group_index}]geq=lum='{geq_expr}'[group_q{group_index}]",
-                f"[group_q{group_index}]{debounce_chain},"
+                f"[group_q{group_index}]{debounce_prefix}"
                 f"lut=y='if(gt(val,128),255,0)',format=rgb24[group_mask{group_index}]",
                 f"[{previous_canvas}][group_mask{group_index}]"
                 f"overlay={group_x}:{crop_y}[mask_canvas{group_index + 1}]",
@@ -3408,17 +3553,17 @@ class VideoBatchToolApp:
         # 输入选的是"文件夹" -> 等全部文件处理完再统一响一次。
         single_file_mode = os.path.isfile(input_path)
 
-        self.log("=== 开始查找视频文件 ===", "INFO")
+        self.log("=== 开始查找视频/图片文件 ===", "INFO")
         file_list = self.get_file_list(input_path)
         total_files = len(file_list)
 
         if total_files == 0:
-            self.log("未在输入路径找到符合条件的视频文件！", "WARNING")
+            self.log("未在输入路径找到符合条件的视频/图片文件！", "WARNING")
             self._play_cue("failure")
-            self.finish_processing("未找到视频文件")
+            self.finish_processing("未找到视频/图片文件")
             return
 
-        self.log(f"共找到 {total_files} 个待处理视频文件。", "INFO")
+        self.log(f"共找到 {total_files} 个待处理文件（视频/图片）。", "INFO")
 
         # 进入处理流程前, 重要清理 (防御性):
         # - 当前文件子目录指针 必须清零, 否则上一批残留会让本次"取消"误删已成功文件
@@ -3497,6 +3642,7 @@ class VideoBatchToolApp:
 
             filename = os.path.basename(src_file)
             name_without_ext, _ = os.path.splitext(filename)
+            src_is_image = is_image_file(src_file)
 
             if os.path.isdir(input_path):
                 rel_dir = os.path.relpath(os.path.dirname(src_file), input_path)
@@ -3510,14 +3656,28 @@ class VideoBatchToolApp:
             os.makedirs(sub_dir, exist_ok=True)
             # 记录当前正在处理的子目录: 取消时清理未完成的目录, 成功后清空
             self._current_sub_dir = sub_dir
-            out_file = os.path.join(sub_dir, f"{name_without_ext}.mp4")
-            temp_file = os.path.join(sub_dir, f"{name_without_ext}_tmp.mp4")
+            if src_is_image:
+                # 图片: 保持原格式输出(JPEG 统一 .jpg)。临时文件必须带同一扩展名,
+                # FFmpeg 靠输出扩展名选择图片编码器。
+                out_ext = image_output_ext(filename)
+                out_stem = name_without_ext
+                # 同目录存在同名视频时, 视频导出的同名 .jpg 封面会与图片输出撞名 → 加 _img
+                if self._has_sibling_video(src_file, name_without_ext):
+                    out_stem = f"{name_without_ext}_img"
+                    self.log(f"  └─ 同目录存在同名视频，为避免与视频封面重名，图片输出命名为: {out_stem}{out_ext}", "INFO")
+                out_file = os.path.join(sub_dir, f"{out_stem}{out_ext}")
+                temp_file = os.path.join(sub_dir, f"{out_stem}_tmp{out_ext}")
+                if os.path.abspath(src_file) == os.path.abspath(out_file):
+                    out_file = os.path.join(sub_dir, f"{out_stem}_edited{out_ext}")
+                    temp_file = os.path.join(sub_dir, f"{out_stem}_edited_tmp{out_ext}")
+            else:
+                out_file = os.path.join(sub_dir, f"{name_without_ext}.mp4")
+                temp_file = os.path.join(sub_dir, f"{name_without_ext}_tmp.mp4")
+                if os.path.abspath(src_file) == os.path.abspath(out_file):
+                    out_file = os.path.join(sub_dir, f"{name_without_ext}_cropped.mp4")
+                    temp_file = os.path.join(sub_dir, f"{name_without_ext}_cropped_tmp.mp4")
 
-            if os.path.abspath(src_file) == os.path.abspath(out_file):
-                out_file = os.path.join(sub_dir, f"{name_without_ext}_cropped.mp4")
-                temp_file = os.path.join(sub_dir, f"{name_without_ext}_cropped_tmp.mp4")
-
-            self.log(f"[{display_idx}/{total_files}] 正在处理: {filename}", "INFO")
+            self.log(f"[{display_idx}/{total_files}] 正在处理: {filename}" + (" [图片]" if src_is_image else ""), "INFO")
 
             # 文件名特殊规则: JK16/JK5 局部覆盖参数 (不修改 UI 变量)
             jk_rule, jk_overrides = self._detect_jk_rule(filename)
@@ -3542,9 +3702,12 @@ class VideoBatchToolApp:
                 cur_char_rules = self.char_rule_var.get()
                 cur_start_time = self.start_time_var.get()
 
-            # Codec detection & encoder parameter selection
-            raw_codec = self.detect_video_codec(ffmpeg_exe, src_file)
-            encoder_args = self.get_encoder_params(raw_codec, ffmpeg_exe)
+            # Codec detection & encoder parameter selection (仅视频; 图片直接单帧编码, 不适用)
+            raw_codec = ""
+            encoder_args = []
+            if not src_is_image:
+                raw_codec = self.detect_video_codec(ffmpeg_exe, src_file)
+                encoder_args = self.get_encoder_params(raw_codec, ffmpeg_exe)
 
             # Build filter chain: 裁剪拉伸(可选) + 动态时间戳(可选)
             crop_enabled = self.enable_crop_scale_var.get()
@@ -3618,12 +3781,15 @@ class VideoBatchToolApp:
                     "font_file_escaped": font_path_escaped,
                     "vid_w": vid_w, "vid_h": vid_h,
                     "outline_w": self._outline_width(kx),
-                })
+                }, static=src_is_image)
                 if not filter_complex:
                     self.log("=== 自动反色滤镜构建失败, 中止批处理 ===", "ERROR")
                     self.finish_processing("已中止：反色滤镜无效")
                     return
-                self.log("  └─ 已叠加自动反色动态时间戳水印 (逐帧动态+消抖: 暗底白字/浅底黑字, 整字同色, 非黑即白)", "INFO")
+                if src_is_image:
+                    self.log("  └─ 已叠加自动反色时间戳水印 (图片单帧按画面亮度判定: 暗底白字/浅底黑字, 整组同色, 非黑即白)", "INFO")
+                else:
+                    self.log("  └─ 已叠加自动反色动态时间戳水印 (逐帧动态+消抖: 暗底白字/浅底黑字, 整字同色, 非黑即白)", "INFO")
             else:
                 drawtext_str = self.build_drawtext_filter(filename, cur_time_format,
                                                            cur_start_time, cur_x_off,
@@ -3636,21 +3802,34 @@ class VideoBatchToolApp:
                 filter_parts = list(prefix_parts)
                 if drawtext_str:
                     filter_parts.append(drawtext_str)
-                    self.log("  └─ 已叠加动态时间戳水印", "INFO")
+                    if src_is_image:
+                        self.log("  └─ 已叠加时间戳水印 (图片为静止时间戳, 显示起始时间)", "INFO")
+                    else:
+                        self.log("  └─ 已叠加动态时间戳水印", "INFO")
                 filter_str = ",".join(filter_parts)
 
-            self.log(f"  └─ 识别原始编码: {raw_codec} -> 参数配置: {' '.join(encoder_args)}", "INFO")
+            if src_is_image:
+                self.log(f"  └─ 图片输入: 保持原格式输出 ({out_ext}), 不适用视频编码速度/二次两趟编码", "INFO")
+            else:
+                self.log(f"  └─ 识别原始编码: {raw_codec} -> 参数配置: {' '.join(encoder_args)}", "INFO")
 
             cmd = [ffmpeg_exe, "-y", "-i", src_file]
             if filter_complex:
                 cmd += ["-filter_complex", filter_complex, "-map", "[vout]"]
             elif filter_str:
                 cmd += ["-vf", filter_str]
-            cmd += encoder_args + [
-                "-c:a", "aac",
-                "-b:a", "96k",
-                temp_file
-            ]
+            if src_is_image:
+                # 单帧图片: -frames:v 1 + -update 1 保证只写一个文件;
+                # 质量参数按输出扩展名选择 (JPG -q:v 2 / WebP -quality 90 / 无损默认)
+                cmd += ["-frames:v", "1", "-update", "1"]
+                cmd += self._image_encode_args(out_ext)
+                cmd += [temp_file]
+            else:
+                cmd += encoder_args + [
+                    "-c:a", "aac",
+                    "-b:a", "96k",
+                    temp_file
+                ]
 
             try:
                 # 取消/暂停时希望保留 _current_sub_dir 指向不完整子目录, 让 after-loop 删除;
@@ -3761,25 +3940,34 @@ class VideoBatchToolApp:
                                 t_mb = float(self.target_mb_var.get().strip() or "15")
                             except Exception:
                                 t_mb = 15.0
-                            compressed = self._compress_to_target_size(
-                                ffmpeg_exe, temp_file, out_file,
-                                target_mb=t_mb, log_prefix="  └─ ",
-                                duration=_src_duration,
-                                speed_preset=self.preset_var.get(),
-                            )
+                            if src_is_image:
+                                # 图片: 仅 jpg/webp 有损格式逐级降质压缩; 无损格式(及未开启)直接跳过
+                                compressed = self._compress_image_to_target_size(
+                                    ffmpeg_exe, temp_file, out_file,
+                                    target_mb=t_mb, log_prefix="  └─ ",
+                                )
+                            else:
+                                compressed = self._compress_to_target_size(
+                                    ffmpeg_exe, temp_file, out_file,
+                                    target_mb=t_mb, log_prefix="  └─ ",
+                                    duration=_src_duration,
+                                    speed_preset=self.preset_var.get(),
+                                )
                     if compressed:
                         try:
                             os.remove(temp_file)
                         except Exception:
                             pass
                         success_count += 1
-                        self.log(f"  └─ 二次压缩成功: {out_file}", "SUCCESS")
+                        self.log(f"  └─ {'图片压缩成功' if src_is_image else '二次压缩成功'}: {out_file}", "SUCCESS")
                     elif os.path.exists(temp_file) and not self.stop_requested:
                         # 压缩未启用、无需压缩或压缩失败, 直接使用处理后的临时文件
                         try:
                             os.replace(temp_file, out_file)
                             success_count += 1
-                            if hasattr(self, "enable_compress_var") and not self.enable_compress_var.get():
+                            if src_is_image:
+                                self.log(f"  └─ 图片处理成功: {out_file}", "SUCCESS")
+                            elif hasattr(self, "enable_compress_var") and not self.enable_compress_var.get():
                                 self.log(f"  └─ 处理成功(保持原画质): {out_file}", "SUCCESS")
                             else:
                                 self.log(f"  └─ 处理成功: {out_file}", "SUCCESS")
@@ -3806,14 +3994,14 @@ class VideoBatchToolApp:
                         failed_count += 1
                         self.log("  └─ 临时文件不存在", "ERROR")
 
-                    if success_count > 0 and os.path.exists(out_file):
+                    if not src_is_image and success_count > 0 and os.path.exists(out_file):
                         cover_file = self.export_cover_image(ffmpeg_exe, out_file)
                         if cover_file:
                             self.log(f"  └─ 封面截图已输出: {cover_file}", "SUCCESS")
                         else:
                             self.log("  └─ 封面截图输出失败，但视频处理已成功", "WARNING")
                 else:
-                    if "GPU" in self.preset_var.get():
+                    if not src_is_image and "GPU" in self.preset_var.get():
                         self.log("  └─ GPU 硬件加速不可用，自动降级为 CPU 极速模式重试...", "WARNING")
                         fallback_args = ["-c:v", "libx265" if raw_codec in ["hevc", "h265"] else "libx264", "-preset", "ultrafast", "-crf", "26"]
                         cmd_fb = [ffmpeg_exe, "-y", "-i", src_file]
@@ -3995,7 +4183,7 @@ def run_selftest():
 
     flags = subprocess.CREATE_NO_WINDOW if sys.platform.startswith("win") else 0
 
-    add("=== 视频动态时间戳批量处理工具 自检 ===")
+    add("=== 图片&视频动态时间戳批量处理工具 自检 ===")
     add(f"frozen       : {getattr(sys, 'frozen', False)}")
     add(f"exe 目录     : {APP_DIR}")
     add(f"内置资源目录 : {getattr(sys, '_MEIPASS', '(无, 非单文件打包)')}")
