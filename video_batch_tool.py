@@ -94,6 +94,19 @@ def _safe_copy_font(src, dst):
 # 运行时通过该属性定位; 源码运行/onedir 时它不存在。
 # 查找顺序: exe 同目录(便于用户外挂覆盖) > 内置资源目录 > 旧版 ffmpeg/bin 布局。
 # ---------------------------------------------------------------------------
+def find_asset(name):
+    """查找 assets/ 下的界面图片资源（源码目录或单文件 exe 解压目录）。"""
+    dirs = [APP_DIR]
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        dirs.append(meipass)
+    for d in dirs:
+        p = os.path.join(d, "assets", name)
+        if os.path.isfile(p):
+            return p
+    return ""
+
+
 def resource_dirs():
     """返回候选资源目录(按优先级排序, 已去重)。"""
     dirs = [APP_DIR]
@@ -576,7 +589,7 @@ class ButtonTooltip:
 class VideoBatchToolApp:
     def __init__(self, root):
         self.root = root
-        self.root.title("图片&视频动态时间戳批量处理工具（阿董）")
+        self.root.title("时间戳批量处理")
         # 初始小窗: 宽 2500(不超过屏幕), 高 = 工作区高 - WINDOW_V_MARGIN。
         # 用主监视器尺寸计算, 避免多显示器时 winfo_screenwidth 返回虚拟桌面总宽
         # 导致窗口整体向右偏移。
@@ -1023,7 +1036,12 @@ class VideoBatchToolApp:
         save_entry = ttk.Entry(grid_frame, textvariable=self.save_dir_var)
         save_entry.grid(row=1, column=1, sticky=tk.EW, pady=3, padx=(0, 6))
 
-        ttk.Button(grid_frame, text="浏览", style="Primary.TButton", command=self.browse_save_dir).grid(row=1, column=2, sticky=tk.EW, pady=3)
+        save_btn_box = ttk.Frame(grid_frame, style="InnerCard.TFrame")
+        save_btn_box.grid(row=1, column=2, sticky=tk.EW, pady=3)
+        save_btn_box.columnconfigure(0, weight=1)
+        save_btn_box.columnconfigure(1, weight=1)
+        ttk.Button(save_btn_box, text="浏览", style="Primary.TButton", command=self.browse_save_dir).grid(row=0, column=0, sticky=tk.EW, padx=(0, 2))
+        ttk.Button(save_btn_box, text="前往", style="Primary.TButton", command=self.open_save_dir).grid(row=0, column=1, sticky=tk.EW, padx=(2, 0))
 
         # Row 2: Encoding Speed Combo
         # FFmpeg 路径行已删除: 单文件打包后 ffmpeg/ffprobe/字体全部内置, 程序启动时
@@ -1309,6 +1327,39 @@ class VideoBatchToolApp:
             height=8
         )
         self.log_text.pack(fill=tk.BOTH, expand=True)
+
+        # 日志窗口右上角：一键复制全部日志按钮（与安卓版一致的抗锯齿圆角图标）
+        self.log_text.tag_config("LOGMARGIN", rmargin=58)
+        self._copy_log_images = {}
+        for key, fname in (
+            ("normal", "copy_log_normal.png"),
+            ("hover", "copy_log_hover.png"),
+            ("success", "copy_log_success.png"),
+        ):
+            p = find_asset(fname)
+            if p:
+                try:
+                    self._copy_log_images[key] = tk.PhotoImage(file=p)
+                except Exception:
+                    pass
+        self._copy_log_hovered = False
+        if self._copy_log_images:
+            self.copy_log_btn = tk.Label(
+                self.log_text, image=self._copy_log_images["normal"],
+                bg="#1e1e1e", bd=0, highlightthickness=0, cursor="hand2"
+            )
+        else:
+            self.copy_log_btn = tk.Label(
+                self.log_text, text="⧉", font=("Segoe UI Symbol", 15),
+                fg="#d4d4d4", bg="#2d2d30", bd=0, highlightthickness=0, cursor="hand2"
+            )
+        self.copy_log_btn.bind("<Button-1>", lambda e: self.copy_logs())
+        self.copy_log_btn.bind("<Enter>", self._on_copy_log_enter, add="+")
+        self.copy_log_btn.bind("<Leave>", self._on_copy_log_leave, add="+")
+        self.copy_log_btn.place(relx=1.0, x=-14, y=6, anchor="ne", width=38, height=38)
+        tk.Misc.lift(self.copy_log_btn)
+        self.copy_log_btn._button_tooltip = ButtonTooltip(self.copy_log_btn, "复制全部日志到剪贴板")
+
         # 终端质感: 块状光标(Tk 8.6 才有, 老版本忽略即可)。
         try:
             self.log_text.configure(blockcursor=True)
@@ -1416,6 +1467,7 @@ class VideoBatchToolApp:
             "选择文件": "选择一个视频或图片文件作为输入。",
             "选择文件夹": "选择包含视频或图片的文件夹作为输入。",
             "浏览": "选择对应的保存目录或字体文件。",
+            "前往": "在资源管理器中打开当前保存目录。",
             "清空": "清空路径、日志和预览显示。处理期间不可清空。",
             "取消": (
                 "【取消批处理】\n"
@@ -1557,6 +1609,28 @@ class VideoBatchToolApp:
         if dir_path:
             self.save_dir_var.set(os.path.normpath(dir_path))
 
+    def open_save_dir(self):
+        raw = self.save_dir_var.get().strip()
+        if not raw:
+            messagebox.showwarning("提示", "请先指定保存目录！")
+            return
+        path = os.path.abspath(os.path.expanduser(raw))
+        try:
+            os.makedirs(path, exist_ok=True)
+        except Exception as e:
+            messagebox.showwarning("提示", f"保存目录不存在且创建失败：\n{path}\n\n{e}")
+            return
+        if not os.path.isdir(path):
+            messagebox.showwarning("提示", f"保存目录路径不是文件夹：\n{path}")
+            return
+        try:
+            if hasattr(os, "startfile"):
+                os.startfile(path)
+            else:
+                subprocess.Popen(["explorer", os.path.normpath(path)])
+        except Exception as e:
+            messagebox.showwarning("提示", f"无法打开资源管理器：\n{path}\n\n{e}")
+
     def browse_font_file(self):
         file_path = filedialog.askopenfilename(
             title="选择字体文件",
@@ -1598,10 +1672,49 @@ class VideoBatchToolApp:
             for text, tag in self._log_segments(str(msg)):
                 self.log_text.insert(tk.END, text, tag or ())
             self.log_text.insert(tk.END, "\n")
+            self.log_text.tag_add("LOGMARGIN", "1.0", "end")
             self.log_text.see(tk.END)
             self.log_text.config(state=tk.DISABLED)
 
         self.root.after(100, self.process_log_queue)
+
+    def copy_logs(self):
+        """一键复制日志面板中的全部日志内容到系统剪贴板。"""
+        try:
+            content = self.log_text.get("1.0", "end-1c")
+        except Exception:
+            content = ""
+        if not content:
+            messagebox.showinfo("提示", "当前没有日志可复制。")
+            return
+        try:
+            self.root.clipboard_clear()
+            self.root.clipboard_append(content)
+            self.root.update()
+        except Exception as e:
+            messagebox.showwarning("提示", f"复制日志失败：\n{e}")
+            return
+        if hasattr(self, "copy_log_btn"):
+            try:
+                self._set_copy_log_image("success")
+                self.copy_log_btn.after(700, self._restore_copy_log_btn)
+            except Exception:
+                pass
+
+    def _set_copy_log_image(self, key):
+        if hasattr(self, "copy_log_btn") and self._copy_log_images.get(key) is not None:
+            self.copy_log_btn.configure(image=self._copy_log_images[key])
+
+    def _on_copy_log_enter(self, _event=None):
+        self._copy_log_hovered = True
+        self._set_copy_log_image("hover")
+
+    def _on_copy_log_leave(self, _event=None):
+        self._copy_log_hovered = False
+        self._set_copy_log_image("normal")
+
+    def _restore_copy_log_btn(self):
+        self._set_copy_log_image("hover" if getattr(self, "_copy_log_hovered", False) else "normal")
 
     def clear_workspace(self):
         """清空路径、日志和预览显示，不改变正在运行任务的线程控制状态。"""
@@ -4227,7 +4340,7 @@ def run_selftest():
 
     flags = subprocess.CREATE_NO_WINDOW if sys.platform.startswith("win") else 0
 
-    add("=== 图片&视频动态时间戳批量处理工具 自检 ===")
+    add("=== 时间戳批量处理 自检 ===")
     add(f"frozen       : {getattr(sys, 'frozen', False)}")
     add(f"exe 目录     : {APP_DIR}")
     add(f"内置资源目录 : {getattr(sys, '_MEIPASS', '(无, 非单文件打包)')}")

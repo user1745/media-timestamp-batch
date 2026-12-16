@@ -6,7 +6,6 @@ __pycache__/
 # PyInstaller build cache and local distribution artifacts
 build/
 dist/
-dist_new/
 
 # System & IDE files
 .codegraph/

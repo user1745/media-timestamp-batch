@@ -3,7 +3,7 @@
 # PyInstaller 打包配置 —— 生成"单文件、双击即用、无外部依赖"的 exe。
 #
 # 用法:
-#   python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_batch_tool.spec
+#   python -m PyInstaller --noconfirm --distpath dist --workpath build video_batch_tool.spec
 #
 # 说明:
 #   * ffmpeg.exe / ffprobe.exe / 字体全部打进 exe。单文件模式启动时会先把它们
@@ -31,6 +31,9 @@ a = Analysis(
     datas=[
         (os.path.join(_BASE, 'dist', _FONT), '.'),
         (os.path.join(_BASE, 'dist', _FONT_ALT), '.'),
+        (os.path.join(_BASE, 'assets', 'copy_log_normal.png'), 'assets'),
+        (os.path.join(_BASE, 'assets', 'copy_log_hover.png'), 'assets'),
+        (os.path.join(_BASE, 'assets', 'copy_log_success.png'), 'assets'),
     ],
     hiddenimports=[],
     hookspath=[],
