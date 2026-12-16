@@ -203,7 +203,7 @@ python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_bat
 
 打包完成后把 `dist_new/video_batch_tool.exe` 覆盖到 `dist/` 即可。
 
-> ⚠️ **打包前置条件**：`video_batch_tool.spec` 从 `dist/` 目录读取 `ffmpeg.exe`、`ffprobe.exe` 和 `凤凰点阵体VonwaonBitmap16px.ttf`。这些文件必须存在于 `dist/` 目录，否则打包会失败。
+> ⚠️ **打包前置条件**：`video_batch_tool.spec` 从 `dist/` 目录读取 `ffmpeg.exe`、`ffprobe.exe`、`（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf` 和 `（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf`。这些文件必须存在于 `dist/` 目录，否则打包会失败。
 
 > 💡 **分发体积可选**：若想改用 "exe + 同目录资源" 的小体积分发方式，把 spec 中 `binaries` 与 `datas` 清空即可 —— 此时需保证 exe 同目录携带 FFmpeg 与字体。
 
@@ -292,16 +292,17 @@ exe 同目录（便于用户外挂覆盖）
 │   ├── video_batch_tool.exe         #   打包好的单文件程序
 │   ├── ffmpeg.exe                   #   FFmpeg（打包时内置）
 │   ├── ffprobe.exe                  #   FFprobe（打包时内置）
-│   └── 凤凰点阵体VonwaonBitmap16px.ttf  #  打包时内置的字体
+│   ├── （0无短竖）凤凰点阵体VonwaonBitmap16px.ttf  #  打包时内置的字体（数字 0 无短竖）
+│   └── （0有短竖）凤凰点阵体VonwaonBitmap16px.ttf  #  备选内置字体（数字 0 有短竖）
 │
-├── VonwaonBitmap-16px.ttf           # 备选字体（默认选中，字母序在前）
-└── 凤凰点阵体VonwaonBitmap16px.ttf   # spec 中引用的打包字体
+├── （0无短竖）凤凰点阵体VonwaonBitmap16px.ttf  # 默认选中（数字 0 无短竖）
+└── （0有短竖）凤凰点阵体VonwaonBitmap16px.ttf  # 备选字体（数字 0 有短竖）
 ```
 
 <details>
 <summary><b>为什么有两个字体文件？</b></summary>
 
-`find_font_file()` 在检测到多个 `.ttf` 时会取**文件名排序后的第一个**。由于 `VonwaonBitmap-16px.ttf` 的字母序排在中文名之前，因此它在运行时会被优先选中；而 `video_batch_tool.spec` 打包时显式引用的是 `凤凰点阵体VonwaonBitmap16px.ttf`。两者都是点阵风格的 16px 位图字体。
+两款都是凤凰点阵体 16px 位图字体，区别仅在数字 `0` 的中心是否有短竖。`find_font_file()` 在多个 `.ttf` 并存时取**文件名排序后的第一个**，按名称排序 `（0无短竖）...` 在前，因此默认使用数字 0 无短竖版本；`video_batch_tool.spec` 打包时也同时内置两款字体，可在界面“字体文件”中通过“浏览”切换。
 
 </details>
 

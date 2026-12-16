@@ -65,7 +65,7 @@ TIMESTAMP_FORMATS = [
 APP_DIR = os.path.dirname(os.path.abspath(
     sys.executable if getattr(sys, "frozen", False) else __file__
 ))
-DEFAULT_FONT_NAME = "凤凰点阵体VonwaonBitmap16px.ttf"
+DEFAULT_FONT_NAME = "（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf"
 
 
 def _safe_copy_font(src, dst):
@@ -185,8 +185,9 @@ def describe_source(path):
         return "系统字体(兜底)"
     return "系统 PATH(本机安装)"
 
-# "裁剪拉伸"的目标输出分辨率。面板里的字体大小/X偏移/Y偏移都按"源视频像素"
-# 定义, 开启裁剪拉伸后要按输出比例换算, 见 _scale_factors()。
+# 探测源分辨率失败时的兜底尺寸；裁剪拉伸不再强制输出固定分辨率，
+# 而是沿被裁剪方向拉伸回源分辨率/原比例。面板里的字体大小/X偏移/Y偏移
+# 按“源视频像素”定义，发生裁剪拉伸时按系数换算，见 _scale_factors()。
 CROP_OUT_W = 1920
 CROP_OUT_H = 1080
 
@@ -583,9 +584,9 @@ class VideoBatchToolApp:
         self.ffmpeg_path_var = tk.StringVar()
         self.preset_var = tk.StringVar(value="极速模式 (ultrafast - 强烈推荐)")
         self.status_var = tk.StringVar(value="就绪")
-        # 是否执行"裁剪 + 拉伸到 1920x1080"。裁剪四边宽度可自定义(源视频像素),
-        # 滤镜串: crop=iw-(左+右):ih-(上+下):左:上。旧版固定裁剪"上 110px",
-        # 现默认四边均为 0(不裁剪, 仅拉伸)。
+        # 是否执行"裁剪 + 拉伸回原分辨率/原比例"。裁剪四边宽度可自定义(源视频像素)，
+        # 滤镜串: crop=iw-(左+右):ih-(上+下):左:上 + 沿裁剪方向 scale 回源宽高。
+        # 四边均为 0 时不做任何缩放，保持源分辨率与比例。
         self.enable_crop_scale_var = tk.BooleanVar(value=True)
         self.crop_top_var = tk.StringVar(value="0")
         self.crop_bottom_var = tk.StringVar(value="0")
@@ -1395,8 +1396,8 @@ class VideoBatchToolApp:
             # 5 个 Toggle 开关的使用说明提示
             "启用裁剪拉伸": (
                 "【启用裁剪拉伸】\n"
-                "开启后，按下方设置的四边裁剪像素裁切源画面边缘，并拉伸统一缩放到 1920×1080 交付标准分辨率；\n"
-                "关闭则保持原始画质与分辨率不变。"
+                "开启后，按下方设置的四边裁剪像素裁切源画面边缘，并将被裁剪的方向拉伸回原始分辨率/原比例；\n"
+                "四边裁剪均为 0 或关闭时，保持原始画质、分辨率与比例不变。"
             ),
             "启用动态时间戳": (
                 "【启用动态时间戳】\n"
@@ -2898,7 +2899,7 @@ class VideoBatchToolApp:
         return (w, self._resolve_outline_color(text_color))
 
     # ------------------------------------------------------------------
-    # 裁剪拉伸: 四边宽度可自定义(源视频像素), 先裁剪再拉伸到 1920x1080
+    # 裁剪拉伸: 四边宽度可自定义(源视频像素), 先裁剪再沿裁剪方向拉伸回原始分辨率/原比例
     # ------------------------------------------------------------------
 
     def _crop_values(self):
@@ -2914,29 +2915,31 @@ class VideoBatchToolApp:
         return (one(self.crop_top_var), one(self.crop_bottom_var),
                 one(self.crop_left_var), one(self.crop_right_var))
 
+    # 裁剪拉伸: 四边宽度可自定义(源视频像素), 先裁剪再沿裁剪方向拉伸回原分辨率/原比例
     @staticmethod
     def _crop_scale_filters(enable, crop):
         """按四边裁剪宽度生成滤镜前缀列表。
-        crop = (上, 下, 左, 右), 单位=源视频像素; 四边全 0 时只做拉伸, 不插 crop。"""
+        crop = (上, 下, 左, 右), 单位=源视频像素; 四边全 0 时不做任何缩放，保持原尺寸/原比例。"""
         if not enable:
             return []
         top, bottom, left, right = crop
-        parts = []
-        if top or bottom or left or right:
-            w_expr = f"iw-{left + right}" if (left or right) else "iw"
-            h_expr = f"ih-{top + bottom}" if (top or bottom) else "ih"
-            parts.append(f"crop={w_expr}:{h_expr}:{left}:{top}")
-        parts.append(f"scale={CROP_OUT_W}:{CROP_OUT_H}")
-        return parts
+        if not (top or bottom or left or right):
+            return []
+        w_expr = f"iw-{left + right}" if (left or right) else "iw"
+        h_expr = f"ih-{top + bottom}" if (top or bottom) else "ih"
+        out_w = f"iw+{left + right}" if (left + right) else "iw"
+        out_h = f"ih+{top + bottom}" if (top + bottom) else "ih"
+        return [
+            f"crop={w_expr}:{h_expr}:{left}:{top}",
+            f"scale={out_w}:{out_h}",
+        ]
 
     # ------------------------------------------------------------------
     # 裁剪拉伸下的坐标换算
     # 面板里的 字体大小 / X偏移 / Y偏移 都按"源视频像素"定义(关闭开关时就是
-    # 直接在源分辨率上画字)。开启裁剪拉伸后滤镜是 crop → scale=1920:1080,
-    # 输出帧 = 裁剪后的源画面按 x*(1920/裁剪后宽)、y*(1080/裁剪后高) 线性映射,
-    # 所以这三个参数必须乘同一系数, 否则开关前后看到的大小/位置不一致:
-    # 源 2560x1440 时字号 48 占画面宽的 48/2560, 拉伸到 1920 后仍按 48px 画,
-    # 相对宽度变成 48/1920, 看起来就凭空放大了 2560/1920 = 1.33 倍。
+    # 直接在源分辨率上画字)。裁剪后滤镜 crop → scale 回源宽高，被裁剪的方向
+    # 拉伸回原尺寸；未裁剪方向系数为 1。字号/偏移需乘同一系数，保证裁剪拉伸
+    # 前后时间戳相对画面的大小与位置不变。
     # ------------------------------------------------------------------
 
     def _src_video_size(self, ffmpeg_exe, path):
@@ -2947,15 +2950,17 @@ class VideoBatchToolApp:
             return (CROP_OUT_W, CROP_OUT_H)
 
     def _scale_factors(self, ffmpeg_exe, path, enable, crop):
-        """返回 (kx, ky): 源视频像素 → 输出(拉伸后)像素 的换算系数。
-        未启用裁剪拉伸时返回 (1.0, 1.0), 即完全保持旧行为。"""
+        """返回 (kx, ky): 源画面像素 → 裁剪拉伸后输出像素 的换算系数。
+        未启用、或四边裁剪均为 0 时返回 (1.0, 1.0)，保持源分辨率与比例不变。"""
         if not enable:
             return 1.0, 1.0
-        src_w, src_h = self._src_video_size(ffmpeg_exe, path)
         top, bottom, left, right = crop
+        if not (top or bottom or left or right):
+            return 1.0, 1.0
+        src_w, src_h = self._src_video_size(ffmpeg_exe, path)
         cropped_w = max(1, int(src_w) - int(left) - int(right))
         cropped_h = max(1, int(src_h) - int(top) - int(bottom))
-        return CROP_OUT_W / float(cropped_w), CROP_OUT_H / float(cropped_h)
+        return src_w / float(cropped_w), src_h / float(cropped_h)
 
     def _scaled_fontsize(self, nominal_px, k):
         """字号换算: 面板字号(源视频像素) × 系数 = 输出坐标系里的字号。
@@ -3328,7 +3333,7 @@ class VideoBatchToolApp:
         覆盖颜色与字号, 未覆盖的字符继承面板全局设置。
         可选参数用于批处理中 JK16/JK5 局部覆盖, 不传则读取 GUI 值。
         size_scale/x_scale/y_scale: 面板字号与偏移按"源视频像素"定义, 开启
-        裁剪拉伸(输出被缩放到 1920x1080)时按系数换算, 见 _scale_factors()。"""
+        裁剪拉伸(发生裁剪后沿裁剪方向拉伸回原分辨率)时按系数换算, 见 _scale_factors()。"""
         if not self.enable_timestamp_var.get():
             return ""
 
@@ -3713,24 +3718,24 @@ class VideoBatchToolApp:
             crop_enabled = self.enable_crop_scale_var.get()
             crop = self._crop_values()
             prefix_parts = self._crop_scale_filters(crop_enabled, crop)
-            # 面板的字号/偏移按"源视频像素"定义, 开启裁剪拉伸后输出帧被缩放到
-            # 1920x1080, 这里换算出系数, 与预览走同一套换算(见 _scale_factors)。
+            # 面板的字号/偏移按"源视频像素"定义；仅实际裁剪时输出被沿裁剪方向
+            # 拉伸回源分辨率/原比例，这里换算出系数，与预览走同一套换算(见 _scale_factors)。
             kx, ky = self._scale_factors(ffmpeg_exe, src_file, crop_enabled, crop)
             if kx != 1.0 or ky != 1.0:
                 self.log(
                     f"  └─ 字号/偏移按输出比例换算: x{kx:.3f} y{ky:.3f} "
-                    f"(与预览一致, 保证开关裁剪拉伸前后时间戳大小位置不变)",
+                    f"(与预览一致, 保证裁剪拉伸前后时间戳相对大小位置不变)",
                     "INFO"
                 )
             if crop_enabled:
                 if any(crop):
                     self.log(
                         f"  └─ 已执行裁剪拉伸: 上{crop[0]} 下{crop[1]} "
-                        f"左{crop[2]} 右{crop[3]} px, 裁剪后拉伸至 1920x1080",
+                        f"左{crop[2]} 右{crop[3]} px, 裁剪后沿裁剪方向拉伸回原分辨率",
                         "INFO"
                     )
                 else:
-                    self.log("  └─ 已执行裁剪拉伸: 四边裁剪均为 0 (不裁剪), 仅拉伸至 1920x1080", "INFO")
+                    self.log("  └─ 裁剪拉伸: 四边裁剪均为 0 (不裁剪), 保持原始分辨率与比例", "INFO")
 
             use_invert = self.enable_timestamp_var.get() and self.auto_invert_var.get()
             filter_str = ""

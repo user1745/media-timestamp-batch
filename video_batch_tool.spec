@@ -18,7 +18,8 @@ try:
 except NameError:             # 兜底: 直接当脚本执行 spec 时
     _BASE = os.path.dirname(os.path.abspath(__file__))
 
-_FONT = '凤凰点阵体VonwaonBitmap16px.ttf'
+_FONT = '（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf'
+_FONT_ALT = '（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf'
 
 a = Analysis(
     ['video_batch_tool.py'],
@@ -29,6 +30,7 @@ a = Analysis(
     ],
     datas=[
         (os.path.join(_BASE, 'dist', _FONT), '.'),
+        (os.path.join(_BASE, 'dist', _FONT_ALT), '.'),
     ],
     hiddenimports=[],
     hookspath=[],

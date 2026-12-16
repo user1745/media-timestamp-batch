@@ -204,7 +204,7 @@ python -m PyInstaller --noconfirm --distpath dist_new --workpath build video_bat
 
 Then copy `dist_new/video_batch_tool.exe` over `dist/`.
 
-> ⚠️ **Prerequisite**: `video_batch_tool.spec` reads `ffmpeg.exe`, `ffprobe.exe` and `凤凰点阵体VonwaonBitmap16px.ttf` from the `dist/` directory. Those files must be present or the build fails.
+> ⚠️ **Prerequisite**: `video_batch_tool.spec` reads `ffmpeg.exe`, `ffprobe.exe`, `（0无短竖）凤凰点阵体VonwaonBitmap16px.ttf` and `（0有短竖）凤凰点阵体VonwaonBitmap16px.ttf` from the `dist/` directory. Those files must be present or the build fails.
 
 > 💡 **Smaller alternative**: for an *exe + sibling resources* layout, blank out `binaries` and `datas` in the spec — you then just have to ship FFmpeg and the font beside the exe.
 
@@ -292,16 +292,17 @@ video-batch-tool/
 │   ├── video_batch_tool.exe         #   Prebuilt single-file application
 │   ├── ffmpeg.exe                   #   FFmpeg (embedded at build time)
 │   ├── ffprobe.exe                  #   FFprobe (embedded at build time)
-│   └── 凤凰点阵体VonwaonBitmap16px.ttf  #  Font embedded at build time
+│   ├── （0无短竖）凤凰点阵体VonwaonBitmap16px.ttf  #  Font embedded at build time (0 without slash/dot)
+│   └── （0有短竖）凤凰点阵体VonwaonBitmap16px.ttf  #  Alternate embedded font (0 with centre dot)
 │
-├── VonwaonBitmap-16px.ttf           # Alternate font (wins at runtime by sort order)
-└── 凤凰点阵体VonwaonBitmap16px.ttf   # The font referenced by the spec
+├── （0无短竖）凤凰点阵体VonwaonBitmap16px.ttf  # Default (digit 0 without centre bar)
+└── （0有短竖）凤凰点阵体VonwaonBitmap16px.ttf  # Alternate (digit 0 with centre bar)
 ```
 
 <details>
 <summary><b>Why are there two font files?</b></summary>
 
-`find_font_file()` picks the **first result after sorting by filename** when several `.ttf` files are present. `VonwaonBitmap-16px.ttf` sorts before the Chinese-named file, so it wins at runtime; the spec file, meanwhile, explicitly bundles `凤凰点阵体VonwaonBitmap16px.ttf`. Both are 16 px bitmap-style fonts.
+Both are VonwaonBitmap 16 px pixel fonts; the only difference is whether digit `0` has a short centre bar. `find_font_file()` picks the **first result after sorting by filename** when several `.ttf` files are present, so `（0无短竖）...` wins and is used by default. The spec bundles both fonts, and you can switch between them with the font-file Browse button.
 
 </details>
 
